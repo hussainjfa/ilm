@@ -268,3 +268,14 @@ body.has-player .toast { bottom: calc(var(--safe-bottom) + 160px); }
 .player.pl-hidden { transform: translateY(calc(100% + 10px)); opacity: 0; pointer-events: none; }
 body.has-player.player-hidden .selbar { bottom: calc(var(--safe-bottom) + 14px); }
 body.has-player.player-hidden .toast { bottom: calc(var(--safe-bottom) + 80px); }
+
+/* ---------- key terms ---------- */
+.nav-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.qterm { font-family: var(--ar); font-size: 38px; line-height: 1.6; text-align: center; color: var(--accent); margin: 10px 0 4px; }
+.terms { list-style: none; margin: 14px 0 0; padding: 0; }
+.terms li { border-bottom: 1px solid var(--line); }
+.term-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 13px 4px; text-align: left; }
+.term-row .tm { font-size: 22px; order: 2; }
+.term-row .te { font-size: 15px; color: var(--muted); order: 1; }
+.term-more { padding: 0 4px 14px; font-size: 15px; line-height: 1.55; }
+.term-more p { margin: 6px 0 10px; }
