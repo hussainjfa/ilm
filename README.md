@@ -1,0 +1,29 @@
+# Ilm — personal Islamic knowledge reader (phase 1)
+
+A web app you install on your iPhone home screen. No accounts, no server. Your progress, highlights and notes are stored on the phone.
+
+## Folders
+- `app/` is the whole app. This is the folder you put online.
+- `raw/` holds the downloaded source texts (Shamela via turath.io, and OpenITI).
+- `tools/build_books.py` turns `raw/` into `app/data/` (the readings and the Jalalayn tafsir).
+- `tools/make_icons.py` draws the app icons.
+
+## Run it on the Mac
+```bash
+python3 -m http.server 8765 --directory app
+```
+Then open http://localhost:8765
+
+## After changing books or app code
+1. `python3 -I tools/build_books.py`
+2. In `app/sw.js`, bump `VERSION` (e.g. `ilm-v1` → `ilm-v2`). Otherwise phones keep the old cached copy.
+
+## Books (Level 1)
+| Subject | Book | Source |
+|---|---|---|
+| Quran | al-Tibyan fi Adab Hamalat al-Quran (al-Nawawi) + Tafsir al-Jalalayn | shamela.ws 1969, 12876 |
+| Seerah | Nur al-Yaqin (al-Khudari) | shamela.ws 23692 |
+| 'Aqidah | Umm al-Barahin / al-Sanusiyya, used in place of 'Aqidat al-'Awam (no clean digital text found) | OpenITI JK001240 |
+| Fiqh | Safinat al-Naja (Salim b. Sumayr al-Hadrami) | OpenITI (Shamela repository 37367) |
+| Hadith | al-Arba'in al-Nawawiyya | shamela.ws 12836 |
+| Tazkiyah | Bidayat al-Hidaya (al-Ghazali) | shamela.ws 12718 |
