@@ -1,0 +1,635 @@
+/* Ilm — personal reader for Islamic knowledge.
+   Plain JavaScript, no build step. All your data stays on the device (localStorage). */
+"use strict";
+
+// ------------------------------------------------------------------ constants
+
+const SUBJECTS = [
+  { id: "quran", en: "Quran", ar: "القرآن وعلومه", glyph: "ق",
+    ladder: [null, ["مباحث في علوم القرآن", "مناع القطان"], ["تفسير ابن كثير (سور مختارة)", "الحافظ ابن كثير"]] },
+  { id: "seerah", en: "Seerah", ar: "السيرة", glyph: "س",
+    ladder: [null, ["الشمائل المحمدية", "الإمام الترمذي"], ["فقه السيرة", "د. محمد سعيد رمضان البوطي"]] },
+  { id: "aqidah", en: "'Aqidah", ar: "العقيدة", glyph: "ع",
+    ladder: [null, ["الخريدة البهية", "الإمام أحمد الدردير"], ["جوهرة التوحيد", "الإمام إبراهيم اللقاني"]] },
+  { id: "fiqh", en: "Fiqh", ar: "الفقه الشافعي", glyph: "ف",
+    ladder: [null, ["متن أبي شجاع (الغاية والتقريب)", "القاضي أبو شجاع"], ["عمدة السالك (مرجع)", "ابن النقيب المصري"]] },
+  { id: "hadith", en: "Hadith", ar: "الحديث", glyph: "ح",
+    ladder: [null, ["رياض الصالحين", "الإمام النووي"], ["الأدب المفرد", "الإمام البخاري"]] },
+  { id: "tazkiyah", en: "Tazkiyah", ar: "التزكية", glyph: "ز",
+    ladder: [null, ["منهاج العابدين", "الإمام الغزالي"], ["إحياء علوم الدين (فصول مختارة)", "الإمام الغزالي"]] },
+];
+const SUBJECT = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
+const BOOK_NOTES = {
+  sanusiyya: "Used in place of 'Aqidat al-'Awam, which has no reliable digital text yet. Both are standard Ash'ari first texts; Umm al-Barahin is denser, so go slowly.",
+  safina: "Source text has a few typing slips (e.g. missing alif in «محمد رسول الله»). Spacing slips were fixed; wording was not changed.",
+};
+const STORE_KEY = "ilm.v1";
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const ICON = {
+  back: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  aa: '<svg viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6 14h6M15 19l3-8 3 8M16 16.5h4"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 18l6-6-6-6"/></svg>',
+};
+
+// ------------------------------------------------------------------ state
+
+const defaults = () => ({
+  done: {},            // readingId -> ISO date finished
+  hl: [],              // highlights: {id, gid, doc, b, s, e, color, note, at}
+  notes: {},           // doc -> reading note text
+  rot: 0,              // index into SUBJECTS for "today"
+  settings: { size: 23, theme: "auto" },
+  last: null,          // {hash, y}
+});
+let S = load();
+function load() {
+  try { return Object.assign(defaults(), JSON.parse(localStorage.getItem(STORE_KEY) || "{}")); }
+  catch { return defaults(); }
+}
+let saveTimer;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
+    catch (e) { toast("Couldn't save — storage full? Export a backup in Settings."); }
+  }, 150);
+}
+function saveNow() { clearTimeout(saveTimer); localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+// ------------------------------------------------------------------ data
+
+let CATALOG = null;
+const BOOKS = {};
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + " " + r.status);
+  return r.json();
+}
+async function catalog() { return CATALOG || (CATALOG = await getJSON("data/catalog.json")); }
+async function book(id) { return BOOKS[id] || (BOOKS[id] = await getJSON(`data/books/${id}.json`)); }
+const bookFor = subj => CATALOG.find(b => b.subject === subj && b.level === 1);
+const nextReading = b => b.readings.find(r => !S.done[r.id]) || null;
+const doneCount = b => b.readings.filter(r => S.done[r.id]).length;
+
+function todayPick() {
+  // Rotate through subjects; skip any subject whose current book is finished.
+  for (let k = 0; k < SUBJECTS.length; k++) {
+    const i = (S.rot + k) % SUBJECTS.length;
+    const b = bookFor(SUBJECTS[i].id);
+    const r = b && nextReading(b);
+    if (r) return { i, subject: SUBJECTS[i], book: b, reading: r };
+  }
+  return null;
+}
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const finishedToday = () => Object.values(S.done).some(d => d === todayISO());
+
+// ------------------------------------------------------------------ helpers
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let toastTimer;
+function toast(msg, ms = 2600) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), ms);
+}
+function applySettings() {
+  const root = document.documentElement;
+  const th = S.settings.theme;
+  const dark = th === "dark" || (th === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  root.dataset.theme = th === "sepia" ? "sepia" : dark ? "dark" : "light";
+  root.style.setProperty("--reader-size", S.settings.size + "px");
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applySettings);
+applySettings();
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? "Sabah al-khayr" : h < 18 ? "Assalamu 'alaykum" : "Masa' al-khayr";
+}
+
+// ------------------------------------------------------------------ router
+
+window.addEventListener("hashchange", route);
+async function route() {
+  hideSelbar();
+  closeSheet();
+  await catalog();
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  const [view, a, b] = parts;
+  window.scrollTo(0, 0);
+  try {
+    if (!view) return homeView();
+    if (view === "subject") return subjectView(a);
+    if (view === "read") return readerView(a, b);
+    if (view === "tafsir") return a ? tafsirSurahView(+a) : tafsirIndexView();
+    if (view === "notes") return notesView(a || "highlights");
+    if (view === "settings") return settingsView();
+    homeView();
+  } catch (e) {
+    console.error(e);
+    app.innerHTML = `<div class="page"><p class="empty">Something went wrong loading this page.<br>${esc(e.message)}</p><p style="text-align:center"><a class="btn" href="#/">Home</a></p></div>`;
+  }
+}
+const go = h => { location.hash = h; };
+
+// ------------------------------------------------------------------ home
+
+function homeView() {
+  const pick = todayPick();
+  const doneToday = finishedToday();
+  const days = [...Array(7)].map((_, k) => {
+    const d = new Date(); d.setDate(d.getDate() - (6 - k));
+    const iso = d.toISOString().slice(0, 10);
+    return Object.values(S.done).includes(iso);
+  });
+  const totalDone = Object.keys(S.done).length;
+  const hlCount = new Set(S.hl.map(h => h.gid)).size;
+  const noteCount = Object.values(S.notes).filter(Boolean).length + S.hl.filter(h => h.note).length;
+
+  app.innerHTML = `<div class="page">
+    <div class="topbar"><span style="flex:1"></span><a class="icon-btn" href="#/settings" aria-label="Settings">${ICON.gear}</a></div>
+    <h1 class="hello">${greeting()}</h1>
+    <p class="sub">${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
+
+    ${pick ? `<a class="card today" href="#/read/${pick.book.id}/${pick.reading.id}">
+      <div class="kicker">${doneToday ? "Done for today · next up" : "Today's reading"} · ${pick.subject.en}</div>
+      <div class="book">${esc(pick.book.title)}</div>
+      <div class="rtitle">${esc(pick.reading.title)}</div>
+      <div class="meta"><span>~${pick.reading.minutes} min · ${doneCount(pick.book) + 1} of ${pick.book.readings.length}</span><span class="btn small">${doneToday ? "Read more" : "Start"}</span></div>
+      <div class="streak" title="Last 7 days">${days.map(on => `<i class="${on ? "on" : ""}"></i>`).join("")}</div>
+    </a>` : `<div class="card today"><div class="kicker">All Level 1 books finished</div><p>Masha'Allah. Level 2 books come in the next phase.</p></div>`}
+
+    <div class="nav-row">
+      <a class="card" href="#/notes/highlights"><span class="n">${hlCount}</span>Highlights</a>
+      <a class="card" href="#/notes/notes"><span class="n">${noteCount}</span>Notes</a>
+      <a class="card" href="#/tafsir"><span class="n ar">ق</span>Tafsir</a>
+    </div>
+
+    <div class="section-label">Your path</div>
+    <div class="subjects">
+      ${SUBJECTS.map(s => {
+        const b = bookFor(s.id); const n = doneCount(b); const nr = nextReading(b);
+        return `<a class="card subject" href="#/subject/${s.id}">
+          <div class="glyph">${s.glyph}</div>
+          <div class="body">
+            <div class="name">${s.en}<span class="ar">${s.ar}</span></div>
+            <div class="next ar" style="text-align:left;direction:rtl">${esc(b.title)}${nr ? " · " + esc(nr.title) : " · ✓"}</div>
+            <div class="bar"><i style="width:${(100 * n / b.readings.length).toFixed(1)}%"></i></div>
+          </div>
+          <span class="chev">${ICON.chev}</span>
+        </a>`;
+      }).join("")}
+    </div>
+    <p class="fine" style="margin-top:22px;text-align:center">${totalDone} readings finished · Level 1</p>
+  </div>`;
+}
+
+// ------------------------------------------------------------------ subject
+
+function subjectView(id) {
+  const s = SUBJECT[id]; if (!s) return go("/");
+  const b = bookFor(id);
+  const nr = nextReading(b);
+  app.innerHTML = `<div class="page">
+    <div class="topbar"><a class="icon-btn" href="#/" aria-label="Back">${ICON.back}</a><div class="title">${s.en} · <span class="ar">${s.ar}</span></div><span class="icon-btn"></span></div>
+    <div class="section-label">Ladder</div>
+    <div class="ladder">
+      ${s.ladder.map((L, i) => i === 0
+        ? `<div class="card level current"><div class="lv">LEVEL 1</div><div class="bk">${esc(b.title)}<div class="by">${esc(b.author)}</div>
+            ${BOOK_NOTES[b.id] ? `<span class="tag">${esc(BOOK_NOTES[b.id])}</span>` : ""}</div></div>`
+        : `<div class="card level locked"><div class="lv">LEVEL ${i + 1}</div><div class="bk">${esc(L[0])}<div class="by">${esc(L[1])}</div><span class="tag">Unlocks after Level ${i} · added in a later phase</span></div></div>`
+      ).join("")}
+    </div>
+    ${id === "quran" ? `<a class="card subject" href="#/tafsir" style="margin-top:10px"><div class="glyph">ت</div><div class="body"><div class="name">Tafsir al-Jalalayn<span class="ar">تفسير الجلالين</span></div><div class="next">Read alongside your recitation — any surah, any time</div></div><span class="chev">${ICON.chev}</span></a>` : ""}
+    <div class="section-label">Readings · ${doneCount(b)} of ${b.readings.length}</div>
+    <ul class="readings">
+      ${b.readings.map((r, i) => `<li class="${S.done[r.id] ? "done" : r === nr ? "next" : ""}"><a href="#/read/${b.id}/${r.id}">
+        <span class="num">${S.done[r.id] ? "✓" : i + 1}</span><span class="rt">${esc(r.title)}</span><span class="mins">${r.minutes}m</span></a></li>`).join("")}
+    </ul>
+    <p class="source">Source: ${esc(b.source)}</p>
+  </div>`;
+}
+
+// ------------------------------------------------------------------ reader (books + tafsir share this)
+
+let DOC = null; // {id, bookTitle, author, subject, title, blocks, labels?}
+
+async function readerView(bookId, readingId) {
+  const b = await book(bookId);
+  const idx = b.readings.findIndex(r => r.id === readingId);
+  const r = b.readings[idx]; if (!r) return go("/subject/" + b.subject);
+  const next = b.readings[idx + 1];
+  DOC = { id: r.id, bookTitle: b.title, author: b.author, subject: b.subject, title: r.title, blocks: r.blocks };
+  const isDone = !!S.done[r.id];
+
+  app.innerHTML = `<div class="page">
+    ${readerTop(`#/subject/${b.subject}`, SUBJECT[b.subject].en)}
+    <header class="doc-head"><div class="bk">${esc(b.title)}</div><h1>${esc(r.title)}</h1>
+      <div class="meta">Reading ${idx + 1} of ${b.readings.length} · ~${r.minutes} min</div></header>
+    <article class="doc" id="doc">${renderBlocks(DOC)}</article>
+    ${r.fn.length ? `<details class="footnotes"><summary>Editor's footnotes (${r.fn.length})</summary><ol>${r.fn.map(f => `<li>${esc(f)}</li>`).join("")}</ol></details>` : ""}
+    <section class="after">
+      <div>
+        <div class="section-label" style="margin-top:0">Your notes on this reading</div>
+        <textarea id="rnote" placeholder="What did you learn? What do you want to remember or ask about?">${esc(S.notes[r.id] || "")}</textarea>
+        <div class="saved" id="saved"></div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="askAll">Ask Claude about this reading</button>
+      </div>
+      <div class="row">
+        ${isDone
+          ? `<button class="btn ghost" id="undone">Mark as not finished</button>${next ? `<a class="btn" href="#/read/${b.id}/${next.id}">Next reading</a>` : ""}`
+          : `<button class="btn" id="finish">Finished ✓</button>`}
+      </div>
+    </section>
+    <p class="source">${esc(b.author)} · <a href="${b.source.startsWith("http") ? esc(b.source) : "#"}" target="_blank" rel="noopener">${esc(b.source)}</a></p>
+  </div>`;
+
+  wireReader();
+  const note = $("#rnote");
+  note.addEventListener("input", () => { S.notes[r.id] = note.value; save(); $("#saved").textContent = "Saved"; });
+  $("#askAll").onclick = () => askSheet(DOC.blocks.map(x => x.x).join("\n"), true);
+  const fin = $("#finish");
+  if (fin) fin.onclick = () => {
+    S.done[r.id] = todayISO();
+    const pick = todayPick();
+    // advance the rotation only when you finish today's subject
+    if (SUBJECTS[S.rot]?.id === b.subject) S.rot = (S.rot + 1) % SUBJECTS.length;
+    saveNow();
+    toast(pick ? "Finished. Barak Allahu fik." : "Book finished!");
+    go("/");
+  };
+  const und = $("#undone");
+  if (und) und.onclick = () => { delete S.done[r.id]; saveNow(); readerView(bookId, readingId); };
+  restoreScroll();
+}
+
+function readerTop(backHref, label) {
+  return `<div class="reader-top" id="rtop"><div class="topbar" style="margin:0">
+    <a class="icon-btn" href="${backHref}" aria-label="Back">${ICON.back}</a>
+    <div class="title" style="font-weight:500;color:var(--muted);font-size:15px">${esc(label)}</div>
+    <button class="icon-btn" id="aa" aria-label="Text size">${ICON.aa}</button></div><div class="progress" id="prog"></div></div>`;
+}
+
+function renderBlocks(doc) {
+  return doc.blocks.map((blk, i) => {
+    const inner = renderMarked(blk.x, S.hl.filter(h => h.doc === doc.id && h.b === i));
+    const lab = doc.labels ? `<span class="ayah-n" contenteditable="false">${esc(doc.labels[i])}</span>` : "";
+    return blk.t === "h" ? `<h2 data-b="${i}">${inner}</h2>` : `<p data-b="${i}">${lab}<span class="tx">${inner}</span></p>`;
+  }).join("");
+}
+
+function renderMarked(text, hls) {
+  if (!hls.length) return esc(text);
+  const cuts = new Set([0, text.length]);
+  hls.forEach(h => { cuts.add(Math.max(0, h.s)); cuts.add(Math.min(text.length, h.e)); });
+  const pts = [...cuts].sort((a, b) => a - b);
+  let out = "";
+  for (let k = 0; k < pts.length - 1; k++) {
+    const a = pts[k], z = pts[k + 1], seg = esc(text.slice(a, z));
+    const cover = hls.filter(h => h.s <= a && h.e >= z);
+    if (!cover.length) { out += seg; continue; }
+    const h = cover[cover.length - 1];
+    const noted = S.hl.some(x => x.gid === h.gid && x.note);
+    out += `<mark class="hl ${h.color}${noted ? " has-note" : ""}" data-gid="${h.gid}">${seg}</mark>`;
+  }
+  return out;
+}
+
+function rerenderDoc() {
+  const el = $("#doc"); if (!el || !DOC) return;
+  el.innerHTML = renderBlocks(DOC);
+}
+
+function wireReader() {
+  $("#aa").onclick = textSheet;
+  const top = $("#rtop"), prog = $("#prog");
+  const onScroll = () => {
+    top.classList.toggle("scrolled", scrollY > 10);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, 100 * scrollY / h) : 0) + "%";
+    S.last = { hash: location.hash, y: Math.round(scrollY) }; save();
+  };
+  window.onscroll = onScroll;
+  $("#doc").addEventListener("click", e => {
+    const m = e.target.closest("mark.hl");
+    if (m && document.getSelection().isCollapsed) highlightSheet(m.dataset.gid);
+  });
+}
+function restoreScroll() {
+  if (S.last && S.last.hash === location.hash) requestAnimationFrame(() => window.scrollTo(0, S.last.y));
+}
+
+// ------------------------------------------------------------------ selection → highlight / note / ask
+
+const selbar = $("#selbar");
+let selTimer;
+document.addEventListener("selectionchange", () => {
+  clearTimeout(selTimer);
+  selTimer = setTimeout(() => {
+    const sel = currentSelection();
+    if (sel) showSelbar(); else hideSelbar();
+  }, 120);
+});
+function showSelbar() { selbar.hidden = false; }
+function hideSelbar() { selbar.hidden = true; }
+
+// Returns [{b, s, e}] for the current selection inside #doc, or null.
+function currentSelection() {
+  const doc = $("#doc"); const sel = document.getSelection();
+  if (!doc || !sel || sel.isCollapsed || !sel.rangeCount) return null;
+  const range = sel.getRangeAt(0);
+  if (!doc.contains(range.commonAncestorContainer)) return null;
+  const blocks = [...doc.querySelectorAll("[data-b]")].filter(el => range.intersectsNode(el));
+  const parts = [];
+  for (const el of blocks) {
+    const tx = el.querySelector(".tx") || el;
+    const len = tx.textContent.length;
+    const s = tx.contains(range.startContainer) ? offsetIn(tx, range.startContainer, range.startOffset) : 0;
+    const e = tx.contains(range.endContainer) ? offsetIn(tx, range.endContainer, range.endOffset) : len;
+    if (e > s) parts.push({ b: +el.dataset.b, ...snapWords(DOC.blocks[+el.dataset.b].x, s, e) });
+  }
+  return parts.length ? parts : null;
+}
+// Grow a selection to whole words: cutting an Arabic word breaks its letter joining.
+function snapWords(text, s, e) {
+  while (s > 0 && !/\s/.test(text[s - 1])) s--;
+  while (e < text.length && !/\s/.test(text[e])) e++;
+  while (s < e && /\s/.test(text[s])) s++;
+  while (e > s && /\s/.test(text[e - 1])) e--;
+  return { s, e };
+}
+function offsetIn(root, node, off) {
+  const r = document.createRange();
+  r.setStart(root, 0);
+  try { r.setEnd(node, off); } catch { return 0; }
+  return r.toString().length;
+}
+function selectionText(parts) {
+  return parts.map(p => DOC.blocks[p.b].x.slice(p.s, p.e)).join("\n");
+}
+
+let pendingSel = null;
+selbar.addEventListener("pointerdown", e => { pendingSel = currentSelection(); e.preventDefault(); });
+selbar.addEventListener("click", async e => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  const parts = pendingSel || currentSelection(); pendingSel = null;
+  if (!parts) return hideSelbar();
+  const text = selectionText(parts);
+  if (btn.dataset.color) { addHighlight(parts, btn.dataset.color); clearSel(); toast("Highlighted"); }
+  else if (btn.dataset.act === "note") { const gid = addHighlight(parts, "gold"); clearSel(); highlightSheet(gid, true); }
+  else if (btn.dataset.act === "ask") { clearSel(); askSheet(text, false); }
+  else if (btn.dataset.act === "copy") { await copy(text); clearSel(); toast("Copied"); }
+});
+function clearSel() { document.getSelection().removeAllRanges(); hideSelbar(); }
+
+function addHighlight(parts, color) {
+  const gid = "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  parts.forEach((p, k) => S.hl.push({ id: gid + "-" + k, gid, doc: DOC.id, b: p.b, s: p.s, e: p.e, color, note: "", at: new Date().toISOString(),
+    book: DOC.bookTitle, title: DOC.title, href: location.hash, text: DOC.blocks[p.b].x.slice(p.s, p.e) }));
+  saveNow(); rerenderDoc();
+  return gid;
+}
+
+// ------------------------------------------------------------------ sheets
+
+const sheetWrap = $("#sheet-wrap"), sheet = $("#sheet");
+sheetWrap.addEventListener("click", e => { if (e.target.dataset.close !== undefined) closeSheet(); });
+function openSheet(html) { sheet.innerHTML = `<div class="grab"></div>` + html; sheetWrap.hidden = false; hideSelbar(); }
+function closeSheet() { sheetWrap.hidden = true; sheet.innerHTML = ""; }
+
+function highlightSheet(gid, focusNote = false) {
+  const group = S.hl.filter(h => h.gid === gid); if (!group.length) return;
+  const text = group.map(h => h.text).join("\n");
+  openSheet(`<h3>Highlight</h3>
+    <div class="quote">${esc(text)}</div>
+    <div class="swatches" style="display:flex;gap:10px;margin-bottom:14px">
+      ${["gold", "green", "blue", "rose"].map(c => `<button data-color="${c}" style="width:34px;height:34px;border-radius:17px;${group[0].color === c ? "outline:3px solid var(--accent);outline-offset:2px" : ""}" aria-label="${c}"></button>`).join("")}
+    </div>
+    <textarea id="hnote" placeholder="Your note on this passage">${esc(group[0].note || "")}</textarea>
+    <div class="actions"><button class="btn ghost" id="hask">Ask Claude</button><button class="btn" id="hsave">Save</button></div>
+    <p class="hint"><button class="danger" id="hdel">Remove highlight</button></p>`);
+  if (focusNote) setTimeout(() => $("#hnote").focus(), 250);
+  sheet.querySelectorAll("[data-color]").forEach(b => b.onclick = () => {
+    group.forEach(h => (h.color = b.dataset.color)); saveNow(); rerenderDoc(); highlightSheet(gid);
+  });
+  $("#hsave").onclick = () => { group[0].note = $("#hnote").value.trim(); saveNow(); rerenderDoc(); closeSheet(); toast("Saved"); };
+  $("#hask").onclick = () => { group[0].note = $("#hnote").value.trim(); saveNow(); askSheet(text, false); };
+  $("#hdel").onclick = () => { S.hl = S.hl.filter(h => h.gid !== gid); saveNow(); rerenderDoc(); closeSheet(); toast("Removed"); };
+}
+
+function textSheet() {
+  const sizes = [19, 21, 23, 26, 29, 33];
+  openSheet(`<h3>Text</h3>
+    <div class="card settings-card">
+      <div class="set-row"><span>Size</span><div class="seg" id="sz">${sizes.map(s => `<button data-s="${s}" class="${S.settings.size === s ? "on" : ""}" style="font-size:${10 + s / 3}px">ع</button>`).join("")}</div></div>
+      <div class="set-row"><span>Theme</span><div class="seg" id="th">${["auto", "light", "sepia", "dark"].map(t => `<button data-t="${t}" class="${S.settings.theme === t ? "on" : ""}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div></div>
+    </div>`);
+  sheet.querySelectorAll("#sz button").forEach(b => b.onclick = () => { S.settings.size = +b.dataset.s; save(); applySettings(); textSheet(); });
+  sheet.querySelectorAll("#th button").forEach(b => b.onclick = () => { S.settings.theme = b.dataset.t; save(); applySettings(); textSheet(); });
+}
+
+// ------------------------------------------------------------------ Ask Claude (no API: copy + open the Claude app)
+
+const ASK_PRESETS = [
+  ["Explain this simply", "Explain this passage simply: give a clear English translation, explain the key Arabic terms, and tell me the main point."],
+  ["Translate it", "Translate this passage into clear English, staying close to the Arabic. Note any term that has a technical meaning in this science."],
+  ["What's the lesson for me?", "What is the practical lesson or benefit of this passage for my own life and worship? Keep it grounded in what the text actually says."],
+  ["Give me the background", "Give me the background I need to understand this passage: who or what is being referred to, and any context from the seerah, hadith or scholarly tradition."],
+];
+
+function buildPrompt(passage, whole, question) {
+  const subj = SUBJECT[DOC.subject];
+  return `I'm reading «${DOC.bookTitle}» by ${DOC.author} (${subj.en} / ${subj.ar}), section: «${DOC.title}».
+I follow the Shafi'i madhhab and Ash'ari 'aqidah (Ahl al-Sunnah wal-Jama'ah). I'm a regular Muslim learning for myself, not a full-time student of knowledge.
+
+${whole ? "The whole reading" : "The passage"}:
+"""
+${passage}
+"""
+
+${question}
+
+How to answer:
+- Base the explanation on this text and on the well-known Shafi'i and Ash'ari commentaries. Quote the key Arabic phrases you are explaining.
+- If you are not sure about something (a ruling, a hadith's grading, an attribution), say so plainly instead of guessing.
+- Don't give me a fatwa for my personal situation; tell me when I should ask a qualified scholar.`;
+}
+
+function askSheet(passage, whole) {
+  const short = passage.length > 900 ? passage.slice(0, 900) + " …" : passage;
+  openSheet(`<h3>Ask Claude</h3>
+    <div class="quote">${esc(short)}</div>
+    <div class="choices">${ASK_PRESETS.map((p, i) => `<button class="choice" data-i="${i}">${p[0]}</button>`).join("")}</div>
+    <input type="text" id="q" placeholder="Or type your own question…" enterkeyhint="send">
+    <div class="actions"><button class="btn" id="qgo">Ask</button></div>
+    <p class="hint">This copies the passage and your question, then opens Claude. If the question isn't already filled in there, paste it.</p>`);
+  const send = async question => {
+    const prompt = buildPrompt(passage, whole, question);
+    await copy(prompt);
+    // Short prompts can be pre-filled through the link; long ones rely on the clipboard.
+    const enc = encodeURIComponent(prompt);
+    const url = enc.length < 7000 ? "https://claude.ai/new?q=" + enc : "https://claude.ai/new";
+    closeSheet();
+    toast("Copied — opening Claude", 3500);
+    setTimeout(() => window.open(url, "_blank"), 350);
+  };
+  sheet.querySelectorAll(".choice").forEach(b => b.onclick = () => send(ASK_PRESETS[+b.dataset.i][1]));
+  const q = $("#q");
+  $("#qgo").onclick = () => send(q.value.trim() || ASK_PRESETS[0][1]);
+  q.addEventListener("keydown", e => { if (e.key === "Enter") $("#qgo").click(); });
+}
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); return true;
+  }
+}
+
+// ------------------------------------------------------------------ tafsir al-Jalalayn
+
+let SURAHS = null;
+async function tafsirIndexView() {
+  SURAHS = SURAHS || await getJSON("data/jalalayn/index.json");
+  app.innerHTML = `<div class="page">
+    <div class="topbar"><a class="icon-btn" href="#/subject/quran" aria-label="Back">${ICON.back}</a><div class="title">Tafsir al-Jalalayn</div><span class="icon-btn"></span></div>
+    <p class="fine" style="margin:4px 0 16px">By Jalal al-Din al-Mahalli and Jalal al-Din al-Suyuti, both Shafi'i and Ash'ari. Short enough to read next to the ayat you recite. Highlights and notes work here too.</p>
+    <div class="surahs">${SURAHS.map(s => `<a class="card" href="#/tafsir/${s.n}"><span class="sn">${s.n}</span><span class="nm">${esc(s.name)}</span></a>`).join("")}</div>
+  </div>`;
+}
+
+async function tafsirSurahView(n) {
+  const s = await getJSON(`data/jalalayn/${n}.json`);
+  DOC = { id: "jalalayn-" + n, bookTitle: "تفسير الجلالين", author: "الجلال المحلي والجلال السيوطي", subject: "quran",
+    title: "سورة " + s.name, blocks: s.ayat.map(a => ({ t: "p", x: a.x })), labels: s.ayat.map(a => a.n) };
+  app.innerHTML = `<div class="page">
+    ${readerTop("#/tafsir", "Tafsir al-Jalalayn")}
+    <header class="doc-head"><div class="bk">تفسير الجلالين</div><h1>سورة ${esc(s.name)}</h1><div class="meta">${s.ayat.length} entries</div></header>
+    <article class="doc" id="doc">${renderBlocks(DOC)}</article>
+    <section class="after">
+      <div><div class="section-label" style="margin-top:0">Your notes on this surah</div>
+      <textarea id="rnote" placeholder="Reflections on this surah…">${esc(S.notes[DOC.id] || "")}</textarea><div class="saved" id="saved"></div></div>
+      <div class="row">${n > 1 ? `<a class="btn ghost" href="#/tafsir/${n - 1}">Previous surah</a>` : ""}${n < 114 ? `<a class="btn" href="#/tafsir/${n + 1}">Next surah</a>` : ""}</div>
+    </section>
+    <p class="source"><a href="https://shamela.ws/book/12876" target="_blank" rel="noopener">shamela.ws/book/12876</a></p>
+  </div>`;
+  wireReader();
+  const note = $("#rnote");
+  note.addEventListener("input", () => { S.notes[DOC.id] = note.value; save(); $("#saved").textContent = "Saved"; });
+  restoreScroll();
+}
+
+// ------------------------------------------------------------------ notes & highlights
+
+async function notesView(tab) {
+  const groups = {};
+  if (tab === "highlights") {
+    const seen = new Set();
+    S.hl.slice().reverse().forEach(h => {
+      if (seen.has(h.gid)) return; seen.add(h.gid);
+      const parts = S.hl.filter(x => x.gid === h.gid);
+      (groups[h.book] = groups[h.book] || []).push({ ...parts[0], text: parts.map(p => p.text).join(" … "), note: parts[0].note });
+    });
+  } else {
+    // reading notes + highlight notes
+    for (const [doc, text] of Object.entries(S.notes)) {
+      if (!text || !text.trim()) continue;
+      const info = await docInfo(doc);
+      (groups[info.book] = groups[info.book] || []).push({ note: text, title: info.title, href: info.href, kind: "reading" });
+    }
+    S.hl.filter(h => h.note).forEach(h => (groups[h.book] = groups[h.book] || []).push({ ...h, kind: "hl" }));
+  }
+  const books = Object.keys(groups);
+  app.innerHTML = `<div class="page">
+    <div class="topbar"><a class="icon-btn" href="#/" aria-label="Back">${ICON.back}</a><div class="title">Your notebook</div><span class="icon-btn"></span></div>
+    <div class="tabs"><button class="${tab === "highlights" ? "on" : ""}" data-t="highlights">Highlights</button><button class="${tab === "notes" ? "on" : ""}" data-t="notes">Notes</button></div>
+    ${books.length ? books.map(bk => `<div class="notes-group"><h4>${esc(bk)}</h4>
+      ${groups[bk].map(h => `<a class="card hl-item" href="${esc(h.href)}">
+        ${h.text ? `<div class="q ${h.color || ""}">${esc(h.text)}</div>` : ""}
+        ${h.note ? `<div class="n">${esc(h.note)}</div>` : ""}
+        <div class="w ar" style="text-align:left">${esc(h.title)}</div></a>`).join("")}
+    </div>`).join("") : `<p class="empty">${tab === "highlights" ? "Select text while reading and tap a colour to highlight it." : "Notes you write under a reading or on a highlight show up here."}</p>`}
+  </div>`;
+  app.querySelectorAll(".tabs button").forEach(b => b.onclick = () => go("/notes/" + b.dataset.t));
+}
+
+async function docInfo(docId) {
+  if (docId.startsWith("jalalayn-")) {
+    SURAHS = SURAHS || await getJSON("data/jalalayn/index.json");
+    const n = +docId.split("-")[1];
+    return { book: "تفسير الجلالين", title: "سورة " + (SURAHS[n - 1]?.name || n), href: "#/tafsir/" + n };
+  }
+  for (const b of CATALOG) {
+    const r = b.readings.find(x => x.id === docId);
+    if (r) return { book: b.title, title: r.title, href: `#/read/${b.id}/${r.id}` };
+  }
+  return { book: "—", title: docId, href: "#/" };
+}
+
+// ------------------------------------------------------------------ settings & backup
+
+function settingsView() {
+  const used = new Blob([localStorage.getItem(STORE_KEY) || ""]).size;
+  app.innerHTML = `<div class="page">
+    <div class="topbar"><a class="icon-btn" href="#/" aria-label="Back">${ICON.back}</a><div class="title">Settings</div><span class="icon-btn"></span></div>
+    <div class="section-label">Reading</div>
+    <div class="card settings-card">
+      <div class="set-row"><span>Text size</span><div class="seg" id="sz">${[19, 21, 23, 26, 29, 33].map(s => `<button data-s="${s}" class="${S.settings.size === s ? "on" : ""}" style="font-family:var(--ar);font-size:${10 + s / 3}px">ع</button>`).join("")}</div></div>
+      <div class="set-row"><span>Theme</span><div class="seg" id="th">${["auto", "light", "sepia", "dark"].map(t => `<button data-t="${t}" class="${S.settings.theme === t ? "on" : ""}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div></div>
+    </div>
+    <div class="section-label">Backup</div>
+    <div class="card">
+      <p class="fine" style="margin-top:0">Your progress, highlights and notes live only on this phone (${(used / 1024).toFixed(1)} KB). Export a backup now and then — if you delete the app from your home screen, iPhone deletes this data with it.</p>
+      <div class="row" style="display:flex;gap:10px"><button class="btn" id="exp" style="flex:1">Export backup</button><label class="btn ghost" style="flex:1">Import<input type="file" id="imp" accept="application/json,.json" hidden></label></div>
+    </div>
+    <div class="section-label">About</div>
+    <div class="card fine">
+      Texts come from al-Maktaba al-Shamela (shamela.ws) and the OpenITI corpus. Readings are split into roughly 10–15 minute pieces at chapter boundaries.<br><br>
+      "Ask Claude" copies the passage with your question and opens Claude. Claude can make mistakes: for rulings that affect you, ask a qualified scholar.
+    </div>
+    <p class="source"><button class="danger" id="reset">Reset all progress…</button></p>
+  </div>`;
+  app.querySelectorAll("#sz button").forEach(b => b.onclick = () => { S.settings.size = +b.dataset.s; save(); applySettings(); settingsView(); });
+  app.querySelectorAll("#th button").forEach(b => b.onclick = () => { S.settings.theme = b.dataset.t; save(); applySettings(); settingsView(); });
+  $("#exp").onclick = exportBackup;
+  $("#imp").onchange = e => importBackup(e.target.files[0]);
+  $("#reset").onclick = () => {
+    if (confirm("Delete all progress, highlights and notes on this phone? Export a backup first if you might want them.")) {
+      S = defaults(); saveNow(); applySettings(); toast("Reset"); go("/");
+    }
+  };
+}
+
+async function exportBackup() {
+  const name = `ilm-backup-${todayISO()}.json`;
+  const blob = new Blob([JSON.stringify(S, null, 1)], { type: "application/json" });
+  const file = new File([blob], name, { type: "application/json" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function importBackup(file) {
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || typeof data !== "object" || !("done" in data) || !Array.isArray(data.hl)) throw new Error("not an Ilm backup");
+    if (!confirm("Replace what's on this phone with this backup?")) return;
+    S = Object.assign(defaults(), data); saveNow(); applySettings(); toast("Backup restored"); go("/");
+  } catch (e) { toast("Couldn't read that file: " + e.message); }
+}
+
+// ------------------------------------------------------------------ boot
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+route();
