@@ -23,7 +23,7 @@ const SUBJECTS = [
 const SUBJECT = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
 const BOOK_NOTES = {
   sanusiyya: "Used in place of 'Aqidat al-'Awam, which has no reliable digital text yet. Both are standard Ash'ari first texts; Umm al-Barahin is denser, so go slowly.",
-  maqsad: "Starts with the names themselves. The heavy opening chapters (on the name vs. the named) come at the end, marked optional.",
+  maqsad: "Suggested order: readings 34–35 first (why knowing a name should change you — the basis of every «تنبيه»), then the names from 1. Today's reading follows this order. 36–37 are his aside on the limits of knowing Allah. Readings marked optional are theory.",
   abishuja: "Replaced Safinat al-Naja, whose only digital copy had missing and garbled items. Abi Shuja' is the standard Shafi'i first text; this edition is clean."
 };
 const STORE_KEY = "ilm.v1";
@@ -78,7 +78,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 let CATALOG = null;
 const BOOKS = {};
 // Bump with every release: the version tag makes even an old offline copy fetch fresh data.
-const APP_VERSION = "5";
+const APP_VERSION = "6";
 async function getJSON(url) {
   // no-cache = always ask the server whether the file changed (a quick "not modified" when it hasn't)
   const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + APP_VERSION, { cache: "no-cache" });
@@ -99,7 +99,9 @@ const hasAudio = rid => !!AUDIO.items[rid];
 async function book(id) { return BOOKS[id] || (BOOKS[id] = await getJSON(`data/books/${id}.json`)); }
 const bookFor = subj => CATALOG.find(b => b.subject === subj && b.level === 1);
 const activeSubjects = () => SUBJECTS.filter(s => bookFor(s.id));
-const nextReading = b => b.readings.find(r => !S.done[r.id]) || null;
+// A book can suggest an order different from the printed one (al-Maqsad: chapter 34–37 first).
+const inOrder = b => b.order ? b.order.map(id => b.readings.find(r => r.id === id)).filter(Boolean) : b.readings;
+const nextReading = b => inOrder(b).find(r => !S.done[r.id]) || null;
 const doneCount = b => b.readings.filter(r => S.done[r.id]).length;
 
 function todayPick() {
