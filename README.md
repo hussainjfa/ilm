@@ -16,7 +16,7 @@ Then open http://localhost:8765
 
 ## After changing books or app code
 1. `python3 -I tools/build_books.py`
-2. In `app/sw.js`, bump `VERSION` (e.g. `ilm-v1` → `ilm-v2`). Otherwise phones keep the old cached copy.
+2. Bump `VERSION` in `app/sw.js` AND `APP_VERSION` in `app/app.js` (keep them in step). Otherwise phones can keep old cached data.
 
 ## Books (Level 1)
 | Subject | Book | Source |

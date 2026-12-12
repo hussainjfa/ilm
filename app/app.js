@@ -77,8 +77,10 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 
 let CATALOG = null;
 const BOOKS = {};
+// Bump with every release: the version tag makes even an old offline copy fetch fresh data.
+const APP_VERSION = "4";
 async function getJSON(url) {
-  const r = await fetch(url);
+  const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + APP_VERSION);
   if (!r.ok) throw new Error(url + " " + r.status);
   return r.json();
 }
@@ -95,6 +97,7 @@ let AUDIO = { base: "", items: {} };   // items: readingId -> seconds
 const hasAudio = rid => !!AUDIO.items[rid];
 async function book(id) { return BOOKS[id] || (BOOKS[id] = await getJSON(`data/books/${id}.json`)); }
 const bookFor = subj => CATALOG.find(b => b.subject === subj && b.level === 1);
+const activeSubjects = () => SUBJECTS.filter(s => bookFor(s.id));
 const nextReading = b => b.readings.find(r => !S.done[r.id]) || null;
 const doneCount = b => b.readings.filter(r => S.done[r.id]).length;
 
@@ -209,7 +212,7 @@ function homeView() {
 
     <div class="section-label">Your path</div>
     <div class="subjects">
-      ${SUBJECTS.map(s => {
+      ${activeSubjects().map(s => {
         const b = bookFor(s.id); const n = doneCount(b); const nr = nextReading(b);
         return `<a class="card subject" href="#/subject/${s.id}">
           <div class="glyph">${s.glyph}</div>
@@ -261,8 +264,8 @@ async function namesView() {
 // ------------------------------------------------------------------ subject
 
 function subjectView(id) {
-  const s = SUBJECT[id]; if (!s) return go("/");
-  const b = bookFor(id);
+  const s = SUBJECT[id]; const b = s && bookFor(id);
+  if (!b) return go("/");
   const nr = nextReading(b);
   app.innerHTML = `<div class="page">
     <div class="topbar"><a class="icon-btn" href="#/" aria-label="Back">${ICON.back}</a><div class="title">${s.en} · <span class="ar">${s.ar}</span></div><span class="icon-btn"></span></div>

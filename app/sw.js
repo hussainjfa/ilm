@@ -1,6 +1,6 @@
 // Offline support: the app and all six books are saved on install;
 // tafsir surahs are saved the first time you open each one.
-const VERSION = "ilm-v3";
+const VERSION = "ilm-v4";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest",
   "fonts/Amiri-Regular.ttf", "fonts/Amiri-Bold.ttf",
@@ -26,8 +26,8 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   // Audio streams straight from the network (Safari needs real range requests for audio).
   if (e.request.destination === "audio" || url.pathname.endsWith(".mp3")) return;
-  // App code: network first so updates arrive, cache as fallback offline.
-  const isCode = /\/(index\.html|app\.js|style\.css|sw\.js|audio\.json)?$/.test(url.pathname) || url.pathname.endsWith("/");
+  // App code and all data (.json): network first so updates always arrive; saved copy only when offline.
+  const isCode = /\/(index\.html|app\.js|style\.css|sw\.js)?$/.test(url.pathname) || url.pathname.endsWith("/") || url.pathname.endsWith(".json");
   if (isCode) {
     e.respondWith(
       fetch(e.request).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return res; })
@@ -35,7 +35,7 @@ self.addEventListener("fetch", e => {
     );
     return;
   }
-  // Books, fonts, tafsir: cache first.
+  // Fonts and icons: cache first.
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
