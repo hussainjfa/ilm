@@ -65,12 +65,26 @@ def skip_ayat(text):
     return " ".join(out)
 
 
-def speakable(text):
+def norm_plain(t):
+    return re.sub(r"[أإآ]", "ا", DIAC.sub("", t))
+
+
+QURAN_MATCH_BOOKS = {"maqsad"}   # fully vowelled editions: find ayat by matching the Quran text instead
+
+
+def speakable(text, quran_match=False):
     for k, v in HONORIFICS.items():
         text = text.replace(k, v)
     text = re.sub(r"«[٠-٩0-9]+»|\(\s*[٠-٩0-9]+\s*\)|\[[٠-٩0-9]+\]", "", text)   # footnote markers
     text = re.sub(r"\(\s*(فصل)\s*\)", r"\1.", text)
-    text = skip_ayat(text)
+    if quran_match:
+        from quran_match import replace_ayat
+        text = re.sub(r"﴿[^﴾]*﴾", AYAH, text)
+        # The hadith listing the 99 names opens with the same words as al-Hashr 22–24: read it in full.
+        text = "\n".join(line if ("احصاها دخل" in norm_plain(line) or "القدوس السلام" in norm_plain(line)) else replace_ayat(line, AYAH.strip())
+                         for line in text.split("\n"))
+    else:
+        text = skip_ayat(text)
     text = text.replace("…", "،")
     text = re.sub(r"[()\[\]«»\"]", " ", text)
     text = re.sub(r"(،\s*){2,}", "، ", text)
@@ -89,7 +103,7 @@ def reading_text(rid):
 
 
 async def make(rid, voice, rate, max_words):
-    text = speakable(reading_text(rid))
+    text = speakable(reading_text(rid), rid.rsplit("-", 1)[0] in QURAN_MATCH_BOOKS)
     if max_words:
         text = " ".join(text.split()[:max_words])
     name = rid + (f"-{max_words}w" if max_words else "")

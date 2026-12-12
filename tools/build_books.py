@@ -374,6 +374,10 @@ def reading_title(titles, fallback, i, blocks=()):
     return f"{titles[0]} … {titles[-1]}"
 
 
+# Theory chapters that are still worth reading: the meaning of "enumerating" the names (27) and
+# why the servant's perfection lies in taking on the character the names point to (34–37).
+MAQSAD_NOT_OPTIONAL = {27, 34, 35, 36, 37}
+
 DENSE = {"arbain": 380, "safina": 330, "sanusiyya": 300, "abishuja": 400}   # mutun: shorter readings
 
 
@@ -412,6 +416,7 @@ def build_book(cfg):
     optional = False
     for i, r in enumerate(readings):
         optional = optional or any(b.get("opt") for b in r["blocks"])
+        is_opt = optional and not (cfg["id"] == "maqsad" and i + 1 in MAQSAD_NOT_OPTIONAL)
         fn = []
         body = []
         for b in r["blocks"]:
@@ -420,7 +425,7 @@ def build_book(cfg):
         w = sum(words(b["x"]) for b in body)
         out.append({
             "id": f"{cfg['id']}-{i + 1}",
-            "title": abishuja_title(r, i) if cfg["id"] == "abishuja" else ("(اختياري) " if optional else "") + short_title(
+            "title": abishuja_title(r, i) if cfg["id"] == "abishuja" else ("(اختياري) " if is_opt else "") + short_title(
                 "اسم الله" if cfg["id"] == "maqsad" and i == 0 else reading_title(r["titles"], cfg["title"], i, r["blocks"])),
             "words": w,
             "minutes": max(3, round(w / (45 if cfg["id"] in DENSE else 70))),   # slow, reflective Arabic reading
@@ -430,6 +435,11 @@ def build_book(cfg):
     book = {k: cfg[k] for k in ("id", "subject", "level", "title", "author")}
     book["source"] = source
     book["readings"] = out
+    if cfg["id"] == "maqsad":
+        # Suggested order: al-Ghazali's chapter on taking on the character the names point to (34–35) first.
+        # (35's second half and 36–37 are his aside on the limits of knowing Allah; they keep their place.)
+        n = len(out)
+        book["order"] = [f"maqsad-{k}" for k in [34, 35] + [k for k in range(1, n + 1) if k not in (34, 35)]]
     return book
 
 
@@ -479,6 +489,7 @@ def main():
         with open(os.path.join(OUT, "books", f"{book['id']}.json"), "w", encoding="utf-8") as f:
             json.dump(book, f, ensure_ascii=False, separators=(",", ":"))
         catalog.append({k: book[k] for k in ("id", "subject", "level", "title", "author", "source")}
+                       | ({"order": book["order"]} if "order" in book else {})
                        | {"readings": [{"id": r["id"], "title": r["title"], "minutes": r["minutes"]} for r in book["readings"]]})
         ws = [r["words"] for r in book["readings"]]
         print(f"{book['id']:10s} readings={len(ws):3d} words min/avg/max={min(ws)}/{sum(ws)//len(ws)}/{max(ws)}")

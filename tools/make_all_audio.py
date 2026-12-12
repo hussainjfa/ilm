@@ -12,9 +12,9 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edge_tts  # noqa: E402
-from make_audio import BOOKS, OUT, reading_text, speakable  # noqa: E402
+from make_audio import BOOKS, OUT, QURAN_MATCH_BOOKS, reading_text, speakable  # noqa: E402
 
-AUDIO_BOOKS = ["abishuja"]   # earlier run: sanusiyya, arbain, bidaya, nur-yaqin (and the dropped safina)
+AUDIO_BOOKS = ["maqsad"]   # earlier runs: sanusiyya, arbain, bidaya, nur-yaqin, abishuja (and the dropped safina)
 VOICE, RATE = "ar-SA-HamedNeural", "-5%"
 PARALLEL = 3
 
@@ -24,7 +24,7 @@ async def one(rid, sem, stats):
     if os.path.exists(path) and os.path.getsize(path) > 10_000:
         stats["skipped"] += 1
         return
-    text = speakable(reading_text(rid))
+    text = speakable(reading_text(rid), rid.rsplit("-", 1)[0] in QURAN_MATCH_BOOKS)
     async with sem:
         for attempt in range(4):
             try:
