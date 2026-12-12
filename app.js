@@ -11,6 +11,8 @@ const SUBJECTS = [
     ladder: [null, ["الشمائل المحمدية", "الإمام الترمذي"], ["فقه السيرة", "د. محمد سعيد رمضان البوطي"]] },
   { id: "aqidah", en: "'Aqidah", ar: "العقيدة", glyph: "ع",
     ladder: [null, ["الخريدة البهية", "الإمام أحمد الدردير"], ["جوهرة التوحيد", "الإمام إبراهيم اللقاني"]] },
+  { id: "asma", en: "Names of Allah", ar: "أسماء الله الحسنى", glyph: "ﷲ",
+    ladder: [null, ["شأن الدعاء", "الإمام الخطابي"], ["الأسماء والصفات", "الإمام البيهقي"]] },
   { id: "fiqh", en: "Fiqh", ar: "الفقه الشافعي", glyph: "ف",
     ladder: [null, ["متن أبي شجاع (الغاية والتقريب)", "القاضي أبو شجاع"], ["عمدة السالك (مرجع)", "ابن النقيب المصري"]] },
   { id: "hadith", en: "Hadith", ar: "الحديث", glyph: "ح",
@@ -21,6 +23,7 @@ const SUBJECTS = [
 const SUBJECT = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
 const BOOK_NOTES = {
   sanusiyya: "Used in place of 'Aqidat al-'Awam, which has no reliable digital text yet. Both are standard Ash'ari first texts; Umm al-Barahin is denser, so go slowly.",
+  maqsad: "Starts with the names themselves. The heavy opening chapters (on the name vs. the named) come at the end, marked optional.",
   safina: "Source text has a few typing slips (e.g. missing alif in «محمد رسول الله»). Spacing slips were fixed; wording was not changed.",
 };
 const STORE_KEY = "ilm.v1";
@@ -29,6 +32,12 @@ const ICON = {
   back: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
   gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   aa: '<svg viewBox="0 0 24 24"><path d="M4 19l5-14 5 14M6 14h6M15 19l3-8 3 8M16 16.5h4"/></svg>',
+  hp: '<svg viewBox="0 0 24 24" width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor" stroke="none"/></svg>',
+  back15: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><text x="12" y="15.5" font-size="7.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui" font-weight="700">15</text></svg>',
+  fwd15: '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/><text x="12" y="15.5" font-size="7.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="system-ui" font-weight="700">15</text></svg>',
+  close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   chev: '<svg viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><path d="M9 18l6-6-6-6"/></svg>',
 };
 
@@ -41,6 +50,8 @@ const defaults = () => ({
   rot: 0,              // index into SUBJECTS for "today"
   settings: { size: 23, theme: "auto" },
   last: null,          // {hash, y}
+  apos: {},            // readingId -> seconds listened (resume point)
+  rate: 1,             // audio playback speed
 });
 let S = load();
 function load() {
@@ -67,7 +78,17 @@ async function getJSON(url) {
   if (!r.ok) throw new Error(url + " " + r.status);
   return r.json();
 }
-async function catalog() { return CATALOG || (CATALOG = await getJSON("data/catalog.json")); }
+async function catalog() {
+  if (!CATALOG) {
+    CATALOG = await getJSON("data/catalog.json");
+    try { AUDIO = await getJSON("data/audio.json"); } catch { AUDIO = { base: "", items: {} }; }
+  }
+  return CATALOG;
+}
+let NAMES = null;
+async function names() { return NAMES || (NAMES = await getJSON("data/names.json")); }
+let AUDIO = { base: "", items: {} };   // items: readingId -> seconds
+const hasAudio = rid => !!AUDIO.items[rid];
 async function book(id) { return BOOKS[id] || (BOOKS[id] = await getJSON(`data/books/${id}.json`)); }
 const bookFor = subj => CATALOG.find(b => b.subject === subj && b.level === 1);
 const nextReading = b => b.readings.find(r => !S.done[r.id]) || null;
@@ -91,6 +112,14 @@ const finishedToday = () => Object.values(S.done).some(d => d === todayISO());
 const $ = (sel, el = document) => el.querySelector(sel);
 const app = $("#app");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Honorific ligature characters (﵊ ﷿ …): many fonts lack them, so show the words instead.
+// The character stays in the text (hidden), so highlight positions don't move.
+const LIG = { "ﷺ": "صلى الله عليه وسلم", "﵊": "عليه الصلاة والسلام", "﵁": "رضي الله عنه", "﷿": "عز وجل",
+  "﷾": "سبحانه وتعالى", "﵇": "عليه السلام", "﵂": "رضي الله عنها", "﵄": "رضي الله عنهما", "﵌": "صلى الله عليه وآله وسلم",
+  "﵀": "رحمه الله", "﵃": "رضي الله عنهم", "﵎": "تبارك وتعالى", "﵏": "رحمهم الله", "﵉": "عليهما السلام", "﵈": "عليهم السلام" };
+const LIG_RE = new RegExp("[" + Object.keys(LIG).join("") + "]", "g");
+const lig = html => html.replace(LIG_RE, c => `<span class="lig" data-t="${LIG[c]}"><span class="lig-c">${c}</span></span>`);
+const escA = s => lig(esc(s));
 let toastTimer;
 function toast(msg, ms = 2600) {
   const t = $("#toast"); t.textContent = msg; t.hidden = false;
@@ -124,7 +153,8 @@ async function route() {
   try {
     if (!view) return homeView();
     if (view === "subject") return subjectView(a);
-    if (view === "read") return readerView(a, b);
+    if (view === "read") return readerView(a, b, parts[3]);
+    if (view === "names") return namesView();
     if (view === "tafsir") return a ? tafsirSurahView(+a) : tafsirIndexView();
     if (view === "notes") return notesView(a || "highlights");
     if (view === "settings") return settingsView();
@@ -158,11 +188,12 @@ function homeView() {
     ${pick ? `<a class="card today" href="#/read/${pick.book.id}/${pick.reading.id}">
       <div class="kicker">${doneToday ? "Done for today · next up" : "Today's reading"} · ${pick.subject.en}</div>
       <div class="book">${esc(pick.book.title)}</div>
-      <div class="rtitle">${esc(pick.reading.title)}</div>
+      <div class="rtitle">${escA(pick.reading.title)}</div>
       <div class="meta"><span>~${pick.reading.minutes} min · ${doneCount(pick.book) + 1} of ${pick.book.readings.length}</span><span class="btn small">${doneToday ? "Read more" : "Start"}</span></div>
       <div class="streak" title="Last 7 days">${days.map(on => `<i class="${on ? "on" : ""}"></i>`).join("")}</div>
     </a>` : `<div class="card today"><div class="kicker">All Level 1 books finished</div><p>Masha'Allah. Level 2 books come in the next phase.</p></div>`}
 
+    <div id="nameday"></div>
     <div class="nav-row">
       <a class="card" href="#/notes/highlights"><span class="n">${hlCount}</span>Highlights</a>
       <a class="card" href="#/notes/notes"><span class="n">${noteCount}</span>Notes</a>
@@ -177,7 +208,7 @@ function homeView() {
           <div class="glyph">${s.glyph}</div>
           <div class="body">
             <div class="name">${s.en}<span class="ar">${s.ar}</span></div>
-            <div class="next ar" style="text-align:left;direction:rtl">${esc(b.title)}${nr ? " · " + esc(nr.title) : " · ✓"}</div>
+            <div class="next ar" style="text-align:left;direction:rtl">${esc(b.title)}${nr ? " · " + escA(nr.title) : " · ✓"}</div>
             <div class="bar"><i style="width:${(100 * n / b.readings.length).toFixed(1)}%"></i></div>
           </div>
           <span class="chev">${ICON.chev}</span>
@@ -185,6 +216,37 @@ function homeView() {
       }).join("")}
     </div>
     <p class="fine" style="margin-top:22px;text-align:center">${totalDone} readings finished · Level 1</p>
+  </div>`;
+  nameOfTheDay();
+}
+
+// One of the 99 names each day, with the opening of al-Ghazali's explanation.
+async function nameOfTheDay() {
+  const slot = $("#nameday"); if (!slot) return;
+  const list = await names();
+  const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
+  const nm = list[day % list.length];
+  const bk = await book("maqsad");
+  const r = bk.readings.find(x => x.id === nm.r);
+  let gist = "";
+  for (let k = nm.b; r && k < r.blocks.length && k < nm.b + 4; k++) {
+    if (r.blocks[k].t === "p") { gist = r.blocks[k].x; break; }
+  }
+  const w = gist.split(" "); gist = w.slice(0, 22).join(" ") + (w.length > 22 ? " …" : "");
+  if (!$("#nameday")) return;
+  slot.innerHTML = `<a class="card nameday" href="#/read/maqsad/${nm.r}/b${nm.b}">
+    <div class="kicker">Name of the day · ${nm.i} of 99</div>
+    <div class="nd-name">${esc(nm.n)}</div>
+    <div class="nd-gist">${escA(gist)}</div>
+  </a>`;
+}
+
+async function namesView() {
+  const list = await names();
+  app.innerHTML = `<div class="page">
+    <div class="topbar"><a class="icon-btn" href="#/subject/asma" aria-label="Back">${ICON.back}</a><div class="title">The 99 Names</div><span class="icon-btn"></span></div>
+    <p class="fine" style="margin:4px 0 16px">The list narrated by al-Tirmidhi, which al-Ghazali explains in al-Maqsad al-Asna. Tap a name to read his explanation of it.</p>
+    <div class="names-grid">${list.map(x => `<a class="card" href="#/read/maqsad/${x.r}/b${x.b}"><span class="sn">${x.i}</span><span class="nm">${esc(x.n)}</span></a>`).join("")}</div>
   </div>`;
 }
 
@@ -204,11 +266,12 @@ function subjectView(id) {
         : `<div class="card level locked"><div class="lv">LEVEL ${i + 1}</div><div class="bk">${esc(L[0])}<div class="by">${esc(L[1])}</div><span class="tag">Unlocks after Level ${i} · added in a later phase</span></div></div>`
       ).join("")}
     </div>
+    ${id === "asma" ? `<a class="card subject" href="#/names" style="margin-top:10px"><div class="glyph">٩٩</div><div class="body"><div class="name">The 99 Names<span class="ar">الأسماء الحسنى</span></div><div class="next">Tap any name to read al-Ghazali on it</div></div><span class="chev">${ICON.chev}</span></a>` : ""}
     ${id === "quran" ? `<a class="card subject" href="#/tafsir" style="margin-top:10px"><div class="glyph">ت</div><div class="body"><div class="name">Tafsir al-Jalalayn<span class="ar">تفسير الجلالين</span></div><div class="next">Read alongside your recitation — any surah, any time</div></div><span class="chev">${ICON.chev}</span></a>` : ""}
     <div class="section-label">Readings · ${doneCount(b)} of ${b.readings.length}</div>
     <ul class="readings">
       ${b.readings.map((r, i) => `<li class="${S.done[r.id] ? "done" : r === nr ? "next" : ""}"><a href="#/read/${b.id}/${r.id}">
-        <span class="num">${S.done[r.id] ? "✓" : i + 1}</span><span class="rt">${esc(r.title)}</span><span class="mins">${r.minutes}m</span></a></li>`).join("")}
+        <span class="num">${S.done[r.id] ? "✓" : i + 1}</span><span class="rt">${escA(r.title)}</span><span class="mins">${hasAudio(r.id) ? `<span class="hp" aria-label="has audio">${ICON.hp}</span>` : ""}${r.minutes}m</span></a></li>`).join("")}
     </ul>
     <p class="source">Source: ${esc(b.source)}</p>
   </div>`;
@@ -218,7 +281,7 @@ function subjectView(id) {
 
 let DOC = null; // {id, bookTitle, author, subject, title, blocks, labels?}
 
-async function readerView(bookId, readingId) {
+async function readerView(bookId, readingId, anchor) {
   const b = await book(bookId);
   const idx = b.readings.findIndex(r => r.id === readingId);
   const r = b.readings[idx]; if (!r) return go("/subject/" + b.subject);
@@ -228,8 +291,9 @@ async function readerView(bookId, readingId) {
 
   app.innerHTML = `<div class="page">
     ${readerTop(`#/subject/${b.subject}`, SUBJECT[b.subject].en)}
-    <header class="doc-head"><div class="bk">${esc(b.title)}</div><h1>${esc(r.title)}</h1>
-      <div class="meta">Reading ${idx + 1} of ${b.readings.length} · ~${r.minutes} min</div></header>
+    <header class="doc-head"><div class="bk">${esc(b.title)}</div><h1>${escA(r.title)}</h1>
+      <div class="meta">Reading ${idx + 1} of ${b.readings.length} · ~${r.minutes} min</div>
+      ${hasAudio(r.id) ? `<button class="btn ghost small listen" id="listen">${ICON.hp} Listen · ${Math.round(AUDIO.items[r.id] / 60)} min${S.apos[r.id] > 5 ? " · resume" : ""}</button>` : ""}</header>
     <article class="doc" id="doc">${renderBlocks(DOC)}</article>
     ${r.fn.length ? `<details class="footnotes"><summary>Editor's footnotes (${r.fn.length})</summary><ol>${r.fn.map(f => `<li>${esc(f)}</li>`).join("")}</ol></details>` : ""}
     <section class="after">
@@ -251,6 +315,12 @@ async function readerView(bookId, readingId) {
   </div>`;
 
   wireReader();
+  if (anchor && /^b\d+$/.test(anchor)) {
+    const t = $(`[data-b="${anchor.slice(1)}"]`);
+    if (t) requestAnimationFrame(() => { t.scrollIntoView({ block: "start" }); scrollBy(0, -70); t.classList.add("flash"); });
+  }
+  const listen = $("#listen");
+  if (listen) listen.onclick = () => player.load(b, r, true);
   const note = $("#rnote");
   note.addEventListener("input", () => { S.notes[r.id] = note.value; save(); $("#saved").textContent = "Saved"; });
   $("#askAll").onclick = () => askSheet(DOC.blocks.map(x => x.x).join("\n"), true);
@@ -280,18 +350,20 @@ function renderBlocks(doc) {
   return doc.blocks.map((blk, i) => {
     const inner = renderMarked(blk.x, S.hl.filter(h => h.doc === doc.id && h.b === i));
     const lab = doc.labels ? `<span class="ayah-n" contenteditable="false">${esc(doc.labels[i])}</span>` : "";
-    return blk.t === "h" ? `<h2 data-b="${i}">${inner}</h2>` : `<p data-b="${i}">${lab}<span class="tx">${inner}</span></p>`;
+    if (blk.t === "h") return `<h2 data-b="${i}">${inner}</h2>`;
+    if (blk.t === "s") return `<h3 data-b="${i}">${inner}</h3>`;
+    return `<p data-b="${i}">${lab}<span class="tx">${inner}</span></p>`;
   }).join("");
 }
 
 function renderMarked(text, hls) {
-  if (!hls.length) return esc(text);
+  if (!hls.length) return escA(text);
   const cuts = new Set([0, text.length]);
   hls.forEach(h => { cuts.add(Math.max(0, h.s)); cuts.add(Math.min(text.length, h.e)); });
   const pts = [...cuts].sort((a, b) => a - b);
   let out = "";
   for (let k = 0; k < pts.length - 1; k++) {
-    const a = pts[k], z = pts[k + 1], seg = esc(text.slice(a, z));
+    const a = pts[k], z = pts[k + 1], seg = escA(text.slice(a, z));
     const cover = hls.filter(h => h.s <= a && h.e >= z);
     if (!cover.length) { out += seg; continue; }
     const h = cover[cover.length - 1];
@@ -626,6 +698,85 @@ async function importBackup(file) {
     S = Object.assign(defaults(), data); saveNow(); applySettings(); toast("Backup restored"); go("/");
   } catch (e) { toast("Couldn't read that file: " + e.message); }
 }
+
+// ------------------------------------------------------------------ audio player (streams MP3s from the ilm-audio site)
+
+const player = (() => {
+  const el = $("#player"), audio = new Audio();
+  audio.preload = "metadata";
+  let cur = null;           // {rid, bookId, bookTitle, title}
+  let lastSave = 0;
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const RATES = [0.8, 1, 1.15, 1.3, 1.5];
+
+  function render() {
+    if (!cur) { el.hidden = true; document.body.classList.remove("has-player"); return; }
+    el.hidden = false; document.body.classList.add("has-player");
+    const dur = audio.duration || AUDIO.items[cur.rid] || 0;
+    el.innerHTML = `
+      <div class="pl-top">
+        <a class="pl-title" href="#/read/${cur.bookId}/${cur.rid}"><span class="ar">${escA(cur.title)}</span><small class="ar">${esc(cur.bookTitle)}</small></a>
+        <button class="icon-btn pl-x" data-a="close" aria-label="Stop">${ICON.close}</button>
+      </div>
+      <input class="pl-seek" type="range" min="0" max="${Math.round(dur)}" step="1" value="${Math.floor(audio.currentTime)}" aria-label="Position">
+      <div class="pl-row">
+        <span class="pl-t" id="plt">${fmt(audio.currentTime)} / ${fmt(dur)}</span>
+        <button class="icon-btn" data-a="back" aria-label="Back 15 seconds">${ICON.back15}</button>
+        <button class="pl-play" data-a="toggle" aria-label="${audio.paused ? "Play" : "Pause"}">${audio.paused ? ICON.play : ICON.pause}</button>
+        <button class="icon-btn" data-a="fwd" aria-label="Forward 15 seconds">${ICON.fwd15}</button>
+        <button class="pl-rate" data-a="rate" aria-label="Speed">${S.rate}×</button>
+      </div>`;
+  }
+  function tick() {
+    if (!cur) return;
+    const seek = el.querySelector(".pl-seek"), t = $("#plt");
+    if (seek && !seek.matches(":active")) seek.value = Math.floor(audio.currentTime);
+    if (t) t.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration || AUDIO.items[cur.rid])}`;
+    if (Date.now() - lastSave > 5000) { S.apos[cur.rid] = Math.floor(audio.currentTime); save(); lastSave = Date.now(); }
+  }
+
+  el.addEventListener("click", e => {
+    const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+    if (a === "toggle") audio.paused ? audio.play() : audio.pause();
+    if (a === "back") audio.currentTime = Math.max(0, audio.currentTime - 15);
+    if (a === "fwd") audio.currentTime = Math.min(audio.duration || 1e9, audio.currentTime + 15);
+    if (a === "rate") { S.rate = RATES[(RATES.indexOf(S.rate) + 1) % RATES.length]; audio.playbackRate = S.rate; save(); render(); }
+    if (a === "close") { S.apos[cur.rid] = Math.floor(audio.currentTime); saveNow(); audio.pause(); audio.removeAttribute("src"); audio.load(); cur = null; render(); }
+  });
+  el.addEventListener("input", e => { if (e.target.classList.contains("pl-seek")) audio.currentTime = +e.target.value; });
+
+  audio.addEventListener("play", render);
+  audio.addEventListener("pause", () => { if (cur) { S.apos[cur.rid] = Math.floor(audio.currentTime); saveNow(); } render(); });
+  audio.addEventListener("loadedmetadata", render);
+  audio.addEventListener("timeupdate", tick);
+  audio.addEventListener("ended", () => {
+    if (!cur) return;
+    S.apos[cur.rid] = 0; saveNow(); render();
+    toast(S.done[cur.rid] ? "Finished listening" : "Finished listening — tap the title to mark the reading finished", 4000);
+  });
+  audio.addEventListener("error", () => { if (cur) toast("Couldn't load the audio. Check your internet connection."); });
+
+  function load(book, reading, autoplay) {
+    if (cur && cur.rid === reading.id) { if (autoplay && audio.paused) audio.play(); return; }
+    if (cur) { S.apos[cur.rid] = Math.floor(audio.currentTime); saveNow(); }
+    cur = { rid: reading.id, bookId: book.id, bookTitle: book.title, title: reading.title };
+    audio.src = AUDIO.base + reading.id + ".mp3";
+    audio.playbackRate = S.rate;
+    const resume = S.apos[reading.id] || 0;
+    audio.addEventListener("loadedmetadata", () => { if (resume > 5 && resume < audio.duration - 5) audio.currentTime = resume; audio.playbackRate = S.rate; }, { once: true });
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: reading.title, artist: book.title, album: "Ilm",
+        artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }] });
+      navigator.mediaSession.setActionHandler("play", () => audio.play());
+      navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+      navigator.mediaSession.setActionHandler("seekbackward", () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+      navigator.mediaSession.setActionHandler("seekforward", () => { audio.currentTime += 15; });
+    }
+    render();
+    if (autoplay) audio.play().catch(() => render());
+  }
+  return { load };
+})();
 
 // ------------------------------------------------------------------ boot
 
