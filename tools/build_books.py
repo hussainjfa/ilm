@@ -33,7 +33,89 @@ BOOKS = [
          title="الأربعون النووية", author="الإمام النووي (ت ٦٧٦هـ)"),
     dict(id="bidaya", src="turath", sid=12718, subject="tazkiyah", level=1,
          title="بداية الهداية", author="الإمام أبو حامد الغزالي (ت ٥٠٥هـ)"),
+    dict(id="maqsad", src="turath", sid=6465, subject="asma", level=1,
+         title="المقصد الأسنى في شرح معاني أسماء الله الحسنى", author="الإمام أبو حامد الغزالي (ت ٥٠٥هـ)"),
 ]
+
+# The 99 names as narrated by al-Tirmidhi (the list al-Ghazali explains).
+NAMES_99 = """الله الرحمن الرحيم الملك القدوس السلام المؤمن المهيمن العزيز الجبار المتكبر الخالق البارئ المصور
+الغفار القهار الوهاب الرزاق الفتاح العليم القابض الباسط الخافض الرافع المعز المذل السميع البصير الحكم العدل
+اللطيف الخبير الحليم العظيم الغفور الشكور العلي الكبير الحفيظ المقيت الحسيب الجليل الكريم الرقيب المجيب
+الواسع الحكيم الودود المجيد الباعث الشهيد الحق الوكيل القوي المتين الولي الحميد المحصي المبدئ المعيد المحيي
+المميت الحي القيوم الواجد الماجد الواحد الصمد القادر المقتدر المقدم المؤخر الأول الآخر الظاهر الباطن الوالي
+المتعالي البر التواب المنتقم العفو الرؤوف مالك_الملك ذو_الجلال_والإكرام المقسط الجامع الغني المغني المانع
+الضار النافع النور الهادي البديع الباقي الوارث الرشيد الصبور""".split()
+NAMES_99 = [n.replace("_", " ") for n in NAMES_99]
+assert len(NAMES_99) == 99, len(NAMES_99)
+
+
+def norm(t):
+    t = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", t)
+    t = re.sub(r"[أإآٱ]", "ا", t).replace("ى", "ي").replace("ة", "ه").replace("ؤ", "و").replace("ئ", "ي")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+NAME_SET = {norm(n) for n in NAMES_99}
+
+
+def maqsad_blocks(blocks):
+    """Names first, then the closing chapters, then the heavy opening chapters as optional reading.
+    Names written as bare short lines become headings; «تنبيه» lines become sub-headings."""
+    def find(prefix):
+        return next(i for i, b in enumerate(blocks) if b["t"] == "h" and norm(b["x"]).startswith(norm(prefix)))
+    names_start = find("الفن الثاني")
+    names_end = find("الفصل الثاني من المقاصد")
+    out = []
+    for b in blocks:
+        n = norm(b["x"])
+        if b["t"] == "p" and n == "تنبيه":
+            b = {"t": "s", "x": b["x"]}
+        elif b["t"] == "p" and len(n.split()) <= 3 and all(w.lstrip("و") in NAME_SET for w in n.split()):
+            b = {"t": "h", "x": b["x"]}
+        out.append(b)
+    opt = lambda bs: [dict(b, opt=True) if i == 0 else b for i, b in enumerate(bs)]
+    return out[names_start:names_end] + opt(out[names_end:]) + opt(out[:names_start])
+
+
+def names_index(book):
+    """Map each of the 99 names to the reading and block where al-Ghazali explains it."""
+    found = {}
+    for r in book["readings"]:
+        for bi, b in enumerate(r["blocks"]):
+            n = norm(b["x"])
+            if r["title"].startswith("(اختياري)"):
+                break
+            if n.startswith(("الفصل", "الفن")):
+                continue
+            words_ = [w.lstrip("و") if w not in NAME_SET else w for w in n.split()]
+            for name in NAMES_99:
+                key = norm(name)
+                if key in found:
+                    continue
+                part_of_longer = any(norm(m) == n and m != name for m in NAMES_99 if " " in m)
+                if b["t"] == "h" and (key == n or (key in words_ and not part_of_longer) or (" " in key and key in n)):
+                    found[key] = (r["id"], bi)
+    # names explained inside another name's section (e.g. الله in the chapter opening, الملك after الرحيم)
+    for r in book["readings"]:
+        if r["title"].startswith("(اختياري)"):
+            continue
+        for bi, b in enumerate(r["blocks"]):
+            if b["t"] != "p":
+                continue
+            n = norm(b["x"])
+            for name in NAMES_99:
+                key = norm(name)
+                if key not in found and (n.startswith(key + " ") or n.startswith("اسم " + key) or n.startswith("قولنا " + key) or n.startswith("فاما قوله " + key)):
+                    found[key] = (r["id"], bi)
+    out, missing = [], []
+    for i, name in enumerate(NAMES_99):
+        hit = found.get(norm(name))
+        if hit:
+            out.append({"i": i + 1, "n": name, "r": hit[0], "b": hit[1]})
+        else:
+            missing.append(name)
+            out.append({"i": i + 1, "n": name, "r": None, "b": None})
+    return out, missing
 
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
@@ -49,7 +131,7 @@ FN_SEP = re.compile(r"\n_{5,}\n")
 SENT_END = re.compile(r"[.!؟?:»\"\)\]﴾﴿]\s*$")
 
 
-def turath_blocks(sid):
+def turath_blocks(sid, join_pages=True):
     """Return a flat list of blocks for the whole book plus footnotes attached to blocks."""
     d = json.load(open(os.path.join(RAW, f"turath_{sid}.json"), encoding="utf-8"))
     blocks = []
@@ -78,7 +160,7 @@ def turath_blocks(sid):
                 line = clean(line)
                 prev = blocks[-1] if blocks else None
                 # a paragraph cut by a printed-page break: no sentence-ending mark before the break
-                if page_start and prev and prev["t"] == "p" and not SENT_END.search(prev["x"]):
+                if join_pages and page_start and prev and prev["t"] == "p" and not SENT_END.search(prev["x"]):
                     prev["x"] += " " + line
                 else:
                     blocks.append({"t": "p", "x": line})
@@ -258,6 +340,11 @@ def first_words(blocks, n=6):
     return ""
 
 
+def short_title(t, max_words=9):
+    w = t.split()
+    return t if len(w) <= max_words else (" ".join(w[:max_words]).rstrip(" …") + " …")
+
+
 def reading_title(titles, fallback, i, blocks=()):
     titles = [t for t in titles if t and not is_basmala(t)]
     if not titles:
@@ -277,7 +364,7 @@ def build_book(cfg):
     MAX_WORDS = int(TARGET_WORDS * 1.55)
     MIN_WORDS = int(TARGET_WORDS * 0.4)
     if cfg["src"] == "turath":
-        blocks = turath_blocks(cfg["sid"])
+        blocks = turath_blocks(cfg["sid"], join_pages=cfg["id"] != "maqsad")
         source = f"https://shamela.ws/book/{cfg['sid']}"
     elif cfg["id"] == "safina":
         blocks = safina_blocks()
@@ -285,6 +372,9 @@ def build_book(cfg):
     else:
         blocks = sanusiyya_blocks()
         source = "OpenITI corpus (JK001240)"
+
+    if cfg["id"] == "maqsad":
+        blocks = maqsad_blocks(blocks)
 
     if cfg["id"] in ("safina", "sanusiyya"):
         # no headings in these mutun: plain chunking
@@ -294,7 +384,9 @@ def build_book(cfg):
     readings = merge_tiny(readings)
 
     out = []
+    optional = False
     for i, r in enumerate(readings):
+        optional = optional or any(b.get("opt") for b in r["blocks"])
         fn = []
         body = []
         for b in r["blocks"]:
@@ -303,7 +395,8 @@ def build_book(cfg):
         w = sum(words(b["x"]) for b in body)
         out.append({
             "id": f"{cfg['id']}-{i + 1}",
-            "title": reading_title(r["titles"], cfg["title"], i, r["blocks"]),
+            "title": ("(اختياري) " if optional else "") + short_title(
+                "اسم الله" if cfg["id"] == "maqsad" and i == 0 else reading_title(r["titles"], cfg["title"], i, r["blocks"])),
             "words": w,
             "minutes": max(3, round(w / (45 if cfg["id"] in DENSE else 70))),   # slow, reflective Arabic reading
             "blocks": body,
@@ -364,6 +457,11 @@ def main():
                        | {"readings": [{"id": r["id"], "title": r["title"], "minutes": r["minutes"]} for r in book["readings"]]})
         ws = [r["words"] for r in book["readings"]]
         print(f"{book['id']:10s} readings={len(ws):3d} words min/avg/max={min(ws)}/{sum(ws)//len(ws)}/{max(ws)}")
+        if book["id"] == "maqsad":
+            idx, missing = names_index(book)
+            with open(os.path.join(OUT, "names.json"), "w", encoding="utf-8") as f:
+                json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
+            print("  names located:", 99 - len(missing), "missing:", missing)
     with open(os.path.join(OUT, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, separators=(",", ":"))
     print("jalalayn surahs:", build_jalalayn())

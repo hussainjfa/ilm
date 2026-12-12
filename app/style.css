@@ -204,3 +204,39 @@ mark.hl.has-note { box-shadow: inset 0 -2px 0 var(--gold); }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-bottom) + 80px); z-index: 60; background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 22px; font-size: 14px; font-weight: 500; max-width: calc(100vw - 40px); text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 
 @media (min-width: 700px) { .page { padding-left: 28px; padding-right: 28px; } }
+
+/* ---------- audio player ---------- */
+.listen { margin-top: 14px; gap: 8px; }
+.readings .hp { color: var(--accent); margin-right: 6px; }
+.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--line); padding: 8px 16px calc(var(--safe-bottom) + 8px); box-shadow: 0 -6px 24px rgba(0,0,0,.08); }
+.player > * { max-width: 648px; margin-left: auto; margin-right: auto; }
+.pl-top { display: flex; align-items: center; gap: 8px; }
+.pl-title { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: right; }
+.pl-title span { font-size: 17px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-title small { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-x { color: var(--muted); min-width: 36px; height: 36px; }
+.pl-seek { display: block; width: 100%; margin: 4px auto 2px; accent-color: var(--accent); height: 24px; }
+.pl-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.pl-t { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 84px; }
+.pl-play { width: 52px; height: 52px; border-radius: 26px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.pl-play svg, .player .icon-btn svg { width: 26px; height: 26px; }
+.pl-play svg { width: 22px; height: 22px; }
+.pl-rate { min-width: 84px; text-align: right; font-weight: 700; font-size: 14px; color: var(--accent); min-height: 44px; }
+body.has-player .page { padding-bottom: calc(var(--safe-bottom) + 170px); }
+body.has-player .selbar { bottom: calc(var(--safe-bottom) + 150px); }
+body.has-player .toast { bottom: calc(var(--safe-bottom) + 160px); }
+
+/* ---------- names of Allah ---------- */
+.nameday { margin-top: 10px; padding: 18px 20px; text-align: center; }
+.nameday .kicker { font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: .05em; text-transform: uppercase; }
+.nd-name { font-family: var(--ar); font-size: 38px; line-height: 1.6; color: var(--accent); margin: 2px 0; }
+.nd-gist { font-family: var(--ar); direction: rtl; font-size: 17px; line-height: 1.75; color: var(--muted); }
+.names-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; direction: rtl; }
+.names-grid a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px; }
+.names-grid .sn { font-size: 11px; color: var(--muted); font-family: var(--ui); }
+.names-grid .nm { font-family: var(--ar); font-size: 20px; color: var(--ink); text-align: center; line-height: 1.5; }
+.doc h3 { font-size: .95em; font-weight: 700; color: var(--gold); margin: 1.1em 0 .3em; text-align: right; }
+.flash { animation: flash 2.2s ease-out; border-radius: 6px; }
+@keyframes flash { 0%, 30% { background: var(--hl-gold); } 100% { background: transparent; } }
+.lig-c { display: none; }
+.lig::after { content: attr(data-t); font-size: .82em; }
