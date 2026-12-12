@@ -78,7 +78,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 let CATALOG = null;
 const BOOKS = {};
 // Bump with every release: the version tag makes even an old offline copy fetch fresh data.
-const APP_VERSION = "6";
+const APP_VERSION = "7";
 async function getJSON(url) {
   // no-cache = always ask the server whether the file changed (a quick "not modified" when it hasn't)
   const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + APP_VERSION, { cache: "no-cache" });
@@ -105,7 +105,13 @@ const nextReading = b => inOrder(b).find(r => !S.done[r.id]) || null;
 const doneCount = b => b.readings.filter(r => S.done[r.id]).length;
 
 function todayPick() {
-  // Rotate through subjects; skip any subject whose current book is finished.
+  // Continue the last book you finished a reading in (or, before that, the last one you opened).
+  for (const id of [S.lastBook, S.lastOpened]) {
+    const b = id && CATALOG.find(x => x.id === id);
+    const r = b && nextReading(b);
+    if (r) return { i: SUBJECTS.findIndex(s => s.id === b.subject), subject: SUBJECT[b.subject], book: b, reading: r, cont: true };
+  }
+  // Otherwise rotate through subjects; skip any subject whose current book is finished.
   for (let k = 0; k < SUBJECTS.length; k++) {
     const i = (S.rot + k) % SUBJECTS.length;
     const b = bookFor(SUBJECTS[i].id);
@@ -198,7 +204,7 @@ function homeView() {
     <p class="sub">${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</p>
 
     ${pick ? `<a class="card today" href="#/read/${pick.book.id}/${pick.reading.id}">
-      <div class="kicker">${doneToday ? "Done for today · next up" : "Today's reading"} · ${pick.subject.en}</div>
+      <div class="kicker">${pick.cont ? (doneToday ? "Done for today · next up" : "Continue") : (doneToday ? "Done for today · next up" : "Today's reading")} · ${pick.subject.en}</div>
       <div class="book">${esc(pick.book.title)}</div>
       <div class="rtitle">${escA(pick.reading.title)}</div>
       <div class="meta"><span>~${pick.reading.minutes} min · ${doneCount(pick.book) + 1} of ${pick.book.readings.length}</span><span class="btn small">${doneToday ? "Read more" : "Start"}</span></div>
@@ -301,6 +307,7 @@ async function readerView(bookId, readingId, anchor) {
   const r = b.readings[idx]; if (!r) return go("/subject/" + b.subject);
   const next = b.readings[idx + 1];
   DOC = { id: r.id, bookTitle: b.title, author: b.author, subject: b.subject, title: r.title, blocks: r.blocks };
+  if (S.lastOpened !== b.id) { S.lastOpened = b.id; save(); }
   const isDone = !!S.done[r.id];
 
   app.innerHTML = `<div class="page">
@@ -342,6 +349,7 @@ async function readerView(bookId, readingId, anchor) {
   const fin = $("#finish");
   if (fin) fin.onclick = () => {
     S.done[r.id] = todayISO();
+    S.lastBook = b.id;
     const pick = todayPick();
     // advance the rotation only when you finish today's subject
     if (SUBJECTS[S.rot]?.id === b.subject) S.rot = (S.rot + 1) % SUBJECTS.length;
