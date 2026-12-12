@@ -1,0 +1,639 @@
+[
+ {
+  "rid": "abishuja-1",
+  "b": 11,
+  "q": "What are the six obligatory acts (furud) of wudu?",
+  "a": "1) Intention (niyya) when washing the face; 2) washing the face; 3) washing the arms including the elbows; 4) wiping part of the head; 5) washing the feet up to the ankles; 6) doing them in this order (tartib).",
+  "ar": "وفروض الوضوء ستة أشياء: النية عند غسل الوجه وغسل الوجه وغسل اليدين مع المرفقين ومسح بعض الرأس"
+ },
+ {
+  "rid": "abishuja-1",
+  "b": 14,
+  "q": "What are the six things that break wudu?",
+  "a": "1) Anything exiting the front or back passage; 2) sleep not seated firmly; 3) loss of reason by intoxication or illness; 4) a man touching a non-mahram woman's skin with no barrier; 5) touching a human's private part with the inner palm; 6) touching the anal ring (new opinion).",
+  "ar": "والذي ينقض الوضوء ستة أشياء: ما خرج من السبيلين والنوم على غير هيئة المتمكن"
+ },
+ {
+  "rid": "abishuja-1",
+  "b": 15,
+  "q": "What six things make ghusl obligatory?",
+  "a": "Shared by men and women: meeting of the two circumcised parts (intercourse), ejaculation of semen (mani), and death. Specific to women: menstruation (hayd), post-natal bleeding (nifas), and giving birth.",
+  "ar": "والذي يوجب الغسل ستة أشياء: ثلاثة تشترك فيها الرجال والنساء وهي التقاء الختانين وإنزال المني والموت"
+ },
+ {
+  "rid": "abishuja-1",
+  "b": 16,
+  "q": "What are the three obligatory acts (fara'id) of ghusl?",
+  "a": "1) Intention (niyya); 2) removing any filth (najasa) on the body; 3) making water reach all the hair and skin.",
+  "ar": "وفرائض الغسل ثلاثة أشياء: النية وإزالة النجاسة إن كانت على بدنه وإيصال الماء إلى جميع الشعر والبشرة"
+ },
+ {
+  "rid": "abishuja-1",
+  "b": 18,
+  "q": "How long may one wipe over leather socks (khuffs), and when does the period start?",
+  "a": "A resident: one day and night; a traveller: three days with their nights. The period starts from the first hadath (loss of wudu) after putting them on.",
+  "ar": "ويمسح المقيم يوما وليلة والمسافر ثلاثة أيام بلياليهن وابتداء المدة من حين يحدث بعد لبس الخفين"
+ },
+ {
+  "rid": "abishuja-1",
+  "b": 13,
+  "q": "For istinja, what may one limit oneself to, and which is better if using only one?",
+  "a": "Either water alone or three stones that clean the area. If using only one, water is better (best of all is stones followed by water).",
+  "ar": "ويجوز أن يقتصر على الماء أو على ثلاثة أحجار ينقي بهن المحل فإذا أراد الاقتصار على أحدهما فالماء أفضل"
+ },
+ {
+  "rid": "abishuja-2",
+  "b": 0,
+  "q": "What are the five conditions of tayammum?",
+  "a": "1) An excuse: travel or illness; 2) the prayer time has entered; 3) searching for water; 4) being unable to use it or not finding it after searching; 5) pure dust that has powder (not mixed with gypsum or sand).",
+  "ar": "وشرائط التيمم خمسة أشياء: وجود العذر بسفر أو مرض ودخول وقت الصلاة وطلب الماء"
+ },
+ {
+  "rid": "abishuja-2",
+  "b": 1,
+  "q": "What three things invalidate tayammum?",
+  "a": "1) Whatever invalidates wudu; 2) seeing water outside the prayer; 3) apostasy (ridda).",
+  "ar": "والذي يبطل التيمم ثلاثة أشياء: ما أبطل الوضوء ورؤية الماء في غير وقت الصلاة والردة"
+ },
+ {
+  "rid": "abishuja-2",
+  "b": 1,
+  "q": "How many prayers may be performed with one tayammum?",
+  "a": "A fresh tayammum is made for each obligatory (fard) prayer, but one tayammum covers as many voluntary (nafl) prayers as one wishes.",
+  "ar": "ويتيمم لكل فريضة ويصلي بتيمم واحد ما شاء من النوافل"
+ },
+ {
+  "rid": "abishuja-2",
+  "b": 3,
+  "q": "What eight things are forbidden during menstruation (hayd) and post-natal bleeding (nifas)?",
+  "a": "Prayer, fasting, reciting Qur'an, touching and carrying the mushaf, entering the mosque, tawaf, intercourse, and enjoyment between the navel and the knee.",
+  "ar": "ويحرم بالحيض والنفاس ثمانية أشياء: الصلاة والصوم وقراءة القرآن ومس المصحف وحمله ودخول المسجد والطواف"
+ },
+ {
+  "rid": "abishuja-2",
+  "b": 3,
+  "q": "What five things are forbidden for someone in major impurity (junub)?",
+  "a": "Prayer, reciting Qur'an, touching and carrying the mushaf, tawaf, and staying in the mosque.",
+  "ar": "ويحرم على الجنب خمسة أشياء الصلاة وقراءة القرآن ومس المصحف وحمله والطواف واللبث في المسجد"
+ },
+ {
+  "rid": "abishuja-2",
+  "b": 3,
+  "q": "What three things are forbidden for someone without wudu (muhdith)?",
+  "a": "Prayer, tawaf, and touching and carrying the mushaf.",
+  "ar": "ويحرم على المحدث ثلاثة أشياء الصلاة والطواف ومس المصحف وحمله"
+ },
+ {
+  "rid": "abishuja-3",
+  "b": 1,
+  "q": "When does the time of 'Asr begin and end?",
+  "a": "It begins when a thing's shadow exceeds its own length; preferred end: shadow twice its length; permissible end: sunset.",
+  "ar": "والعصر وأول وقتها الزيادة على ظل المثل وآخره في الاختيار إلى ظل المثلين وفي الجواز إلى غروب الشمس"
+ },
+ {
+  "rid": "abishuja-3",
+  "b": 1,
+  "q": "When does the time of 'Isha begin and end?",
+  "a": "It begins when the red twilight disappears; preferred end: one third of the night; permissible end: the true (second) dawn.",
+  "ar": "والعشاء وأول وقتها إذا غاب الشفق الأحمر وآخره في الاختيار إلى ثلث الليل وفي الجواز إلى طلوع الفجر الثاني"
+ },
+ {
+  "rid": "abishuja-3",
+  "b": 3,
+  "q": "What are the five conditions (shara'it) of prayer before entering it?",
+  "a": "1) Purity of the body from hadath and najasa; 2) covering the 'awra with pure clothing; 3) standing on a pure place; 4) knowing the time has entered; 5) facing the qibla.",
+  "ar": "وشرائط الصلاة قبل الدخول فيها خمسة أشياء طهارة الأعضاء من الحدث والنجس وستر العورة بلباس طاهر"
+ },
+ {
+  "rid": "abishuja-3",
+  "b": 4,
+  "q": "What are the eighteen pillars (arkan) of prayer?",
+  "a": "Intention; standing if able; opening takbir; Fatiha (Basmala is a verse of it); ruku' + stillness; rising/i'tidal + stillness; sujud + stillness; sitting between prostrations + stillness; final sitting; tashahhud in it; salawat on the Prophet in it; first salam; intention to exit; keeping this order.",
+  "ar": "وأركان الصلاة ثمانية عشر ركنا النية والقيام مع القدرة وتكبيرة الإحرام وقراءة الفاتحة"
+ },
+ {
+  "rid": "abishuja-3",
+  "b": 5,
+  "q": "What is the 'awra of a man and of a free woman?",
+  "a": "A man: between the navel and the knee. A free woman: her whole body except her face and hands (kaffayn).",
+  "ar": "وجميع بدن الحرة عورة إلا وجهها وكفيها"
+ },
+ {
+  "rid": "abishuja-3",
+  "b": 6,
+  "q": "What are the eleven things that invalidate prayer?",
+  "a": "Deliberate speech, much movement, hadath, najasa occurring, the 'awra being exposed, changing the intention, turning one's back to the qibla, eating, drinking, loud laughter (qahqaha), and apostasy.",
+  "ar": "والذي يبطل الصلاة أحد عشر شيئا الكلام العمد والعمل الكثير والحدث وحدوث النجاسة وانكشاف العورة"
+ },
+ {
+  "rid": "abishuja-4",
+  "b": 1,
+  "q": "If you doubt how many rak'as you have prayed, what do you do?",
+  "a": "Build on certainty, i.e. the lower number, and perform the prostration of forgetfulness (sujud al-sahw).",
+  "ar": "وإذا شك في عدد ما أتى به من الركعات بنى على اليقين وهو الأقل وسجد للسهو"
+ },
+ {
+  "rid": "abishuja-4",
+  "b": 1,
+  "q": "What is the ruling of sujud al-sahw and where is it done?",
+  "a": "It is sunna, and it is done before the salam.",
+  "ar": "وسجود السهو سنة ومحله قبل السلام"
+ },
+ {
+  "rid": "abishuja-4",
+  "b": 2,
+  "q": "What are the five times in which only a prayer with a cause may be prayed?",
+  "a": "1) After Fajr prayer until sunrise; 2) at sunrise until it is fully up a spear's length; 3) at zenith until it passes; 4) after 'Asr prayer until sunset; 5) at sunset until it completes.",
+  "ar": "وخمسة أوقات لا يصلى فيها إلا صلاة لها سبب بعد صلاة الصبح حتى تطلع الشمس"
+ },
+ {
+  "rid": "abishuja-4",
+  "b": 4,
+  "q": "What are the five conditions for shortening (qasr) a four-rak'a prayer when travelling?",
+  "a": "1) The journey is not for sin; 2) it is 16 farsakhs one way; 3) the prayer is performed on time (ada'); 4) intending qasr at the opening takbir; 5) not following a resident imam.",
+  "ar": "ويجوز للمسافر قصر الصلاة الرباعية بخمس شرائط أن يكون سفره في غير معصية وأن يكون مسافته ستة عشر فرسخا بلا إياب"
+ },
+ {
+  "rid": "abishuja-4",
+  "b": 4,
+  "q": "Which prayers may a traveller combine (jam'), and when may a resident combine?",
+  "a": "A traveller may combine Zuhr with 'Asr and Maghrib with 'Isha in the time of either. A resident may combine them in rain, in the time of the first.",
+  "ar": "ويجوز للمسافر أن يجمع بين الظهر والعصر في وقت أيهما شاء"
+ },
+ {
+  "rid": "abishuja-4",
+  "b": 5,
+  "q": "What are the obligatory parts (fara'id) of Jumu'a?",
+  "a": "Two sermons (khutbas) delivered standing with a sitting between them, and praying two rak'as in congregation.",
+  "ar": "وفرائضها ثلاثة خطبتان يقوم فيهما ويجلس بينهما وأن تصلى ركعتين في جماعة"
+ },
+ {
+  "rid": "abishuja-5",
+  "b": 4,
+  "q": "What four things are obligatory toward a deceased Muslim?",
+  "a": "Washing him (ghusl), shrouding him, praying over him, and burying him.",
+  "ar": "ويلزم في الميت أربعة أشياء: غسله وتكفينه والصلاة عليه ودفنه"
+ },
+ {
+  "rid": "abishuja-5",
+  "b": 4,
+  "q": "How is the funeral prayer (salat al-janaza) structured?",
+  "a": "Four takbirs: Fatiha after the first, salawat on the Prophet after the second, du'a for the deceased after the third, then a du'a and salam after the fourth.",
+  "ar": "ويكبر عليه أربع تكبيرات يقرأ الفاتحة بعد الأولى ويصلي على النبي ﷺ بعد الثانية ويدعو للميت بعد الثالثة"
+ },
+ {
+  "rid": "abishuja-5",
+  "b": 4,
+  "q": "What is the ruling on crying over the dead, and how long is condolence (ta'ziya) offered?",
+  "a": "Crying is fine without wailing (nawh) or tearing clothes. The family is consoled up to three days after burial.",
+  "ar": "ولا بأس بالبكاء على الميت من غير نوح ولا شق جيب"
+ },
+ {
+  "rid": "abishuja-5",
+  "b": 3,
+  "q": "What two things are forbidden for men but permitted for women?",
+  "a": "Wearing silk and wearing a gold ring. A little gold and a lot are equally forbidden.",
+  "ar": "ويحرم على الرجال لبس الحرير والتختم بالذهب ويحل للنساء"
+ },
+ {
+  "rid": "abishuja-5",
+  "b": 3,
+  "q": "May a man wear a garment that is part silk, part cotton or linen?",
+  "a": "It is permitted as long as the silk is not the greater part.",
+  "ar": "وإذا كان بعض الثوب إبريسما وبعضه قطنا أو كتانا جاز لبسه ما لم يكن الإبريسم غالبا"
+ },
+ {
+  "rid": "abishuja-5",
+  "b": 0,
+  "q": "How is the eclipse prayer (salat al-kusuf) performed?",
+  "a": "Two rak'as, each with two standings (long recitation) and two bowings (long tasbih); then two sermons. It is a stressed sunna and is not made up if missed.",
+  "ar": "ويصلي لكسوف الشمس وخسوف القمر ركعتين في كل ركعة قيامان يطيل القراءة فيهما وركوعان"
+ },
+ {
+  "rid": "abishuja-6",
+  "b": 1,
+  "q": "In which five kinds of wealth is zakat due?",
+  "a": "Livestock (camels, cattle, sheep/goats), gold and silver (athman), crops, fruits (dates and grapes), and trade goods.",
+  "ar": "تجب الزكاة في خمسة أشياء وهي: المواشي والأثمان والزروع والثمار وعروض التجارة"
+ },
+ {
+  "rid": "abishuja-6",
+  "b": 6,
+  "q": "What are the nisab and rate of zakat on gold and silver?",
+  "a": "Gold: 20 mithqals, paying a quarter of a tenth (2.5%), i.e. half a mithqal. Silver: 200 dirhams, paying 2.5%, i.e. five dirhams. Above that, proportionally.",
+  "ar": "ونصاب الذهب عشرون مثقالا وفيه ربع العشر وهو نصف مثقال وفيما زاد بحسابه ونصاب الورق مائتا درهم وفيه ربع العشر وهو خمسة دراهم"
+ },
+ {
+  "rid": "abishuja-6",
+  "b": 6,
+  "q": "Is zakat due on permissible jewellery (huli mubah)?",
+  "a": "No, zakat is not due on permissible jewellery.",
+  "ar": "ولا تجب في الحلي المباح زكاة"
+ },
+ {
+  "rid": "abishuja-6",
+  "b": 8,
+  "q": "How is zakat on trade goods ('urud al-tijara) calculated?",
+  "a": "The goods are valued at the end of the year (hawl) in the currency they were bought with, and a quarter of a tenth (2.5%) is paid.",
+  "ar": "وتقوم عروض التجارة عند آخر الحول بما اشتريت به ويخرج من ذلك ربع العشر"
+ },
+ {
+  "rid": "abishuja-6",
+  "b": 9,
+  "q": "For whom is zakat al-fitr paid, and how much?",
+  "a": "For oneself and every Muslim one must support: one sa' of the local staple food each. It becomes due at sunset on the last day of Ramadan.",
+  "ar": "ويزكي عن نفسه وعمن تلزمه نفقته من المسلمين صاعا من قوت بلده"
+ },
+ {
+  "rid": "abishuja-6",
+  "b": 10,
+  "q": "What five people may not be given zakat?",
+  "a": "The rich (by wealth or earning), a slave, Banu Hashim, Banu al-Muttalib, and a non-Muslim. Also, one's own dependents may not be given it as poor or needy.",
+  "ar": "وخمسة لا يجوز دفعها إليهم الغني بمال أو كسب والعبد وبنو هاشم وبنو المطلب والكافر"
+ },
+ {
+  "rid": "abishuja-7",
+  "b": 1,
+  "q": "What are the four obligatory elements (fara'id) of fasting?",
+  "a": "Intention (niyya), and abstaining from eating and drinking, from intercourse, and from deliberate vomiting.",
+  "ar": "وفرائض الصوم أربعة أشياء النية والإمساك عن الأكل والشرب والجماع وتعمد القيء"
+ },
+ {
+  "rid": "abishuja-7",
+  "b": 1,
+  "q": "What ten things break the fast?",
+  "a": "Anything deliberately reaching the body cavity or head; enema in either passage; deliberate vomiting; deliberate intercourse; ejaculation from contact; menstruation; nifas; insanity; fainting the whole day; apostasy.",
+  "ar": "والذي يفطر به الصائم عشرة أشياء: ما وصل عمدا إلى الجوف أو الرأس والحقنة في أحد السبيلين"
+ },
+ {
+  "rid": "abishuja-7",
+  "b": 1,
+  "q": "What three things are recommended while fasting?",
+  "a": "Hastening the iftar, delaying the suhur, and avoiding foul speech.",
+  "ar": "ويستحب في الصوم ثلاثة أشياء تعجيل الفطر وتأخير السحور وترك الهجر من الكلام"
+ },
+ {
+  "rid": "abishuja-7",
+  "b": 1,
+  "q": "On which five days is fasting forbidden?",
+  "a": "The two Eids and the three days of tashriq. (Fasting the day of doubt is disliked unless it matches a habit or is joined to earlier fasting.)",
+  "ar": "ويحرم صيام خمسة أيام العيدان وأيام التشريق الثلاثة"
+ },
+ {
+  "rid": "abishuja-7",
+  "b": 1,
+  "q": "What is owed by someone who deliberately has intercourse during a Ramadan day?",
+  "a": "Making up the day plus expiation (kaffara): freeing a believing slave; if unable, fasting two consecutive months; if unable, feeding sixty poor people one mudd each.",
+  "ar": "ومن وطئ في نهار رمضان عامدا في الفرج فعليه القضاء والكفارة وهي عتق رقبة مؤمنة"
+ },
+ {
+  "rid": "abishuja-7",
+  "b": 1,
+  "q": "What does an old man who cannot fast do?",
+  "a": "He does not fast, and feeds one mudd for each day.",
+  "ar": "والشيخ إذا عجز عن الصوم يفطر ويطعم عن كل يوم مدا"
+ },
+ {
+  "rid": "abishuja-8",
+  "b": 1,
+  "q": "What are the seven conditions that make Hajj obligatory?",
+  "a": "Islam, puberty, sanity, freedom, having provisions and a mount, a safe road, and the possibility of making the journey.",
+  "ar": "وشرائط وجوب الحج سبعة أشياء: الإسلام والبلوغ والعقل والحرية ووجود الزاد والراحلة"
+ },
+ {
+  "rid": "abishuja-8",
+  "b": 1,
+  "q": "What are the four pillars (arkan) of Hajj?",
+  "a": "Ihram with intention, standing at 'Arafa, tawaf of the House, and sa'i between Safa and Marwa.",
+  "ar": "وأركان الحج أربعة: الإحرام مع النية والوقوف بعرفة والطواف بالبيت والسعي بين الصفا والمروة"
+ },
+ {
+  "rid": "abishuja-8",
+  "b": 1,
+  "q": "What are the pillars of 'Umra?",
+  "a": "Ihram, tawaf, sa'i, and shaving or shortening the hair (the last on one of two opinions).",
+  "ar": "وأركان العمرة اربعة الإحرام والطواف والسعي والحلق أو التقصير في أحد القولين"
+ },
+ {
+  "rid": "abishuja-8",
+  "b": 1,
+  "q": "What are the three obligatory acts (wajibat) of Hajj other than the pillars?",
+  "a": "Entering ihram from the miqat, stoning the three jamarat, and shaving the head.",
+  "ar": "وواجبات الحج غير الأركان ثلاثة: الإحرام من الميقات ورمي الجمار الثلاث والحلق"
+ },
+ {
+  "rid": "abishuja-8",
+  "b": 2,
+  "q": "In Hajj, what is the consequence of leaving a pillar, an obligation, or a sunna?",
+  "a": "A pillar (rukn): one stays in ihram until doing it. An obligation (wajib): a blood sacrifice (dam) is due. A sunna: nothing.",
+  "ar": "ومن ترك ركنا لم يحل من إحرامه حتى يأتي به ومن ترك واجبا لزمه الدم"
+ },
+ {
+  "rid": "abishuja-8",
+  "b": 2,
+  "q": "What ten things are forbidden in ihram?",
+  "a": "Sewn clothing; a man covering his head / a woman her face; combing hair; shaving it; clipping nails; perfume; killing game; a marriage contract; intercourse; touching with desire.",
+  "ar": "ويحرم على المحرم عشرة أشياء: لبس المخيط وتغطية الرأس من الرجل والوجه من المرأة"
+ },
+ {
+  "rid": "abishuja-9",
+  "b": 1,
+  "q": "What may validly be sold?",
+  "a": "Anything pure (tahir), beneficial, and owned. An impure thing or something without benefit cannot be sold.",
+  "ar": "ويصح بيع كل طاهر منتفع به مملوك ولا يصح بيع عين نجسة ولا ما لا منفعة فيه"
+ },
+ {
+  "rid": "abishuja-9",
+  "b": 2,
+  "q": "In what does riba occur, and how may gold be traded for gold?",
+  "a": "Riba occurs in gold, silver and foodstuffs. Gold for gold (and silver for silver) only in equal amounts, hand to hand.",
+  "ar": "والربا في الذهب والفضة والمطعومات فلا يجوز بيع الذهب بالذهب ولا الفضة كذلك إلا متماثلا نقدا"
+ },
+ {
+  "rid": "abishuja-9",
+  "b": 2,
+  "q": "How may gold be exchanged for silver?",
+  "a": "In unequal amounts, but hand to hand (on the spot).",
+  "ar": "ويجوز بيع الذهب بالفضة متفاضلا نقدا"
+ },
+ {
+  "rid": "abishuja-9",
+  "b": 3,
+  "q": "How long do buyer and seller have the option (khiyar) to cancel a sale?",
+  "a": "Until they part company, and they may stipulate an option of up to three days. A buyer may also return goods found defective.",
+  "ar": "والمتبايعان بالخيار ما لم يتفرقا ولهما أن يشترطا الخيار إلى ثلاثة أيام"
+ },
+ {
+  "rid": "abishuja-10",
+  "b": 3,
+  "q": "When is an agent (wakil) liable for what he handles?",
+  "a": "He is a trustee in what he receives and spends, and is liable only through negligence (tafrit).",
+  "ar": "والوكيل أمين فيما يقبضه وفيما يصرفه ولا يضمن إلا بالتفريط"
+ },
+ {
+  "rid": "abishuja-10",
+  "b": 5,
+  "q": "If a borrowed item ('ariya) is destroyed, who is liable and for what?",
+  "a": "The borrower is liable for its value on the day it was destroyed.",
+  "ar": "وهي مضمونة على المستعير بقيمتها يوم تلفها"
+ },
+ {
+  "rid": "abishuja-10",
+  "b": 6,
+  "q": "What must someone who usurped (ghasb) another's property do?",
+  "a": "Return it, plus compensation for any loss in value and its fair rental value; if destroyed, its like, or if it has none, its highest value between seizure and destruction.",
+  "ar": "ومن غصب مالا لأحد لزمه رده وأرش نقصه وأجرة مثله"
+ },
+ {
+  "rid": "abishuja-11",
+  "b": 5,
+  "q": "When does a gift (hiba) become binding, and who may take it back?",
+  "a": "Only on taking possession (qabd). After that the giver may not revoke it unless the giver is a parent.",
+  "ar": "ولا تلزم الهبة إلا بالقبض وإذا قبضها الموهوب له لم يكن للواهب أن يرجع فيها إلا أن يكون والدا"
+ },
+ {
+  "rid": "abishuja-11",
+  "b": 6,
+  "q": "What must one do with a found item (luqata) before owning it?",
+  "a": "Announce it for a year at mosque doors and where it was found; if the owner is not found, he may take ownership on condition that he remains liable (daman) for it.",
+  "ar": "ثم إذا أراد تملكها عرفها سنة على أبواب المساجد وفي الموضع الذي وجدها فيه"
+ },
+ {
+  "rid": "abishuja-11",
+  "b": 8,
+  "q": "When is the keeper of a deposit (wadi'a) liable?",
+  "a": "A deposit is a trust; he is liable only through transgression (ta'addi), or if he fails to hand it over when able on demand and it is lost.",
+  "ar": "والوديعة أمانة ويستحب قبولها لمن قام بالأمانة فيها ولا يضمن إلا بالتعدي"
+ },
+ {
+  "rid": "abishuja-12",
+  "b": 1,
+  "q": "Which five heirs are never excluded (never blocked)?",
+  "a": "Husband and wife, father and mother, and one's own children.",
+  "ar": "ومن لا يسقط بحال خمسة: الزوجان والأبوان وولد الصلب"
+ },
+ {
+  "rid": "abishuja-12",
+  "b": 1,
+  "q": "Which seven people never inherit?",
+  "a": "A slave, a mudabbar, an umm walad, a mukatab, a killer, an apostate, and people of two different religions (from each other).",
+  "ar": "ومن لا يرث بحال سبعة: العبد والمدبر وأم الولد والمكاتب والقاتل والمرتد وأهل ملتين"
+ },
+ {
+  "rid": "abishuja-12",
+  "b": 3,
+  "q": "What is a wife's share of inheritance?",
+  "a": "A quarter if the husband has no child or son's child; an eighth if he has one (shared among wives).",
+  "ar": "والثمن فرض الزوجة والزوجات مع الولد أو ولد الابن"
+ },
+ {
+  "rid": "abishuja-12",
+  "b": 4,
+  "q": "What are the limits on a bequest (wasiyya)?",
+  "a": "It comes from one third; beyond that depends on the heirs' consent. A bequest to an heir is invalid unless the other heirs consent.",
+  "ar": "وهي من الثلث فإن زاد وقف على إجازة الورثة ولا تجوز الوصية لوارث إلا أن يجيزها باقي الورثة"
+ },
+ {
+  "rid": "abishuja-13",
+  "b": 2,
+  "q": "What is required for a marriage contract to be valid?",
+  "a": "A guardian (wali) and two upright ('adl) witnesses.",
+  "ar": "ولا يصح عقد النكاح إلا بولي وشاهدي عدل"
+ },
+ {
+  "rid": "abishuja-13",
+  "b": 4,
+  "q": "Is a marriage valid if no dowry (mahr) is named?",
+  "a": "Yes; naming it is recommended, but the contract is valid. The fair mahr (mahr al-mithl) becomes due if the husband or judge fixes it, or by consummation.",
+  "ar": "ويستحب تسمية المهر في النكاح فإن لم يسم صح العقد"
+ },
+ {
+  "rid": "abishuja-13",
+  "b": 4,
+  "q": "What happens to the mahr if divorce occurs before consummation?",
+  "a": "Half the mahr drops.",
+  "ar": "ويسقط بالطلاق قبل الدخول بها نصف المهر"
+ },
+ {
+  "rid": "abishuja-13",
+  "b": 5,
+  "q": "What is the ruling on the wedding feast (walima) and on accepting its invitation?",
+  "a": "The walima is recommended; accepting the invitation is obligatory unless one has an excuse.",
+  "ar": "والوليمة على العرس مستحبة والإجابة إليها واجبة إلا من عذر"
+ },
+ {
+  "rid": "abishuja-14",
+  "b": 0,
+  "q": "What are the explicit (sarih) words of divorce, and how do they differ from allusive (kinaya) words?",
+  "a": "Explicit: talaq, firaq, sarah; they need no intention. Kinaya is any word that could mean divorce or something else; it needs intention.",
+  "ar": "والطلاق ضربان صريح وكناية فالصريح ثلاثة ألفاظ الطلاق والفراق والسراح ولا يفتقر صريح الطلاق إلى النية"
+ },
+ {
+  "rid": "abishuja-14",
+  "b": 1,
+  "q": "Whose divorce does not take effect?",
+  "a": "Four: a child, an insane person, someone asleep, and someone coerced.",
+  "ar": "وأربع لا يقع طلاقهم الصبي والمجنون والنائم والمكره"
+ },
+ {
+  "rid": "abishuja-14",
+  "b": 2,
+  "q": "After one or two divorces, how can a husband take his wife back?",
+  "a": "He may take her back (raj'a) while her 'idda lasts; after it ends, only by a new contract, with the remaining divorces.",
+  "ar": "وإذا طلق امرأته واحدة أو اثنتين فله مراجعتها ما لم تنقض عدتها"
+ },
+ {
+  "rid": "abishuja-14",
+  "b": 6,
+  "q": "What is the 'idda of a widow?",
+  "a": "If pregnant: until she gives birth. If not pregnant: four months and ten days.",
+  "ar": "فالمتوفى عنها إن كانت حاملا فعدتها بوضع الحمل وإن كانت حائلا فعدتها أربعة أشهر وعشر"
+ },
+ {
+  "rid": "abishuja-14",
+  "b": 6,
+  "q": "What is the 'idda of a divorced woman?",
+  "a": "If pregnant: until birth. If not pregnant and she menstruates: three quru' (periods of purity). If young or post-menopausal: three months. None if divorced before consummation.",
+  "ar": "وإن كانت حائلا وهي من ذوات الحيض فعدتها ثلاثة قروء وهي الأطهار"
+ },
+ {
+  "rid": "abishuja-15",
+  "b": 0,
+  "q": "What is owed to a woman in 'idda after a revocable vs. an irrevocable (ba'in) divorce?",
+  "a": "Revocable: housing and maintenance (nafaqa). Irrevocable: housing only, no maintenance unless she is pregnant.",
+  "ar": "ويجب للمعتدة الرجعية السكني والنفقة ويجب للبائن السكني دون النفقة إلا أن تكون حاملا"
+ },
+ {
+  "rid": "abishuja-15",
+  "b": 0,
+  "q": "What is mourning (ihdad), and who must observe it?",
+  "a": "A woman whose husband died must observe it: refraining from adornment and perfume.",
+  "ar": "ويجب على المتوفى عنها زوجها الإحداد وهو الامتناع من الزينة والطيب"
+ },
+ {
+  "rid": "abishuja-15",
+  "b": 2,
+  "q": "What two conditions make breastfeeding (rada') create a mahram relationship?",
+  "a": "The child is under two years old, and is breastfed five separate times.",
+  "ar": "أحدهما أن يكون له دون الحولين والثاني أن ترضعه خمس رضعات متفرقات"
+ },
+ {
+  "rid": "abishuja-15",
+  "b": 4,
+  "q": "After separation, who has custody (hadana) of a child?",
+  "a": "The mother has more right until seven years; then the child chooses between the parents.",
+  "ar": "فهي أحق بحضانته إلى سبع سنين ثم يخير بين أبويه"
+ },
+ {
+  "rid": "abishuja-16",
+  "b": 1,
+  "q": "What are the three kinds of killing?",
+  "a": "Purely deliberate ('amd mahd), pure mistake (khata' mahd), and quasi-deliberate ('amd khata').",
+  "ar": "القتل على ثلاثة أضرب عمد محض وخطأ محض وعمد خطأ"
+ },
+ {
+  "rid": "abishuja-16",
+  "b": 4,
+  "q": "What is the expiation (kaffara) for killing a protected life?",
+  "a": "Freeing a believing slave free of harmful defects; if unable, fasting two consecutive months.",
+  "ar": "كفارة عتق رقبة مؤمنة سليمة من العيوب المضرة فإن لم يجد فصيام شهرين متتابعين"
+ },
+ {
+  "rid": "abishuja-17",
+  "b": 1,
+  "q": "What is the hadd punishment for zina for a muhsan and a non-muhsan?",
+  "a": "Muhsan: stoning. Non-muhsan: one hundred lashes and a year's exile.",
+  "ar": "فالمحصن حده الرجم، وغير المحصن حده مائة جلدة، وتغريب عام،"
+ },
+ {
+  "rid": "abishuja-17",
+  "b": 3,
+  "q": "What is the punishment for drinking wine or any intoxicant?",
+  "a": "Forty lashes; it may be raised to eighty as discretionary punishment (ta'zir).",
+  "ar": "ومن شرب خمرا أو شرابا مسكرا يحد أربعين ويجوز أن يبلغ به ثمانين على وجه التعزير"
+ },
+ {
+  "rid": "abishuja-17",
+  "b": 7,
+  "q": "What is the liability of someone who kills while defending himself, his property or family?",
+  "a": "None: whoever is attacked in his person, property or family and fights back and kills bears no liability.",
+  "ar": "ومن قصد بأذى في نفسه أو ماله أو حريمه فقاتل عن ذلك وقتل فلا ضمان عليه"
+ },
+ {
+  "rid": "abishuja-17",
+  "b": 10,
+  "q": "What are the two kinds of person who abandons prayer?",
+  "a": "One who denies it is obligatory: judged an apostate. One who abandons it out of laziness while believing it obligatory: asked to repent; if not, killed as hadd but still judged a Muslim.",
+  "ar": "وتارك الصلاة على ضربين: أحدهما أن يتركها غير معتقد لوجوبها فحكمه حكم المرتد"
+ },
+ {
+  "rid": "abishuja-18",
+  "b": 1,
+  "q": "What are the seven conditions for jihad to be obligatory on someone?",
+  "a": "Islam, puberty, sanity, freedom, being male, health, and ability to fight.",
+  "ar": "وشرائط وجوب الجهاد سبع خصال: الإسلام والبلوغ والعقل والحرية والذكورة والصحة والطاقة على القتال"
+ },
+ {
+  "rid": "abishuja-19",
+  "b": 1,
+  "q": "Whose slaughter is lawful to eat?",
+  "a": "Any Muslim or person of the Book (kitabi). A Magian's or idolater's slaughter is not lawful.",
+  "ar": "وتحل ذكاة كل مسلم وكتابي ولا تحل ذبيحة مجوسي ولا وثني"
+ },
+ {
+  "rid": "abishuja-19",
+  "b": 3,
+  "q": "When is the time for slaughtering the udhiya?",
+  "a": "From the time of the Eid prayer until sunset on the last day of tashriq.",
+  "ar": "ووقت الذبح من وقت صلاة العيد إلى غروب الشمس من آخر أيام التشريق"
+ },
+ {
+  "rid": "abishuja-19",
+  "b": 3,
+  "q": "For how many people does one udhiya animal suffice?",
+  "a": "A camel (badana): seven; a cow: seven; a sheep/goat: one.",
+  "ar": "وتجزئ البدنة عن سبعة والبقرة عن سبعة والشاة عن واحد"
+ },
+ {
+  "rid": "abishuja-19",
+  "b": 3,
+  "q": "Which four defects disqualify an udhiya animal?",
+  "a": "Clearly one-eyed, clearly lame, clearly sick, and emaciated (marrow gone). An ear- or tail-cut animal also does not suffice; castrated or broken-horned does.",
+  "ar": "وأربع لا تجزئ في الضحايا العوراء البين عورها والعرجاء البين عرجها والمريضة البين مرضها"
+ },
+ {
+  "rid": "abishuja-19",
+  "b": 4,
+  "q": "What is the 'aqiqa and what is slaughtered?",
+  "a": "A recommended sacrifice for a newborn on its seventh day: two sheep/goats for a boy, one for a girl; fed to the poor and needy.",
+  "ar": "وهي الذبيحة عن المولود يوم سابعه ويذبح عن الغلام شاتان وعن الجارية شاة"
+ },
+ {
+  "rid": "abishuja-19",
+  "b": 9,
+  "q": "What is the expiation (kaffara) for a broken oath?",
+  "a": "A choice of: freeing a believing slave, feeding ten poor people one mudd each, or clothing them a garment each. If unable: fasting three days.",
+  "ar": "وكفارة اليمين هو مخير فيها بين ثلاثة أشياء: عتق رقبة مؤمنة أو إطعام عشرة مساكين كل مسكين مدا"
+ },
+ {
+  "rid": "abishuja-20",
+  "b": 3,
+  "q": "In a claim, who must bring evidence and who takes an oath?",
+  "a": "The claimant's evidence (bayyina) is heard and judged on. Without evidence, the defendant's word is accepted with his oath; if he refuses, the oath returns to the claimant.",
+  "ar": "وإذا كان مع المدعي بينة سمعها الحاكم وحكم له بها وإن لم تكن له بينة فالقول قول المدعي عليه بيمينه"
+ },
+ {
+  "rid": "abishuja-20",
+  "b": 5,
+  "q": "What are the five conditions of uprightness ('adala)?",
+  "a": "Avoiding major sins, not persisting in minor ones, sound inner state, being trusted when angry, and keeping the decorum (muru'a) of one's peers.",
+  "ar": "وللعدالة خمس شرائط أن يكون مجتنبا للكبائر غير مصر على القليل من الصغائر سليم السريرة مأمون الغضب محافظا على مروءة مثله"
+ },
+ {
+  "rid": "abishuja-21",
+  "b": 1,
+  "q": "What happens when someone comes to own his parent or child?",
+  "a": "That relative is automatically freed.",
+  "ar": "ومن ملك واحدا من والديه أو مولودية عتق عليه"
+ }
+]

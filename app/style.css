@@ -262,3 +262,9 @@ body.has-player .toast { bottom: calc(var(--safe-bottom) + 160px); }
 .grade b { font-size: 15px; }
 .grade small { font-size: 12px; color: var(--muted); }
 .grade.g1 b { color: #B3423A; } .grade.g2 b { color: #A8822F; } .grade.g3 b { color: var(--accent); } .grade.g4 b { color: #3A6FB0; }
+
+/* player hides while you scroll down through a reading */
+.player { transition: transform .25s ease, opacity .25s ease; }
+.player.pl-hidden { transform: translateY(calc(100% + 10px)); opacity: 0; pointer-events: none; }
+body.has-player.player-hidden .selbar { bottom: calc(var(--safe-bottom) + 14px); }
+body.has-player.player-hidden .toast { bottom: calc(var(--safe-bottom) + 80px); }

@@ -21,7 +21,8 @@ GROUPS = {
     "nur-1": [("nur-yaqin", (1, 25))],
     "nur-2": [("nur-yaqin", (26, 50))],
     "nur-3": [("nur-yaqin", (51, 75))],
-    "mutun": [("sanusiyya", None), ("safina", None), ("arbain", None)],
+    "mutun": [("sanusiyya", None), ("arbain", None)],   # safina dropped Dec 2026
+    "abishuja": [("abishuja", None)],
     "bidaya": [("bidaya", None)],
     "maqsad": [("maqsad", None)],
 }

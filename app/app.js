@@ -14,7 +14,7 @@ const SUBJECTS = [
   { id: "asma", en: "Names of Allah", ar: "أسماء الله الحسنى", glyph: "ﷲ",
     ladder: [null, ["شأن الدعاء", "الإمام الخطابي"], ["الأسماء والصفات", "الإمام البيهقي"]] },
   { id: "fiqh", en: "Fiqh", ar: "الفقه الشافعي", glyph: "ف",
-    ladder: [null, ["متن أبي شجاع (الغاية والتقريب)", "القاضي أبو شجاع"], ["عمدة السالك (مرجع)", "ابن النقيب المصري"]] },
+    ladder: [null, ["عمدة السالك وعدة الناسك", "ابن النقيب المصري"], ["منهاج الطالبين (مرجع)", "الإمام النووي"]] },
   { id: "hadith", en: "Hadith", ar: "الحديث", glyph: "ح",
     ladder: [null, ["رياض الصالحين", "الإمام النووي"], ["الأدب المفرد", "الإمام البخاري"]] },
   { id: "tazkiyah", en: "Tazkiyah", ar: "التزكية", glyph: "ز",
@@ -24,7 +24,7 @@ const SUBJECT = Object.fromEntries(SUBJECTS.map(s => [s.id, s]));
 const BOOK_NOTES = {
   sanusiyya: "Used in place of 'Aqidat al-'Awam, which has no reliable digital text yet. Both are standard Ash'ari first texts; Umm al-Barahin is denser, so go slowly.",
   maqsad: "Starts with the names themselves. The heavy opening chapters (on the name vs. the named) come at the end, marked optional.",
-  safina: "Source text has a few typing slips (e.g. missing alif in «محمد رسول الله»). Spacing slips were fixed; wording was not changed.",
+  abishuja: "Replaced Safinat al-Naja, whose only digital copy had missing and garbled items. Abi Shuja' is the standard Shafi'i first text; this edition is clean."
 };
 const STORE_KEY = "ilm.v1";
 const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
@@ -78,9 +78,10 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 let CATALOG = null;
 const BOOKS = {};
 // Bump with every release: the version tag makes even an old offline copy fetch fresh data.
-const APP_VERSION = "4";
+const APP_VERSION = "5";
 async function getJSON(url) {
-  const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + APP_VERSION);
+  // no-cache = always ask the server whether the file changed (a quick "not modified" when it hasn't)
+  const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + APP_VERSION, { cache: "no-cache" });
   if (!r.ok) throw new Error(url + " " + r.status);
   return r.json();
 }
@@ -908,7 +909,24 @@ const player = (() => {
   });
   el.addEventListener("input", e => { if (e.target.classList.contains("pl-seek")) audio.currentTime = +e.target.value; });
 
-  audio.addEventListener("play", render);
+  // Hide while reading: slide away when scrolling down, come back on scroll up, at the page end, or on play.
+  let lastY = scrollY, hidden = false;
+  const setHidden = h => {
+    if (h === hidden) return;
+    hidden = h;
+    el.classList.toggle("pl-hidden", h);
+    document.body.classList.toggle("player-hidden", h);
+  };
+  addEventListener("scroll", () => {
+    if (!cur) return;
+    const y = scrollY, atEnd = innerHeight + y >= document.documentElement.scrollHeight - 60;
+    if (atEnd || y < 80) setHidden(false);
+    else if (y > lastY + 6) setHidden(true);
+    else if (y < lastY - 6) setHidden(false);
+    lastY = y;
+  }, { passive: true });
+  addEventListener("hashchange", () => setHidden(false));
+  audio.addEventListener("play", () => { setHidden(false); render(); });
   audio.addEventListener("pause", () => { if (cur) { S.apos[cur.rid] = Math.floor(audio.currentTime); saveNow(); } render(); });
   audio.addEventListener("loadedmetadata", render);
   audio.addEventListener("timeupdate", tick);

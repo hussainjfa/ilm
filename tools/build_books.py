@@ -27,8 +27,9 @@ BOOKS = [
          title="نور اليقين في سيرة سيد المرسلين", author="الشيخ محمد الخضري (ت ١٣٤٥هـ)"),
     dict(id="sanusiyya", src="openiti", file="openiti_sanusiyya.txt", subject="aqidah", level=1,
          title="أم البراهين (متن السنوسية)", author="الإمام محمد بن يوسف السنوسي (ت ٨٩٥هـ)"),
-    dict(id="safina", src="openiti", file="openiti_safina.txt", subject="fiqh", level=1,
-         title="سفينة النجا", author="الشيخ سالم بن سمير الحضرمي (ت ١٢٧١هـ)"),
+    # Safinat al-Naja was dropped (Dec 2026): its only digital copy (OpenITI) has missing/garbled items.
+    dict(id="abishuja", src="turath", sid=11370, subject="fiqh", level=1,
+         title="متن أبي شجاع (الغاية والتقريب)", author="القاضي أبو شجاع الأصفهاني (ت ٥٩٣هـ)"),
     dict(id="arbain", src="turath", sid=12836, subject="hadith", level=1,
          title="الأربعون النووية", author="الإمام النووي (ت ٦٧٦هـ)"),
     dict(id="bidaya", src="turath", sid=12718, subject="tazkiyah", level=1,
@@ -172,6 +173,7 @@ def turath_blocks(sid, join_pages=True):
 
 def clean(s):
     s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r'^"\s*(فصل)\s*"', r"(\1)", s.strip())
     s = re.sub(r"[ \t ]+", " ", s)
     return s.strip()
 
@@ -330,7 +332,7 @@ def first_words(blocks, n=6):
     """For mutun without headings: name the reading after its first real paragraph."""
     for b in blocks:
         x = b["x"]
-        if is_basmala(x) or x.startswith("الحمد لله"):
+        if is_basmala(x) or x.startswith("الحمد"):
             continue
         x = re.sub(r"^\(?فصل\)?\s*", "", x)
         w = x.split()
@@ -338,6 +340,23 @@ def first_words(blocks, n=6):
             continue
         return " ".join(w[:n]).rstrip("،,:.؛") + (" …" if len(w) > n else "")
     return ""
+
+
+def abishuja_title(r, i):
+    """«كتاب الصلاة: first words» — the matn's chapters are long, so name each reading after its opening."""
+    kitab = next((t for t in r["titles"] if t.startswith("كتاب")), None)
+    if kitab is None:
+        kitab = abishuja_title.last
+    abishuja_title.last = kitab or "مقدمة"
+    body = [b for b in r["blocks"] if b["t"] == "p"]
+    fw = first_words(body, 5)
+    kitab = (kitab or "مقدمة").split(" (")[0].split(" وغيرها")[0].split(" وما يتعلق")[0]
+    if fw.startswith("قال القاضي"):
+        return "مقدمة المؤلف وأول كتاب الطهارة"
+    return f"{kitab}: {fw}" if fw else kitab
+
+
+abishuja_title.last = None
 
 
 def short_title(t, max_words=9):
@@ -355,7 +374,7 @@ def reading_title(titles, fallback, i, blocks=()):
     return f"{titles[0]} … {titles[-1]}"
 
 
-DENSE = {"arbain": 380, "safina": 330, "sanusiyya": 300}   # mutun: shorter readings
+DENSE = {"arbain": 380, "safina": 330, "sanusiyya": 300, "abishuja": 400}   # mutun: shorter readings
 
 
 def build_book(cfg):
@@ -375,6 +394,12 @@ def build_book(cfg):
 
     if cfg["id"] == "maqsad":
         blocks = maqsad_blocks(blocks)
+    if cfg["id"] == "abishuja":
+        # The Shamela text says tayammum has four obligatory acts but lists three: wiping the face
+        # (Quran 4:43, 5:6) dropped out. Added in brackets so it's clearly marked as an addition.
+        for b in blocks:
+            b["x"] = b["x"].replace("وفرائضه أربعة أشياء: النية ومسح اليدين",
+                                    "وفرائضه أربعة أشياء: النية [ومسح الوجه] ومسح اليدين")
 
     if cfg["id"] in ("safina", "sanusiyya"):
         # no headings in these mutun: plain chunking
@@ -395,7 +420,7 @@ def build_book(cfg):
         w = sum(words(b["x"]) for b in body)
         out.append({
             "id": f"{cfg['id']}-{i + 1}",
-            "title": ("(اختياري) " if optional else "") + short_title(
+            "title": abishuja_title(r, i) if cfg["id"] == "abishuja" else ("(اختياري) " if optional else "") + short_title(
                 "اسم الله" if cfg["id"] == "maqsad" and i == 0 else reading_title(r["titles"], cfg["title"], i, r["blocks"])),
             "words": w,
             "minutes": max(3, round(w / (45 if cfg["id"] in DENSE else 70))),   # slow, reflective Arabic reading

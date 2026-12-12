@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import edge_tts  # noqa: E402
 from make_audio import BOOKS, OUT, reading_text, speakable  # noqa: E402
 
-AUDIO_BOOKS = ["safina", "sanusiyya", "arbain", "bidaya", "nur-yaqin"]
+AUDIO_BOOKS = ["abishuja"]   # earlier run: sanusiyya, arbain, bidaya, nur-yaqin (and the dropped safina)
 VOICE, RATE = "ar-SA-HamedNeural", "-5%"
 PARALLEL = 3
 
