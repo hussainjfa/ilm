@@ -1,0 +1,947 @@
+[
+ {
+  "rid": "bidaya-1",
+  "b": 2,
+  "q": "What does al-Ghazali say you are doing if you seek knowledge to compete, show off and gain worldly goods?",
+  "a": "You are demolishing your religion, ruining yourself and selling your Hereafter for this world; your teacher becomes your accomplice, like one who sells a sword to a highway robber.",
+  "ar": "فأنت ساع في هدم دينك، وإهلاك نفسك، وبيع آخرتك بدنياك"
+ },
+ {
+  "rid": "bidaya-1",
+  "b": 3,
+  "q": "What intention in seeking knowledge does al-Ghazali give glad tidings to?",
+  "a": "Seeking guidance (al-hidaya) rather than mere transmission (al-riwaya); then the angels spread their wings for you and the fish of the sea seek forgiveness for you.",
+  "ar": "من طلب العلم: الهداية دون مجرد الرواية؛ فأبشر"
+ },
+ {
+  "rid": "bidaya-1",
+  "b": 5,
+  "q": "How can you tell your desire for knowledge comes from the self that commands evil (al-nafs al-ammara)?",
+  "a": "If, when faced with the 'beginning of guidance', your heart procrastinates and delays acting on it.",
+  "ar": "وإن صادفت قلبك عند مواجهتك إياها بها مسوفا، وبالعمل بمقتضاها مماطلا"
+ },
+ {
+  "rid": "bidaya-1",
+  "b": 8,
+  "q": "What are the three types of people who seek knowledge, and their outcomes?",
+  "a": "One seeking it as provision for the Hereafter, for God alone (the winners); one seeking worldly status while aware it is base (those at risk); one using it to amass wealth and fame while thinking himself favoured (the doomed).",
+  "ar": "واعلم أن الناس في طلب العلم على ثلاثة أحوال"
+ },
+ {
+  "rid": "bidaya-1",
+  "b": 12,
+  "q": "What is the beginning and end of guidance?",
+  "a": "Its beginning is outward taqwa and its end is inward taqwa; there is no good end except through taqwa.",
+  "ar": "فاعلم أن بدايتها ظاهرة التقوى، ونهايتها باطنة التقوى"
+ },
+ {
+  "rid": "bidaya-1",
+  "b": 17,
+  "q": "How does al-Ghazali compare obligatory (fard) and voluntary (nafl) acts?",
+  "a": "The obligatory is the capital, the root of the trade, through which salvation comes; the voluntary is the profit, through which one wins higher ranks.",
+  "ar": "فالفرض رأس المال، وهو أصل التجارة وبه تحصل النجاة، والنفل هو الربح"
+ },
+ {
+  "rid": "bidaya-1",
+  "b": 18,
+  "q": "What should you strive for, given that God sees you at every moment?",
+  "a": "Behave outwardly and inwardly like a humble servant before a king, and strive that your Master never sees you where He forbade you, nor misses you where He commanded you.",
+  "ar": "واجتهد ألا يراك مولاك حيث نهاك، ولا يفقدك حيث أمرك"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 1,
+  "q": "When should you try to wake, and what should be the first thing on your heart and tongue?",
+  "a": "Before dawn (fajr); the first thing should be the remembrance of God, beginning: 'Praise be to God who gave us life after He caused us to die, and to Him is the resurrection.'",
+  "ar": "الحمدلله الذي أحيانا بعدما أماتنا وإليه النشور"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 2,
+  "q": "What intention should you have when putting on your clothes?",
+  "a": "Intend obeying God's command to cover your nakedness ('awra), and beware of dressing to be seen by people, or you lose.",
+  "ar": "فانو به امتثال أمر الله تعالى في ستر عورتك"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 4,
+  "q": "Which foot do you enter and leave the toilet with, and what should you not bring in?",
+  "a": "Enter with the left foot, leave with the right, and do not carry anything bearing the name of God or His Messenger.",
+  "ar": "فقدم في الدخول رجلك اليسرى، وفي الخروج رجلك اليمنى"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 5,
+  "q": "What do you say on entering the toilet?",
+  "a": "'Bismillah, I seek refuge in God from the filthy, the impure, the evil, the source of evil, Satan the accursed.'",
+  "ar": "باسم الله، أعوذ بالله من الرجس النجس، الخبيث المخبث، الشيطان الرجيم"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 6,
+  "q": "What do you say on leaving the toilet?",
+  "a": "'Ghufranak (Your forgiveness). Praise be to God who removed from me what harms me and kept in me what benefits me.'",
+  "ar": "غفرانك، الحمدلله الذي أذهب عني ما يؤذيني وأبقى في ما ينفعني"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 13,
+  "q": "What three benefits of the siwak does al-Ghazali mention?",
+  "a": "It purifies the mouth, pleases the Lord and angers Satan.",
+  "ar": "فإنه مطهرة للفم، ومرضاة للرب، ومسخطة للشيطان"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 25,
+  "q": "What do you say after finishing wudu, and what do you do with your gaze?",
+  "a": "Raise your eyes to the sky and say the two testimonies, then 'O God, make me among those who repent and make me among those who purify themselves…'",
+  "ar": "اللهم اجعلني من التوابين؛ واجعلني من المتطهرين"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 27,
+  "q": "Name some of the seven things to avoid in wudu.",
+  "a": "Including: shaking water off the hands, slapping water on the face, talking during wudu, washing more than three times, and pouring excess water out of obsessive doubt (waswasa).",
+  "ar": "ولا تزد في الغسل على ثلاث مرات، ولا تثكر صب الماء من غير حاجة بمجرد الوسوسة"
+ },
+ {
+  "rid": "bidaya-2",
+  "b": 28,
+  "q": "What is the difference between one who remembers God during wudu and one who does not?",
+  "a": "Whoever remembers God at his wudu, God purifies his whole body; whoever does not, only what the water touched is purified.",
+  "ar": "من ذكر الله عند وضوئه طهر الله جسده كله"
+ },
+ {
+  "rid": "bidaya-3",
+  "b": 3,
+  "q": "What are the obligatory parts (fara'id) of the ritual bath (ghusl)?",
+  "a": "The intention, removing any impurity, and washing the entire body.",
+  "ar": "والفريض من جملة ذلك كله: النية، وإزالة النجاسة، واستيعاب البدن بالغسل"
+ },
+ {
+  "rid": "bidaya-3",
+  "b": 4,
+  "q": "What are the obligatory parts of wudu?",
+  "a": "Washing the face, the hands with the elbows, wiping part of the head, washing the feet to the ankles once, with intention and the correct order (tartib).",
+  "ar": "وفرض الوضوء: غسل الوجه واليدين مع المرفقين، ومسح بعض الرأس"
+ },
+ {
+  "rid": "bidaya-3",
+  "b": 5,
+  "q": "Why should you not neglect the sunnas of purification beyond the obligatory parts?",
+  "a": "Whoever neglects them is a loser and even puts his obligations at risk, because voluntary acts repair deficiencies in the obligatory ones.",
+  "ar": "فإن النوافل جوابر للفرائض"
+ },
+ {
+  "rid": "bidaya-3",
+  "b": 8,
+  "q": "How many obligatory prayers can one tayammum be used for?",
+  "a": "One obligatory prayer plus as many voluntary prayers as you wish; for a second obligatory prayer, do a new tayammum.",
+  "ar": "وصل به فرضا واحدا وما شئت من النوافل"
+ },
+ {
+  "rid": "bidaya-3",
+  "b": 11,
+  "q": "What does al-Ghazali say to someone seeking knowledge who neglects praying fajr in congregation?",
+  "a": "If you are lax in this, what benefit is there in seeking knowledge? The fruit of knowledge is acting on it.",
+  "ar": "فأي فائدة لك في طلب العلم؟ وإنما ثمرة العلم العمل به"
+ },
+ {
+  "rid": "bidaya-3",
+  "b": 12,
+  "q": "How should you walk to the mosque, and what do you declare in the du'a on the way?",
+  "a": "Calmly and unhurriedly; you say you did not go out in arrogance, showing off (riya') or for reputation, but to avoid God's displeasure and seek His pleasure.",
+  "ar": "فإني لم أخرج أشرا ولا بطرا، ولا رياء، ولا سمعة"
+ },
+ {
+  "rid": "bidaya-4",
+  "b": 1,
+  "q": "How do you enter the mosque and what do you say?",
+  "a": "Enter with the right foot and say: 'O God, bless Muhammad… O God, forgive my sins and open for me the doors of Your mercy.'",
+  "ar": "اللهم اغفر لي ذنوبي وافتح لي أبواب رحمتك"
+ },
+ {
+  "rid": "bidaya-4",
+  "b": 3,
+  "q": "What can you do instead of the two rak'as of greeting the mosque (tahiyya) if you lack wudu?",
+  "a": "Say the 'enduring good deeds' (al-baqiyat al-salihat) three times (some say four).",
+  "ar": "كفتك الباقيات الصالحات ثلاثا"
+ },
+ {
+  "rid": "bidaya-4",
+  "b": 5,
+  "q": "What should you do in the mosque before the obligatory prayer, and what if the adhan is called?",
+  "a": "Occupy yourself only with reflection, tasbih or Quran; when you hear the adhan, stop and answer the muezzin.",
+  "ar": "فإذا سمعت الأذان في أثناء ذلك فاقطع ما أنت فيه واشتغل بجواب المؤذن"
+ },
+ {
+  "rid": "bidaya-4",
+  "b": 6,
+  "q": "What do you say in reply to the muezzin's 'hayya 'ala al-salah' and 'hayya 'ala al-falah'?",
+  "a": "'La hawla wa la quwwata illa billah al-'Aliyy al-'Azim' (there is no power or strength except through God, the Most High, the Magnificent).",
+  "ar": "لا حول ولا قوة إلا بالله العلي العظيم"
+ },
+ {
+  "rid": "bidaya-4",
+  "b": 7,
+  "q": "What do you say when the iqama says 'qad qamat al-salah'?",
+  "a": "'Aqamaha Allahu wa adamaha' – may God establish it and keep it as long as the heavens and earth endure.",
+  "ar": "أقامها الله وأدامها ما دامت السموات والأرض"
+ },
+ {
+  "rid": "bidaya-4",
+  "b": 10,
+  "q": "What du'a did the Prophet teach Fatima, which al-Ghazali advises after prayer?",
+  "a": "'Ya Hayyu ya Qayyum… by Your mercy I seek help… do not leave me to myself, nor to any of Your creation, for the blink of an eye, and set right all my affairs.'",
+  "ar": "لا تكلني إلى نفسي، ولا إلى أحد من خلقك طرفة عين"
+ },
+ {
+  "rid": "bidaya-4",
+  "b": 14,
+  "q": "How should you divide your time from after fajr until sunrise?",
+  "a": "Into four duties: supplications, dhikr (repeated with prayer beads), Quran recitation, and reflection on your sins and shortcomings.",
+  "ar": "موزعة على أربع وظائف: وظيفة في الدعوات"
+ },
+ {
+  "rid": "bidaya-4",
+  "b": 26,
+  "q": "How often should each of the ten morning dhikr phrases be repeated, and what should you avoid until sunrise?",
+  "a": "Each 100, 70 or at least 10 times; and do not speak before sunrise, staying in dhikr without talk.",
+  "ar": "ولازم هذه الاوراد، ولا تتكلم قبل طلوع الشمس"
+ },
+ {
+  "rid": "bidaya-5",
+  "b": 2,
+  "q": "When and how many rak'as is the Duha prayer?",
+  "a": "When about a quarter of the day has passed: four, six or eight rak'as, prayed in pairs; all these numbers are transmitted from the Prophet.",
+  "ar": "صل صلاة الضحى أربعا أو ستا أو ثمانية، مثنى، مثنى"
+ },
+ {
+  "rid": "bidaya-5",
+  "b": 4,
+  "q": "How does al-Ghazali define beneficial knowledge (al-'ilm al-nafi')?",
+  "a": "Knowledge that increases your fear of God, your insight into your own faults and your knowledge of worship, and lessens your desire for this world while increasing it for the Hereafter.",
+  "ar": "والعلم النافع هو ما يزيد في خوفك من الله تعالى، ويزيد في بصيرتك بعيوب نفسك"
+ },
+ {
+  "rid": "bidaya-5",
+  "b": 7,
+  "q": "If your self finds the daily awrad and dhikr burdensome and wants to drop them, what does that indicate?",
+  "a": "That Satan has planted a hidden disease in your heart: love of wealth and status.",
+  "ar": "قد دس في قلبك الداء الدفين، وهو حب المال والجاه"
+ },
+ {
+  "rid": "bidaya-5",
+  "b": 11,
+  "q": "What is the fourth (lowest acceptable) way to spend your free time in the day?",
+  "a": "Earning a living for yourself or your family, while Muslims are safe from your tongue and hand and your religion stays sound by avoiding sin.",
+  "ar": "فاشتغل بحاجاتك اكتسابا على نفسك أو على عيالك"
+ },
+ {
+  "rid": "bidaya-5",
+  "b": 13,
+  "q": "What are the three ranks of a servant regarding his own religion?",
+  "a": "Safe (salim): does the obligations and avoids sins; profiting (rabih): adds voluntary acts; losing (khasir): falls short of the obligations.",
+  "ar": "واعلم أن العبد في حق دينه على ثلاث درجات: إما سالم"
+ },
+ {
+  "rid": "bidaya-5",
+  "b": 17,
+  "q": "What are the three ranks of a person in how he treats other people?",
+  "a": "Like noble angels, working for their needs and gladdening them; like animals and stones, giving no good but no harm; or like scorpions and snakes, giving no good and only harm.",
+  "ar": "أن ينزل في حقهم منزلة الكرام البررة من الملائكة"
+ },
+ {
+  "rid": "bidaya-5",
+  "b": 21,
+  "q": "What is his advice if mixing with people makes you unable to keep your religion safe?",
+  "a": "Then seclusion ('uzla) is better, for in it is safety.",
+  "ar": "فإن عجزت عن القيام بحق دينك مع مخالطة الناس، وكنت لا تسلم، فالعزلة أولى"
+ },
+ {
+  "rid": "bidaya-6",
+  "b": 1,
+  "q": "How does al-Ghazali compare the midday nap (qaylula) to suhur?",
+  "a": "The nap helps night prayer as suhur helps fasting; a nap without night prayer is like suhur without fasting.",
+  "ar": "والقيلولة من غير قيام بالليل كالسحور من غير صيام بالنهار"
+ },
+ {
+  "rid": "bidaya-6",
+  "b": 5,
+  "q": "What sunna prayer comes before 'Asr, and what du'a of the Prophet does it earn?",
+  "a": "Four rak'as before 'Asr, a stressed sunna; the Prophet said: 'May God have mercy on a man who prays four before 'Asr.'",
+  "ar": "رحم الله امرأ صلى أربعا قبل العصر"
+ },
+ {
+  "rid": "bidaya-6",
+  "b": 6,
+  "q": "Why should you plan and assign a task to every part of your day?",
+  "a": "Your times are your life, your life is your capital, and every breath is a priceless jewel that, once gone, never returns.",
+  "ar": "وأوقاتك عمرك، وعمرك رأس مالك"
+ },
+ {
+  "rid": "bidaya-6",
+  "b": 6,
+  "q": "What should you rejoice in, instead of growing wealth?",
+  "a": "Only in increased knowledge or good deeds, for they accompany you in the grave when family, wealth and friends stay behind.",
+  "ar": "ولا تفرح إلا بزيادة علم أو عمل صالح"
+ },
+ {
+  "rid": "bidaya-6",
+  "b": 8,
+  "q": "Which four surahs does he recommend reading before sunset?",
+  "a": "Al-Shams, al-Layl, and the two Mu'awwidhat (al-Falaq and al-Nas).",
+  "ar": "والشمس وضحاها والليل إذا يغشى، والمعوذتين"
+ },
+ {
+  "rid": "bidaya-6",
+  "b": 16,
+  "q": "What should you do after 'Isha and witr before sleeping, and why?",
+  "a": "Review knowledge or read a book, not idle play, because deeds are judged by their endings.",
+  "ar": "ولا تشتغل باللهو واللعب فيكبون ذلك خاتمة أعمالك قبل نومك"
+ },
+ {
+  "rid": "bidaya-7",
+  "b": 1,
+  "q": "How should you lie down to sleep?",
+  "a": "Spread your bed facing the qibla and lie on your right side, as the dead lie in the grave.",
+  "ar": "فابسط فراشك مستقبل القبلة، ونم على يمينك"
+ },
+ {
+  "rid": "bidaya-7",
+  "b": 2,
+  "q": "Since sleep resembles death, how should you prepare for it?",
+  "a": "Sleep in a state of purity, with your will written under your head, repentant and seeking forgiveness, resolved not to return to sin.",
+  "ar": "بأن تنام على طهارة، وتكون وصيتك مكتوبة تحت رأسك"
+ },
+ {
+  "rid": "bidaya-7",
+  "b": 4,
+  "q": "What is the maximum sleep he recommends in 24 hours, and why?",
+  "a": "No more than eight hours; even that wastes twenty of sixty years, a third of your life.",
+  "ar": "فلا يكن نومك بالليل والنهار أكثر من ثماني ساعات"
+ },
+ {
+  "rid": "bidaya-7",
+  "b": 6,
+  "q": "What is the opening of the du'a before sleeping?",
+  "a": "'In Your name, my Lord, I lay down my side and in Your name I raise it, so forgive my sins.'",
+  "ar": "باسمك ربي وضعت جنبي وباسمك أرفعه، فاغفر لي ذنبي"
+ },
+ {
+  "rid": "bidaya-7",
+  "b": 7,
+  "q": "What should you recite before sleeping?",
+  "a": "Ayat al-Kursi, the end of al-Baqara ('Amana al-Rasul…'), al-Ikhlas, the two Mu'awwidhat, and Tabarak al-Mulk.",
+  "ar": "ثم اقرأ آية الكرسي، وآمن الرسول إلى آخر السورة"
+ },
+ {
+  "rid": "bidaya-7",
+  "b": 10,
+  "q": "What should you tell yourself when keeping up good routines feels hard?",
+  "a": "Don't lengthen your hopes; say: 'I bear the hardship today, perhaps I will die tonight', and take patience in obedience one day at a time.",
+  "ar": "إني أتحمل المشقة اليوم فلعلي أموت الليلة"
+ },
+ {
+  "rid": "bidaya-8",
+  "b": 2,
+  "q": "What should you be ashamed of when standing to pray?",
+  "a": "Of addressing your Master with a heedless heart and a chest filled with worldly whisperings and base desires.",
+  "ar": "واستح أن تناجى أن تناجى مولاك بقلب غافل"
+ },
+ {
+  "rid": "bidaya-8",
+  "b": 3,
+  "q": "According to what measure does God accept your prayer?",
+  "a": "In proportion to your humility (khushu'), submission and earnest pleading; worship Him as if you see Him, for if you don't see Him, He sees you.",
+  "ar": "فإنما يتقبل الله من صلاتك بقدر خشوعك وخضوعك وتواضعك وتضرعك"
+ },
+ {
+  "rid": "bidaya-8",
+  "b": 4,
+  "q": "What mental trick does he suggest if your heart won't focus in prayer?",
+  "a": "Imagine a righteous elder of your family watching you; your heart focuses, then rebuke yourself: is God less to you than His servants?",
+  "ar": "فقدر أن رجلا صالحا من وجوه أهل بيتك ينظر إليك ليعلم كيف صلاتك"
+ },
+ {
+  "rid": "bidaya-8",
+  "b": 9,
+  "q": "Where should your gaze be while standing in prayer?",
+  "a": "Lowered, restricted to your place of prayer, which best gathers your concentration; beware of turning right or left.",
+  "ar": "وكن في جميع قيامك مطرقا، قاصرا نظرك على مصلاك"
+ },
+ {
+  "rid": "bidaya-8",
+  "b": 13,
+  "q": "What do you say when sitting between the two prostrations?",
+  "a": "'Rabbi ighfir li, warhamni, warzuqni, wahdini, wajburni, wa 'afini, wa'fu 'anni' (Lord forgive me, have mercy, provide, guide, mend, grant me well-being, pardon me).",
+  "ar": "رب اغفر لي، وارحمني، وارزقني، واهدني، واجبرني وعافني واعف عني"
+ },
+ {
+  "rid": "bidaya-8",
+  "b": 17,
+  "q": "What is the pillar ('imad) of prayer?",
+  "a": "Humility (khushu') and presence of heart with understanding of the recitation and dhikr.",
+  "ar": "وعماد الصلاة الخشوع، وحضور القلب مع القراءة والذكر بالتفهم"
+ },
+ {
+  "rid": "bidaya-8",
+  "b": 18,
+  "q": "What did al-Hasan al-Basri say about a prayer without presence of heart?",
+  "a": "Every prayer in which the heart is not present is closer to punishment.",
+  "ar": "كل صلاة لا يحضر فيها القلب فهي إلى العقوبة أسرع"
+ },
+ {
+  "rid": "bidaya-9",
+  "b": 1,
+  "q": "How should an imam pray, and what did Anas say of the Prophet's prayer?",
+  "a": "The imam should keep it light; Anas never prayed behind anyone whose prayer was lighter yet more complete than the Prophet's.",
+  "ar": "ما صليت خلف أحد صلاة أخف ولا أتم من صلاة رسول الله"
+ },
+ {
+  "rid": "bidaya-9",
+  "b": 8,
+  "q": "How should a follower (ma'mum) time his movements relative to the imam?",
+  "a": "Never ahead of or level with him, but after him: don't bow until the imam has bowed, nor prostrate until his forehead reaches the ground.",
+  "ar": "ولا ينبغي للمأموم أن يتقدم على الإمام في أفعاله أو يساويه"
+ },
+ {
+  "rid": "bidaya-9",
+  "b": 11,
+  "q": "How should you prepare for Jumu'a from Thursday?",
+  "a": "Clean your clothes and do much tasbih and istighfar on Thursday evening, an hour equal in merit to the special hour of Friday.",
+  "ar": "بتنظيف الثياب، وبكثرة التسبيح والاستغفار عشية الخميس"
+ },
+ {
+  "rid": "bidaya-9",
+  "b": 13,
+  "q": "How should you prepare yourself on Friday morning?",
+  "a": "Do ghusl, wear white clothes, use your best perfume, and clean your body thoroughly (shaving, trimming, siwak).",
+  "ar": "ثم تزين بالثياب البيض؛ فإنها أحب الثياب إلى الله تعالى"
+ },
+ {
+  "rid": "bidaya-9",
+  "b": 17,
+  "q": "Why should you not even say 'be quiet' to someone during the khutba?",
+  "a": "Saying 'be quiet' is itself speech: whoever says it has spoken idly, and whoever speaks idly has no Jumu'a. Signal by gesture instead.",
+  "ar": "فينبغي أن ينهىغيره بالاشارة لا باللفظ"
+ },
+ {
+  "rid": "bidaya-9",
+  "b": 18,
+  "q": "What du'a does he recommend after the Jumu'a prayer?",
+  "a": "'Ya Ghani, ya Hamid… enrich me with Your lawful over Your unlawful, with obedience to You over disobedience, and with Your bounty over anyone besides You.'",
+  "ar": "أغنني بحلالك عن حرامك، وبطاعتك عن معصيتك، وبفضلك عمن سواك"
+ },
+ {
+  "rid": "bidaya-9",
+  "b": 21,
+  "q": "At what times on Friday should you increase du'a to catch the special hour?",
+  "a": "Including at sunrise, at midday, at sunset, at the iqama, and when the khatib ascends the pulpit.",
+  "ar": "وأكثر من الدعاء عند طلوع الشمس، وعند الزوال، وعند الغروب"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 2,
+  "q": "Which days of the week does he recommend fasting, and what do they expiate?",
+  "a": "Monday, Thursday and Friday; fasting them expiates the sins of the week.",
+  "ar": "وأما في الاسبوع فيوم الاثنين والخميس والجمعة"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 2,
+  "q": "What are the 'white days' (al-ayyam al-bid) of the month?",
+  "a": "The 13th, 14th and 15th of each lunar month.",
+  "ar": "والأيام البيض وهي الثالث عشر والرابع عشر والخامس عشر"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 3,
+  "q": "What does a complete fast require beyond avoiding food, drink and intercourse?",
+  "a": "Restraining all the limbs from what God dislikes: guarding the eye from improper sights, the tongue from what doesn't concern you, and the ear from the forbidden.",
+  "ar": "بل تمام الصوم بكف الجوارح كلها عما يكرهه الله تعالى"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 3,
+  "q": "What five things are said to 'break' the fast (spiritually)?",
+  "a": "Lying, backbiting (ghiba), talebearing (namima), false oaths, and looking with lust.",
+  "ar": "خمس يفطرن الصائم: الكذب، والغيبة، والنميمة، واليمين الكاذبة، والنظر بشهوة"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 4,
+  "q": "Why should you not overeat at iftar?",
+  "a": "The aim of fasting is to break your desire and weaken your strength for the sake of taqwa; eating at night what you missed by day voids that benefit.",
+  "ar": "وإنما المقصود بالصيام كسر شهوتك، وتضعيف قوتك لتقوى بها على التقوى"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 10,
+  "q": "Of the two halves of religion, which is harder and why?",
+  "a": "Leaving the forbidden is harder than doing acts of obedience: anyone can do good deeds, but only the truthful (siddiqun) can abandon desires.",
+  "ar": "وترك المناهي هو الأشد؛ فإن الطاعات يقدر عليها كل واحد"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 12,
+  "q": "Which seven limbs must you especially guard from sin?",
+  "a": "The eye, ear, tongue, stomach, private parts, hand and foot; matching the seven gates of Hell.",
+  "ar": "وهي: العين، والأذن، واللسان، والبطن، والفرج، واليد، والرجل"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 14,
+  "q": "From which four things must you guard your eyes?",
+  "a": "Looking at a non-mahram, at an attractive form with desire, at a Muslim with contempt, and prying into a Muslim's faults.",
+  "ar": "أو تنظر بها إلى مسلم بعين الاحتقار، أو تطلع بها على عيب مسلم"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 16,
+  "q": "Why is listening to backbiting also sinful?",
+  "a": "Because the listener is a partner of the speaker and counts as one of the backbiters.",
+  "ar": "أن المستمع شريك القائل وهو أحد المغتابين"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 21,
+  "q": "Why should you avoid lying even in jest?",
+  "a": "Joking lies lead to serious lies; lying is a major sin, and once known for it you lose your credibility and people despise you.",
+  "ar": "ولا تعود لسانك الكذب هزلا فيتداعى إلى الجد"
+ },
+ {
+  "rid": "bidaya-10",
+  "b": 23,
+  "q": "How can you see the ugliness of your own faults?",
+  "a": "Look at the same fault in others; whatever you find ugly in them, others certainly find ugly in you.",
+  "ar": "فما استقبحته من غيرك يستقبحه غيرك منك لا محلاة"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 1,
+  "q": "What is his advice about making promises?",
+  "a": "Do good to people by action without words; if you must promise, never break it except from inability or necessity, as breaking promises is a sign of hypocrisy.",
+  "ar": "بل ينبغي أن يكون إحسانك إلى الناس فعلا بلا قول"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 4,
+  "q": "How does al-Ghazali define backbiting (ghiba)?",
+  "a": "Mentioning someone with what he would dislike if he heard it; you are a wrongdoing backbiter even if what you say is true.",
+  "ar": "أن تذكر إنسانا بما يكرهه لو سمعه، فأنت مغتاب ظالم وإن كنت صادقا"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 5,
+  "q": "What is the 'backbiting of the hypocritical pious', and what two evils does it combine?",
+  "a": "Hinting by saying e.g. 'May God reform him, what happened to him grieved me'; it combines backbiting with self-praise by implying your own righteousness.",
+  "ar": "فإن هذا جمع بين خبيثين، أحدهما: الغيبة إذا حصل به التفهم"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 6,
+  "q": "What reflection does he give to stop you backbiting?",
+  "a": "Look at your own faults: his inability to be free of faults is like yours. If you conceal his faults, God conceals yours; if you expose him, God lets sharp tongues tear at your honour.",
+  "ar": "فإن سترته ستر الله عليك عيوبك، وإن فضحته سلط الله عليك ألسنة حدادا"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 7,
+  "q": "What does it mean if you look at yourself and find no faults?",
+  "a": "Ignorance of your own faults is the ugliest folly; had God wanted good for you, He would have shown you your faults.",
+  "ar": "ولو أراد الله بك خيرا لبصرك بعيوب نفسك"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 9,
+  "q": "What harms does arguing and disputing (mira') bring?",
+  "a": "It hurts and belittles the other person, praises yourself, and disturbs life: a fool will harm you and a forbearing man will come to resent you.",
+  "ar": "فإنك لا تمارى سفيها إلا ويؤذيك، ولا تماري حليما إلا ويقليك ويحقد عليك"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 10,
+  "q": "How should you make the truth known to someone instead of arguing?",
+  "a": "Only with one who will accept it, by way of private, sincere advice (nasiha), not by disputing.",
+  "ar": "وذلك بطريق النصيحة في الخفية لا بطريق المماراة"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 11,
+  "q": "What happens to advice (nasiha) given without gentleness?",
+  "a": "It becomes public shaming (fadiha) and does more harm than good.",
+  "ar": "ويحتاج فيها إلى تلطف وإلا صارت فضيحة"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 14,
+  "q": "Why should you not praise yourself (tazkiyat al-nafs)?",
+  "a": "It lowers you in people's eyes and earns God's displeasure; just as you dislike peers who boast, they inwardly blame you when you do it.",
+  "ar": "واعلم أن ذلك ينقص من قدرك عند الناس، ويوجب مقتك عندالله تعالى"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 16,
+  "q": "Why is there no need to curse anyone, even Iblis?",
+  "a": "You will never be asked on Judgement Day why you didn't curse someone, but you will be held to account for cursing any of God's creatures.",
+  "ar": "وإذا لعنت أحدا من خلق الله تعالى طولبت به"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 18,
+  "q": "What should you do instead of praying against someone who wronged you?",
+  "a": "Leave his affair to God; the wronged one may curse his oppressor until he has evened the score, and then the oppressor holds a claim against him on Judgement Day.",
+  "ar": "وإن ظلمك فكل أمره إلى الله تعالى"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 20,
+  "q": "What harms of joking and mockery does he list?",
+  "a": "Including: it destroys dignity and respect, causes estrangement, hurts hearts, starts quarrels and anger, and plants resentment.",
+  "ar": "فإنه يريق ماء الوجه ويسقط المهابة، ويستجر الوحشية، ويؤذي القلوب"
+ },
+ {
+  "rid": "bidaya-11",
+  "b": 21,
+  "q": "What did Abu Bakr do to guard his tongue?",
+  "a": "He kept a stone in his mouth to stop unnecessary speech, pointing to his tongue and saying: 'This is what has led me into ruin.'",
+  "ar": "هذا الذي أوردني الموارد"
+ },
+ {
+  "rid": "bidaya-12",
+  "b": 1,
+  "q": "What harms of eating to full (shiba') does he list?",
+  "a": "It hardens the heart, corrupts the mind, weakens memory, makes the limbs heavy for worship and learning, strengthens desires, and aids Satan's armies.",
+  "ar": "فإن الشبع يقسي القلب، ويفسد الذهن، ويبطل الحفظ"
+ },
+ {
+  "rid": "bidaya-12",
+  "b": 2,
+  "q": "What does he compare worship accompanied by eating haram to?",
+  "a": "To building on dung (sirjin).",
+  "ar": "والعبادة مع أكل الحرام كالبناء على السرجين"
+ },
+ {
+  "rid": "bidaya-12",
+  "b": 9,
+  "q": "What is needed to guard one's chastity (private parts)?",
+  "a": "Guarding the eye from looking, the heart from dwelling on thoughts, and the stomach from doubtful food and overeating, since these stir desire.",
+  "ar": "ولا تصل إلى حفظ الفرج إلا بحفظ العين عن النظر، وحفظ القلب عن التفكر"
+ },
+ {
+  "rid": "bidaya-12",
+  "b": 11,
+  "q": "Why must you guard what you write as well as what you say?",
+  "a": "Because the pen is one of the two tongues; guard it from whatever the tongue must be guarded from.",
+  "ar": "فإن القلم أحد اللسانين، فاحفظ القلم عما يجب حفظ اللسان عنه"
+ },
+ {
+  "rid": "bidaya-12",
+  "b": 15,
+  "q": "Why is saying 'God is Generous and Merciful, He forgives sinners' while neglecting deeds foolish?",
+  "a": "It is a true word used for falsehood; like someone who stops working and expects God to give him treasure. The wise one holds himself to account and works for after death.",
+  "ar": "فإن هذه كلمة حق أريد بها باطل"
+ },
+ {
+  "rid": "bidaya-12",
+  "b": 18,
+  "q": "If you want to guard your outward limbs, what must you work on, and how is it reformed?",
+  "a": "The heart, since the limbs' actions seep from its qualities; it is reformed by constant vigilance (muraqaba).",
+  "ar": "فإن أردت حفظ الجوارح فعليك بتطهير القلب"
+ },
+ {
+  "rid": "bidaya-12",
+  "b": 23,
+  "q": "What are the three 'mothers' of the heart's destructive diseases he singles out?",
+  "a": "Envy (hasad), showing off (riya') and self-admiration ('ujb).",
+  "ar": "والرياء، والعجب؛ فاجتهد في تطهير قلبك منها"
+ },
+ {
+  "rid": "bidaya-13",
+  "b": 3,
+  "q": "How does al-Ghazali define the envier (hasid)?",
+  "a": "One who is pained by God's blessing on another (knowledge, wealth, people's love) and loves its removal, even if he gains nothing from it; envy consumes good deeds as fire consumes wood.",
+  "ar": "الحسد يأكل الحسنات كما تأكل النارالحطب"
+ },
+ {
+  "rid": "bidaya-13",
+  "b": 3,
+  "q": "What is envy (hasad) said to branch from, and why is it worse than ordinary stinginess?",
+  "a": "From avarice (shuhh): the miser withholds what is in his own hand, but the envier begrudges God's blessings from God's own treasuries to others.",
+  "ar": "أما الحسد: فهو متشعب من الشح"
+ },
+ {
+  "rid": "bidaya-13",
+  "b": 5,
+  "q": "What attitude toward others is a condition for true faith (and the cure for envy)?",
+  "a": "Loving for all people what you love for yourself and sharing in Muslims' joys and hardships, as they are like one building and one body.",
+  "ar": "ما لم يحب لسائر الناس ما يحب لنفسه"
+ },
+ {
+  "rid": "bidaya-13",
+  "b": 7,
+  "q": "How does al-Ghazali define showing off (riya')?",
+  "a": "The hidden shirk: seeking a place in people's hearts to gain status and respect; it nullifies deeds.",
+  "ar": "وأما الرياء: فهو الشرك الخفي، وهو أحد الشركين"
+ },
+ {
+  "rid": "bidaya-13",
+  "b": 9,
+  "q": "How does al-Ghazali define self-admiration and arrogance (al-'ujb wa al-kibr)?",
+  "a": "Viewing oneself with esteem and others with contempt; on the tongue it shows as 'I, I', like Iblis's 'I am better than him'.",
+  "ar": "وهو نظر العبد إلى نفسه بعين العز والاستظام، وإلى غيره بعين الاحتقار والذل"
+ },
+ {
+  "rid": "bidaya-13",
+  "b": 10,
+  "q": "How do you recognise an arrogant person?",
+  "a": "When advised he disdains it, and when he advises he is harsh; anyone who sees himself as better than any of God's creatures is arrogant.",
+  "ar": "والمتكبرهو الذي إن وعظ أنف، أو وعظ عنف"
+ },
+ {
+  "rid": "bidaya-13",
+  "b": 11,
+  "q": "What should you think on seeing someone younger or older than you, to cure arrogance?",
+  "a": "Of a child: 'He has not disobeyed God and I have, so he is better than me.' Of an elder: 'He has worshipped God before me, so he is better than me.'",
+  "ar": "هذا لم يعص الله وأنا عصيته، فلا شك أنه خير مني"
+ },
+ {
+  "rid": "bidaya-13",
+  "b": 12,
+  "q": "What finally uproots arrogance from the heart?",
+  "a": "Knowing that true greatness is greatness with God, which depends on one's final end (khatima), which is unknown; fear of your ending leaves no room for pride.",
+  "ar": "فلا يخرج الكبر من قلبك إلا بأن تعرف أن الكبير من هو كبير عند الله تعالى"
+ },
+ {
+  "rid": "bidaya-14",
+  "b": 2,
+  "q": "In the hadith of Mu'adh, what does the Prophet say is enough to be saved from these heart diseases?",
+  "a": "To love for people what you love for yourself and dislike for them what you dislike for yourself.",
+  "ar": "إنما يكفيك من ذلك أن تحب للناس ما تحب لنفسك، وتكره لهم ما تكره لنفسك"
+ },
+ {
+  "rid": "bidaya-14",
+  "b": 2,
+  "q": "What happens to a deed not done sincerely for God, per the hadith of Mu'adh?",
+  "a": "The angel of the seventh heaven blocks every deed not done for God's sake; any deed not purely for God is riya', and God does not accept the show-off's deed.",
+  "ar": "وكل عمل لم يكن لله تعالى خالصا فهو رياء، ولا يقبل الله عمل المرائي"
+ },
+ {
+  "rid": "bidaya-14",
+  "b": 3,
+  "q": "What is the greatest cause of these vices taking root in the heart?",
+  "a": "Seeking knowledge in order to boast and compete; the student of fiqh is more exposed to them than the layman.",
+  "ar": "طلب العلم لأجل المباهاة والمنافسة"
+ },
+ {
+  "rid": "bidaya-14",
+  "b": 4,
+  "q": "What is the single root of envy, showing off and self-admiration, and when is the world beneficial?",
+  "a": "Love of the world (hubb al-dunya); but the world is a farm for the Hereafter for one who takes only what he needs to aid him toward the Hereafter.",
+  "ar": "ومع هذا فالدنيا مزرعة للآخرة"
+ },
+ {
+  "rid": "bidaya-14",
+  "b": 6,
+  "q": "What happens to one who seeks the world through religion, versus one who leaves the world for religion?",
+  "a": "Whoever seeks the world through religion loses both; whoever leaves the world for religion gains both.",
+  "ar": "فمن طلب الدنيا بالدين خسرهما جميعا، ومن ترك الدنيا للدين ربحهما جميعا"
+ },
+ {
+  "rid": "bidaya-14",
+  "b": 11,
+  "q": "Who is your companion who never leaves you, and how is He 'with you' when you remember Him?",
+  "a": "Your Lord; whenever you remember Him He is your sitting-companion, as He said: 'I sit with whoever remembers Me.'",
+  "ar": "ومهما ذكرته فهو جليسك"
+ },
+ {
+  "rid": "bidaya-14",
+  "b": 13,
+  "q": "What minimum does he urge if you can't keep God as your companion at all times?",
+  "a": "Never let a day and night pass without a time of solitude with your Lord, enjoying intimate supplication (munajat).",
+  "ar": "فإياك أن تخلي ليلك ونهارك عن وقت تخلو فيه لمولاك"
+ },
+ {
+  "rid": "bidaya-14",
+  "b": 14,
+  "q": "Name some of the manners of companionship with God (adab al-suhba ma'a Allah).",
+  "a": "Including: lowering the gaze, gathering one's concentration, hastening to His command, avoiding His prohibition, rarely objecting to His decree, and constant dhikr.",
+  "ar": "ومبادرة الأمر، واجتناب النهي، وقلة الاعتراض على القدر، ودوام الذكر"
+ },
+ {
+  "rid": "bidaya-15",
+  "b": 1,
+  "q": "Name some key manners of a scholar ('alim).",
+  "a": "Including: forbearance, humility in gatherings, gentleness with the learner, not being too proud to say 'I don't know' (la adri), accepting proof and returning to the truth after a slip.",
+  "ar": "وترك الأنفه من قول: (لا أدري)"
+ },
+ {
+  "rid": "bidaya-15",
+  "b": 3,
+  "q": "Name some manners of a student toward his teacher.",
+  "a": "Including: greeting first, speaking little, not asking before permission, not quoting others against him, not questioning him on his way home, and not thinking ill of actions that seem wrong.",
+  "ar": "أن يبدأه بالتحية والسلام، وأن يقلل بين يديه الكلام"
+ },
+ {
+  "rid": "bidaya-15",
+  "b": 5,
+  "q": "Name some manners of a child toward his parents.",
+  "a": "Including: listening to them, obeying them, not walking ahead of them or raising his voice above theirs, not reminding them of his kindness, and not travelling without their permission.",
+  "ar": "ولا يمشي أمامهما، ولا يرفع صوته فوق أصواتهما"
+ },
+ {
+  "rid": "bidaya-15",
+  "b": 7,
+  "q": "Into which three categories does he divide people (besides teachers and parents)?",
+  "a": "Friends, acquaintances, and strangers.",
+  "ar": "إما أصدقاء، وإما معاريف، وإما مجاهيل"
+ },
+ {
+  "rid": "bidaya-15",
+  "b": 9,
+  "q": "How should you behave when you must sit with unknown common people?",
+  "a": "Don't join their talk or listen to their rumours, overlook their bad language, avoid meeting them often, and gently advise against wrongs if they may accept it.",
+  "ar": "ترك الخوض في حديثهم، وقلة الإصغاء إلى أراجيفهم"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 1,
+  "q": "Why must you be careful whom you take as a close friend?",
+  "a": "Because, as the Prophet said, a person follows the religion of his close friend (khalil), so look carefully at whom you befriend.",
+  "ar": "المرء على دين خليله فلينظر أحدكم من يخالل"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 2,
+  "q": "What are the five qualities to look for in a companion?",
+  "a": "Intelligence ('aql), good character (husn al-khuluq), righteousness (salah), not being greedy for the world, and truthfulness (sidq).",
+  "ar": "فراع فيه خمس خصال: الأولى: العقل: فلا خير في صحبة الأحمق"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 2,
+  "q": "Why is a foolish friend dangerous?",
+  "a": "At best he harms you while trying to help you; an intelligent enemy is better than a foolish friend.",
+  "ar": "والعدو العاقل خير من الصديق الأحمق"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 9,
+  "q": "What did 'Alqama al-'Utaridi advise his son about whom to befriend?",
+  "a": "Befriend one who, if you stretch out your hand with good, extends his; if he sees a good deed from you, he counts it; if he sees a bad one, he covers it.",
+  "ar": "وإن رأى منك حسنة عدها، وإن رأى منك سيئة سدها"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 15,
+  "q": "Why should you avoid keeping company with an open sinner (fasiq)?",
+  "a": "Constantly witnessing sin removes your dislike of it and makes it seem light, which is why backbiting became easy for people.",
+  "ar": "فإن مشاهدة الفسق والمعصية على الدوام تزيل عن قلبك كراهية المعصية"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 16,
+  "q": "Why is befriending someone greedy for the world called a deadly poison?",
+  "a": "Natures imitate each other and one nature steals from another unnoticed: sitting with the greedy increases your greed; sitting with the ascetic increases your detachment.",
+  "ar": "بل الطبع يسرق من الطبع من حيث لا يدري"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 19,
+  "q": "What are the three kinds of people, compared to food, medicine and disease?",
+  "a": "Some are like food, always needed; some like medicine, needed at times; some like disease, never needed, to be tactfully handled until free of them, though you can learn by avoiding their faults.",
+  "ar": "أحدهم مثله مثل الغذاء لا يستغنى عنه"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 19,
+  "q": "What did Jesus answer when asked who taught him manners?",
+  "a": "'No one taught me; I saw the ignorance of the ignorant and avoided it.'",
+  "ar": "ما أدبني أحد، ولكن رأيت جهل الجاهل فاجتنبته"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 22,
+  "q": "Of two companions, who is most beloved to God?",
+  "a": "The one who is kinder and gentler to his companion.",
+  "ar": "ما اصطحب اثنان قط إلا وكان أحبهما إلى الله تعالى أرفقهما بصاحبه"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 23,
+  "q": "Name some rights of a friend (adab al-suhba).",
+  "a": "Including: helping him without being asked, keeping his secrets and covering his faults, defending him in his absence, pardoning his slips, and praying for him privately in life and after death.",
+  "ar": "وأن يذب عنه في غيبته إذا تعرض لعرضه كما يذب عن نفسه"
+ },
+ {
+  "rid": "bidaya-16",
+  "b": 23,
+  "q": "What is the overall rule for treating a friend, and what if you don't love for him what you love for yourself?",
+  "a": "Treat him as you would like to be treated; whoever doesn't love for his brother what he loves for himself, his brotherhood is hypocrisy.",
+  "ar": "فمن لا يحب لأخيه ما يحب لنفسه فأخوته نفاق"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 1,
+  "q": "Why does al-Ghazali warn especially against acquaintances (ma'arif)?",
+  "a": "A friend helps you and a stranger leaves you alone; harm mostly comes from acquaintances who show friendship with their tongues.",
+  "ar": "وإنما الشر كله من المعارف الذين يظهرون الصداقة بألسنتهم"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 2,
+  "q": "What happens if you hold worldly people in awe in your heart, or sell your religion for their world?",
+  "a": "If the worldly grow great in your heart you fall from God's sight; and whoever gives up religion for their world becomes small in their eyes and is then denied.",
+  "ar": "ومهما عظم أهل الدنيا في قلبك فقد سقطت من عين الله تعالى"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 4,
+  "q": "If someone fails to fulfil a request you made, how should you respond?",
+  "a": "Don't reproach or complain about him; seek excuses like a believer, not faults like a hypocrite, and say he may have had a reason I don't know.",
+  "ar": "وكن كالمؤمن يطلب المعاذير، ولا تكن كالمنافق يطلب العيوب"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 7,
+  "q": "When people are given power to harm you, how should you view it?",
+  "a": "God only sets them over you because of a prior sin of yours; it is a punishment, so seek God's forgiveness for your sin.",
+  "ar": "واعلم أن الله تعالى لا يسلطهم عليك إلا بذنب سبق منك"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 8,
+  "q": "How should you be among people regarding their rights, falsehood, virtues and faults?",
+  "a": "Attentive to their rights, deaf to their falsehood, speaking of their good qualities, and silent about their faults.",
+  "ar": "سميعا لحقهم، أصم عن باطلهم، نطوفا بمحاسنهم، صموتا عن مساويهم"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 25,
+  "q": "What balanced conduct does a sage advise toward friend and enemy?",
+  "a": "Meet both with a pleased face, without abasement or fear; be dignified without arrogance and humble without humiliation, keeping to the middle in all things.",
+  "ar": "وتوقر من غير كبر، وتواضع من غير مذلة"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 28,
+  "q": "Name some social manners he lists for gatherings.",
+  "a": "Including: don't interlace your fingers, spit or yawn much in people's faces; keep your talk orderly; don't talk about admiring your child or your own writing; speak in an argument only once your anger subsides.",
+  "ar": "ولا تحدث عن إعجابك بولدك وشعرك وكلامك وتصنيفك"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 28,
+  "q": "What does he say about telling your family the size of your wealth, and about money versus honour?",
+  "a": "Don't tell even your family and children how much money you have, and don't hold your wealth dearer than your honour.",
+  "ar": "ولا تعلم أحدا من أهلك وولدك فضلا عن غيرهم مقدار مالك"
+ },
+ {
+  "rid": "bidaya-17",
+  "b": 31,
+  "q": "What sign at the end of the book shows Satan has misled you?",
+  "a": "If you find these duties heavy and ask how this knowledge will advance you among scholars, rulers and peers, or win you posts and stipends.",
+  "ar": "فاعلم أن الشيطان قد أغواك وأنساك متقلبك ومثواك"
+ }
+]

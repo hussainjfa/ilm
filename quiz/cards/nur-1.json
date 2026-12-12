@@ -1,0 +1,716 @@
+[
+ {
+  "rid": "nur-yaqin-2",
+  "b": 5,
+  "q": "With which landmark year did the Prophet's birth coincide?",
+  "a": "The first year of the Elephant incident (dated by al-Falaki to Monday morning, 9 Rabi' al-Awwal, 20 April 571 CE).",
+  "ar": "وهو يوافق السنة الأولى من حادثة الفيل"
+ },
+ {
+  "rid": "nur-yaqin-2",
+  "b": 5,
+  "q": "When did the Prophet's father Abdullah die?",
+  "a": "Two months into Amina's pregnancy, on his way back from a trade journey to Syria; he was buried in Madinah among his maternal kin, Banu 'Adi ibn al-Najjar.",
+  "ar": "ولم يلبث أبوه أن توفي بعد الحمل بشهرين، ودفن بالمدينة"
+ },
+ {
+  "rid": "nur-yaqin-2",
+  "b": 6,
+  "q": "Who named the Prophet 'Muhammad', and what was unusual about the name?",
+  "a": "His grandfather Abd al-Muttalib; the name was not common among the Arabs before, and God inspired it to fulfil what earlier scriptures foretold.",
+  "ar": "ولم يكن هذا الاسم شائعا قبل عند العرب، ولكن أراد الله أن يحقّق ما قدره"
+ },
+ {
+  "rid": "nur-yaqin-2",
+  "b": 9,
+  "q": "Who nursed the Prophet in the desert, and why did Arabs send infants to the desert?",
+  "a": "Halimah bint Abi Dhu'ayb al-Sa'diyyah of Banu Sa'd. Arabs held that a child raised in towns grew dull-minded and weak-willed.",
+  "ar": "فكان الرضيع المحمود من نصيب حليمة بنت أبي ذؤيب السعدية"
+ },
+ {
+  "rid": "nur-yaqin-2",
+  "b": 13,
+  "q": "What event among Banu Sa'd made Halimah return the child to his mother?",
+  "a": "The splitting of his chest: two men in white opened it and removed Satan's share; Halimah became afraid and took him back to Amina.",
+  "ar": "وحصل له وهو بينهم حادثة مهمة وهي شق صدره وإخراج حظّ الشيطان منه"
+ },
+ {
+  "rid": "nur-yaqin-3",
+  "b": 1,
+  "q": "Where did the Prophet's mother Amina die?",
+  "a": "At al-Abwa', on the way back from Madinah, where she had taken him to visit his father's maternal relatives.",
+  "ar": "وبينما هي عائدة أدركتها منيتها في الطريق فماتت بالأبواء"
+ },
+ {
+  "rid": "nur-yaqin-3",
+  "b": 1,
+  "q": "Who became the Prophet's guardian after his grandfather Abd al-Muttalib died?",
+  "a": "His full paternal uncle Abu Talib, poor but caring; Abd al-Muttalib died when the Prophet was eight.",
+  "ar": "لم يلبث عبد المطلب أن توفي بعد ثماني سنوات من عمر الرسول ﷺ"
+ },
+ {
+  "rid": "nur-yaqin-3",
+  "b": 3,
+  "q": "At what age did the Prophet first travel to Syria, and whom did the caravan meet?",
+  "a": "At twelve, with his uncle Abu Talib; near Busra the monk Bahira asked them about the Arab prophet foretold in their scriptures.",
+  "ar": "ولما بلغت سنّه ﵊ اثنتي عشرة سنة، أراد عمّه وكفيله السفر بتجارة إلى الشام"
+ },
+ {
+  "rid": "nur-yaqin-3",
+  "b": 11,
+  "q": "What did the clans pledge in Hilf al-Fudul?",
+  "a": "To stand with anyone wronged in Mecca, local or outsider, until his right was restored. The Prophet attended it and later said he would answer such a call even in Islam.",
+  "ar": "تحالفوا وتعاقدوا ألا يجدوا بمكة مظلوما من أهلها أو من غيرهم من سائر الناس إلا قاموا معه"
+ },
+ {
+  "rid": "nur-yaqin-3",
+  "b": 15,
+  "q": "Who proposed the marriage between the Prophet and Khadijah, and how old was she?",
+  "a": "Khadijah proposed, delighted by his honesty and the profit of his Syrian trade trip; she was about forty and he twenty-five.",
+  "ar": "وأرسلت إليه تخطبه لنفسها، وكانت سنها نحو الأربعين"
+ },
+ {
+  "rid": "nur-yaqin-4",
+  "b": 2,
+  "q": "What made Quraysh rebuild the Ka'bah, and how old was the Prophet?",
+  "a": "A violent flood cracked its walls, already weakened by an earlier fire; he was thirty-five.",
+  "ar": "ولما بلغت سنه ﵊ خمسا وثلاثين سنة. جاء سيل جارف فصدّع جدران الكعبة"
+ },
+ {
+  "rid": "nur-yaqin-4",
+  "b": 4,
+  "q": "Why did the feuding clans accept the Prophet as arbiter over the Black Stone?",
+  "a": "They agreed to let the first man to enter decide; it was him, and they trusted him as al-Amin who neither flattered nor disputed.",
+  "ar": "هذا الأمين رضيناه، هذا محمد لأنهم كانوا يتحاكمون إليه إذ كان لا يداري ولا يماري"
+ },
+ {
+  "rid": "nur-yaqin-4",
+  "b": 4,
+  "q": "How did the Prophet settle the dispute over placing the Black Stone?",
+  "a": "He spread his cloak, put the stone on it, had each tribe hold an edge and lift it, then set it in place with his own hand.",
+  "ar": "فلما أخبروه الخبر بسط رداءه، وقال: لتأخذ كل قبيلة بناحية من الثوب"
+ },
+ {
+  "rid": "nur-yaqin-4",
+  "b": 7,
+  "q": "What wisdom does al-Khudari see in every prophet having herded sheep?",
+  "a": "Tending the weakest of animals plants gentleness and compassion, refining natural harshness before one is given charge of people.",
+  "ar": "فإن الإنسان إذا استرعى الغنم وهي أضعف البهائم سكن قلبه الرأفة واللطف تعطفا"
+ },
+ {
+  "rid": "nur-yaqin-5",
+  "b": 1,
+  "q": "What title did Quraysh give the Prophet before prophethood, and why?",
+  "a": "Al-Amin (the Trustworthy), for his truthfulness, trustworthiness, forbearance, chastity and noble character.",
+  "ar": "فسمّوه الأمين لما جمع الله فيه من الأمور الصالحة الحميدة"
+ },
+ {
+  "rid": "nur-yaqin-5",
+  "b": 2,
+  "q": "What did Heraclius conclude when Abu Sufyan admitted they never accused the Prophet of lying?",
+  "a": "That a man who would not lie to people would not lie about God.",
+  "ar": "ما كان ليدع الكذب على الناس ويكذب على الله"
+ },
+ {
+  "rid": "nur-yaqin-5",
+  "b": 4,
+  "q": "What happened when the young Prophet twice set out to join Meccan night entertainment?",
+  "a": "God made him fall asleep; he woke only to the sun's heat, having done nothing. He was protected from Jahiliyyah practices.",
+  "ar": "فضرب الله على أذنيّ فنمت فما أيقظني إلّا مسّ الشمس"
+ },
+ {
+  "rid": "nur-yaqin-6",
+  "b": 3,
+  "q": "How does the Torah describe the Prophet's response to wrongdoing, per Abdullah ibn 'Amr?",
+  "a": "He does not repay evil with evil; he pardons and forgives. He is also named al-Mutawakkil and is neither harsh nor coarse.",
+  "ar": "ولا يدفع السيئة بالسيئة ولكن يعفو ويغفر"
+ },
+ {
+  "rid": "nur-yaqin-6",
+  "b": 6,
+  "q": "What term in the Gospel does al-Khudari identify as Jesus's glad tidings of the Prophet?",
+  "a": "The Paraclete (al-Faraqlit), meaning close to Muhammad or Ahmad, confirmed by Surat al-Saff: 'a messenger after me whose name is Ahmad'.",
+  "ar": "ومعناه قريب من محمد أو أحمد ويصدّقه في القران قول الله تعالى في سورة الصف"
+ },
+ {
+  "rid": "nur-yaqin-6",
+  "b": 2,
+  "q": "Which fulfilled prophecy illustrates the Prophet's truthfulness, and who won a wager over it?",
+  "a": "That the Romans, crushed by the Persians, would win within a few years. Abu Bakr wagered with Qurayshi polytheists and won.",
+  "ar": "كالإخبار بأن الروم سيغلبون بعد أن قهرهم الفرس قهرا شديدا"
+ },
+ {
+  "rid": "nur-yaqin-7",
+  "b": 5,
+  "q": "What happened when Jibril first came to the Prophet in the cave of Hira?",
+  "a": "Jibril said 'Read'; he answered 'I am not a reader'. After squeezing him three times, Jibril recited the opening verses of Surat al-'Alaq.",
+  "ar": "ثم قال له: اقرأ، قال: ما أنا بقارىء، فإنه ﵊ أمي لم يتعلم القراءة قبلا"
+ },
+ {
+  "rid": "nur-yaqin-7",
+  "b": 5,
+  "q": "How did Khadijah reassure the Prophet after the first revelation?",
+  "a": "God would never disgrace him, because he kept ties of kinship, carried others' burdens, gave to the destitute, honoured guests and helped in genuine calamities.",
+  "ar": "كلا والله ما يخزيك الله أبدا إنك لتصل الرحم وتحمل الكلّ"
+ },
+ {
+  "rid": "nur-yaqin-7",
+  "b": 5,
+  "q": "What did Waraqah ibn Nawfal tell the Prophet?",
+  "a": "It was the Namus sent to Moses, and his people would drive him out, because no man ever brought such a message without being met with enmity.",
+  "ar": "لم يأت رجل قط بمثل ما جئت به إلّا عودي"
+ },
+ {
+  "rid": "nur-yaqin-7",
+  "b": 10,
+  "q": "What was revealed when revelation resumed after its pause?",
+  "a": "Seeing the angel between sky and earth, he went home asking to be covered, and 'O you wrapped one, arise and warn' (al-Muddaththir) was revealed.",
+  "ar": "فرجع وقال: دثروني دثروني، فأنزل الله تعالى عليه"
+ },
+ {
+  "rid": "nur-yaqin-8",
+  "b": 2,
+  "q": "Who were the first to accept Islam from the Prophet's household?",
+  "a": "Khadijah his wife, then Ali ibn Abi Talib, then Zayd ibn Harithah and Umm Ayman.",
+  "ar": "وكان أول من سطع عليه نور الإسلام خديجة بنت خويلد زوجه"
+ },
+ {
+  "rid": "nur-yaqin-8",
+  "b": 2,
+  "q": "Who was the first man outside the Prophet's household to believe, and how did he respond?",
+  "a": "Abu Bakr, his close friend, who believed immediately; the Prophet said everyone he invited hesitated except Abu Bakr.",
+  "ar": "وأول من أجابه من غير أهل بيته أبو بكر بن أبي قحافة"
+ },
+ {
+  "rid": "nur-yaqin-8",
+  "b": 2,
+  "q": "Why was the call to Islam kept secret at first?",
+  "a": "To avoid confronting the Arabs suddenly with so weighty a matter; the Prophet invited only those he trusted.",
+  "ar": "وكانت الدعوة إلى الإسلام سرّا حذرا من مفاجأة العرب بأمر شديد كهذا"
+ },
+ {
+  "rid": "nur-yaqin-8",
+  "b": 8,
+  "q": "What principle was established when Sa'd ibn Abi Waqqas's mother starved herself to make him leave Islam?",
+  "a": "Treat parents kindly even if they disbelieve, but do not obey them in associating partners with God: no obedience to a creature in disobedience to the Creator.",
+  "ar": "فلا طاعة لمخلوق في معصية الخالق"
+ },
+ {
+  "rid": "nur-yaqin-9",
+  "b": 1,
+  "q": "Where did the Prophet gather the early Muslims during the secret phase?",
+  "a": "In the house of al-Arqam ibn Abi al-Arqam, once the believers numbered over thirty.",
+  "ar": "اختار لذلك دار الأرقم بن أبي الارقم"
+ },
+ {
+  "rid": "nur-yaqin-9",
+  "b": 1,
+  "q": "Which command ended the secret phase of the call?",
+  "a": "'So proclaim what you are commanded and turn away from the polytheists' (Surat al-Hijr); he then called openly, trusting God's promise.",
+  "ar": "فبدّل الدعوة سرا بالدعوة جهرا ممتثلا أمر ربه واثقا بوعده ونصره"
+ },
+ {
+  "rid": "nur-yaqin-9",
+  "b": 1,
+  "q": "How did the Prophet open his public call from al-Safa?",
+  "a": "He asked Quraysh if they would believe him if he warned of cavalry in the valley; they said he never lied, so he warned of severe punishment. Abu Lahab cursed him, and Surat al-Masad was revealed.",
+  "ar": "أرأيتم لو أخبرتكم أن خيلا بالوادي تريد أن تغير عليكم أكنتم مصدقيّ؟"
+ },
+ {
+  "rid": "nur-yaqin-9",
+  "b": 3,
+  "q": "What did the Prophet say when Abu Talib asked him to spare them both?",
+  "a": "Even if they placed the sun in his right hand and the moon in his left, he would not abandon this until God made it prevail or he died. Abu Talib then vowed never to give him up.",
+  "ar": "والله يا عمّ لو وضعوا الشمس في يميني والقمر في يساري على أن أترك هذا الأمر ما فعلت"
+ },
+ {
+  "rid": "nur-yaqin-10",
+  "b": 3,
+  "q": "What stopped Abu Jahl from crushing the Prophet's head with a rock while he prostrated?",
+  "a": "He saw a huge stallion camel about to devour him and fled in terror; the Prophet said it was Jibril.",
+  "ar": "عرض لي فحل من الإبل، والله ما رأيت مثله قطّ همّ بي أن يأكلني"
+ },
+ {
+  "rid": "nur-yaqin-10",
+  "b": 3,
+  "q": "Who threw camel entrails on the Prophet while he prostrated at the Ka'bah, and who removed them?",
+  "a": "'Uqbah ibn Abi Mu'ayt, at Abu Jahl's urging; his daughter Fatimah removed them. Those he prayed against were later killed at Badr.",
+  "ar": "ولم يزل ﵊ ساجدا حتى جاءت فاطمة بنته فأخذت القذر ورمته"
+ },
+ {
+  "rid": "nur-yaqin-10",
+  "b": 6,
+  "q": "What did Abu Bakr do when 'Uqbah was strangling the Prophet with a garment at the Ka'bah?",
+  "a": "He pushed 'Uqbah away and said: 'Would you kill a man for saying my Lord is Allah, when he has brought you clear proofs?'",
+  "ar": "فأقبل أبو بكر حتى أخذ بمنكبه ودفعه عن النبي ﷺ"
+ },
+ {
+  "rid": "nur-yaqin-11",
+  "b": 0,
+  "q": "How did al-Walid ibn al-Mughirah first describe the Qur'an after hearing it?",
+  "a": "As speech of neither humans nor jinn, with sweetness and grace, fruitful above and abundant below, that rises above all and is not surpassed.",
+  "ar": "كلاما ما هو من كلام الإنس ولا من كلام الجن وإنّ له لحلاوة"
+ },
+ {
+  "rid": "nur-yaqin-11",
+  "b": 1,
+  "q": "What label did al-Walid ibn al-Mughirah finally settle on for the Prophet?",
+  "a": "'Only a sorcerer', claiming he separates a man from his family; verses of al-Muddaththir were revealed about him.",
+  "ar": "ففكر قليلا ثم قال: ما هو إلّا ساحر، أما رأيتموه يفرق بين الرجل وأهله"
+ },
+ {
+  "rid": "nur-yaqin-11",
+  "b": 2,
+  "q": "What became of the leading mockers of the Prophet?",
+  "a": "God dealt with them after the hijra: Abu Jahl, al-Nadr ibn al-Harith and 'Uqbah were killed; Abu Lahab, al-'As ibn Wa'il and al-Walid died of severe illness.",
+  "ar": "فمنهم من قتل كأبي جهل والنضر بن الحارث وعقبة بن أبي معيط"
+ },
+ {
+  "rid": "nur-yaqin-12",
+  "b": 1,
+  "q": "What led Hamzah to embrace Islam?",
+  "a": "Taunted that Abu Jahl had abused his nephew, he confronted and insulted Abu Jahl, declaring he followed Muhammad's religion. He became a pillar of strength, called the Lion of God.",
+  "ar": "فتوجه إلى ذلك الشقي وغاضبه وسبّه، وقال: كيف تسبّ محمدّا وأنا على دينه"
+ },
+ {
+  "rid": "nur-yaqin-12",
+  "b": 3,
+  "q": "How did Bilal respond to Umayyah ibn Khalaf's torture, and how was he freed?",
+  "a": "Under a great rock on burning sand he kept saying 'Ahad, Ahad' (One, One). Abu Bakr bought and freed him.",
+  "ar": "ثم يؤمر بالصخرة العظيمة فتوضع على صدره"
+ },
+ {
+  "rid": "nur-yaqin-12",
+  "b": 8,
+  "q": "What did the Prophet say to the family of Yasir while they were being tortured?",
+  "a": "'Patience, family of Yasir, your appointed place is Paradise.' Yasir and his wife Sumayyah died under the torture.",
+  "ar": "فقال: صبرا ال ياسر فموعدكم الجنة"
+ },
+ {
+  "rid": "nur-yaqin-12",
+  "b": 9,
+  "q": "How did the Prophet answer Khabbab when he asked him to pray for relief?",
+  "a": "Earlier believers were torn with iron combs and sawn apart without leaving their faith; God will complete this matter until a rider travels from San'a' to Hadramawt fearing only God.",
+  "ar": "وليظهرنّ الله تعالى هذا الأمر حتى يسير الراكب من صنعاء إلى حضرموت"
+ },
+ {
+  "rid": "nur-yaqin-13",
+  "b": 1,
+  "q": "What did 'Utbah ibn Rabi'ah offer the Prophet to abandon his call?",
+  "a": "Wealth, leadership, kingship, or treatment if he was possessed. The Prophet answered by reciting the opening of Surat Fussilat.",
+  "ar": "إن كنت تريد بما جئت به من هذا الأمر مالا جمعنا لك من أموالنا حتى تكون أكثرنا مالا"
+ },
+ {
+  "rid": "nur-yaqin-13",
+  "b": 4,
+  "q": "What incident lies behind Surat 'Abasa, and how did the Prophet change afterwards?",
+  "a": "He turned from the blind Ibn Umm Maktum while trying to win over Qurayshi chiefs; God admonished him. He never again frowned at a poor person and welcomed Ibn Umm Maktum warmly.",
+  "ar": "فما عبس رسول الله ﷺ بعدها في وجه فقير"
+ },
+ {
+  "rid": "nur-yaqin-13",
+  "b": 5,
+  "q": "Which miracle did the polytheists demand and then dismiss as magic?",
+  "a": "The splitting of the moon into two parts; God granted it and the Prophet said 'Bear witness', but they called it sorcery.",
+  "ar": "وهي أن تشق لنا القمر فرقتين، فأعطاه الله هذه المعجزة"
+ },
+ {
+  "rid": "nur-yaqin-13",
+  "b": 7,
+  "q": "When persecution intensified, where did the Prophet direct his companions?",
+  "a": "He told them to disperse in the land, for God would reunite them, and pointed them to Abyssinia.",
+  "ar": "تفرّقوا في الأرض، فإن الله سيجمعكم، فسألوه عن الوجه فأشار إلى الحبشة"
+ },
+ {
+  "rid": "nur-yaqin-14",
+  "b": 1,
+  "q": "What was the first emigration from Mecca, and how many took part?",
+  "a": "The first hijra to Abyssinia: ten men and five women, including 'Uthman and his wife Ruqayyah, the Prophet's daughter.",
+  "ar": "وهذه هي أول- هجرة من مكة، وعدة أصحابها عشرة رجال وخمس نسوة"
+ },
+ {
+  "rid": "nur-yaqin-14",
+  "b": 5,
+  "q": "What did Ibn Mas'ud say about the effect of 'Umar's conversion?",
+  "a": "'We have remained mighty since 'Umar embraced Islam' — he asked to pray openly at the Mosque, answering the Prophet's prayer 'O God, strengthen Islam with 'Umar'.",
+  "ar": "ما زلنا أعزّة منذ أسلم عمر"
+ },
+ {
+  "rid": "nur-yaqin-14",
+  "b": 7,
+  "q": "Why did the first Abyssinia emigrants return to Mecca, and after how long?",
+  "a": "After three months: they were few, nobles with their wives, and could not live comfortably as strangers in exile.",
+  "ar": "وبعد ثلاثة أشهر من خروج مهاجري الحبشة رجعوا إلى مكة"
+ },
+ {
+  "rid": "nur-yaqin-14",
+  "b": 12,
+  "q": "What is al-Khudari's verdict on the 'Gharaniq' story about Surat al-Najm?",
+  "a": "A fabrication of sectarians: no sound chain, an incoherent text, and impossible timing; the Prophet does not speak from desire.",
+  "ar": "أن هذه الخرافة من موضوعات أهل الأهواء"
+ },
+ {
+  "rid": "nur-yaqin-15",
+  "b": 1,
+  "q": "What did Quraysh's boycott document (al-Sahifah) impose?",
+  "a": "Banu Hashim and Banu al-Muttalib were to be shunned: no buying or selling with them until they handed Muhammad over to be killed. They withdrew into Shi'b Abi Talib and ate tree leaves.",
+  "ar": "فلا يبيعونهم شيئا، ولا يبتاعون منهم حتى يسلّموا محمدا للقتل"
+ },
+ {
+  "rid": "nur-yaqin-15",
+  "b": 3,
+  "q": "Whom did Quraysh send to the Negus to retrieve the Muslim emigrants, and with what result?",
+  "a": "'Amr ibn al-'As and 'Umarah ibn al-Walid, bearing gifts; they returned humiliated for asking him to betray people under his protection.",
+  "ar": "أرسلت في أثرهم عمرو بن العاص وعمارة بن الوليد بهدايا إلى النجاشي ليسلّم المسلمين"
+ },
+ {
+  "rid": "nur-yaqin-15",
+  "b": 6,
+  "q": "How did the boycott end?",
+  "a": "Five Qurayshi nobles demanded its annulment; al-Mut'im ibn 'Adi tore it up and found termites had eaten all but God's name, as the Prophet had foretold. The siege had lasted nearly three years.",
+  "ar": "وكانت الأرضة قد أكلتها فلم يبق فيها إلّا ما فيه اسم الله"
+ },
+ {
+  "rid": "nur-yaqin-15",
+  "b": 11,
+  "q": "When did Khadijah die?",
+  "a": "Shortly after the Prophet left the Shi'b, three years before the hijra; he grieved deeply and often remembered her.",
+  "ar": "وبعد خروجه ﵇ من الشعب بقليل وقبل الهجرة بثلاث سنين توفيت خديجة"
+ },
+ {
+  "rid": "nur-yaqin-16",
+  "b": 2,
+  "q": "What is notable about Abu Talib's death?",
+  "a": "He died about a month after Khadijah; though he believed the Prophet truthful, he never uttered the shahadah. 'You cannot guide whom you love' was revealed about him.",
+  "ar": "لم ينطق بالشهادتين حتى اخر لحظة من حياته"
+ },
+ {
+  "rid": "nur-yaqin-16",
+  "b": 3,
+  "q": "What did the Prophet name the year he lost Khadijah and Abu Talib?",
+  "a": "'Am al-Huzn, the Year of Sorrow.",
+  "ar": "وقد سمى رسول الله هذا العام الذي فقد فيه زوجه وعمه"
+ },
+ {
+  "rid": "nur-yaqin-16",
+  "b": 7,
+  "q": "How did Thaqif in al-Ta'if respond to the Prophet's request for support?",
+  "a": "Their chiefs refused rudely and set their fools and slaves on him, stoning him until his heels bled; Zayd ibn Harithah shielded him.",
+  "ar": "بل أرسلوا سفهاءهم وغلمانهم يقفون في وجهه في الطريق ويرمونه بالحجارة حتى أدموا عقبه"
+ },
+ {
+  "rid": "nur-yaqin-16",
+  "b": 7,
+  "q": "What did the Prophet say when Jibril offered to punish his people after al-Ta'if?",
+  "a": "'O God, guide my people, for they do not know.' Jibril said: truthful is He who named you the Compassionate, the Merciful.",
+  "ar": "فقال ﵊ (اللهمّ اهد قومي فإنهم لا يعلمون)"
+ },
+ {
+  "rid": "nur-yaqin-16",
+  "b": 9,
+  "q": "Under whose protection did the Prophet re-enter Mecca after al-Ta'if?",
+  "a": "Al-Mut'im ibn 'Adi, who armed himself and his sons and escorted him to the Ka'bah.",
+  "ar": "فأرسل ﵊ إلى المطعم بن عدي بن نوفل بن عبد مناف يخبره أنه سيدخل مكة في جواره"
+ },
+ {
+  "rid": "nur-yaqin-17",
+  "b": 2,
+  "q": "What is the difference between al-Isra' and al-Mi'raj?",
+  "a": "Al-Isra' is his night journey to Jerusalem and back the same night; al-Mi'raj is his ascent to the heavens.",
+  "ar": "أمّا الإسراء فهو توجّهه ليلا إلى بيت المقدس بإيلياء ورجوعه من ليلته، وأما المعراج فهو صعوده إلى العالم العلوي"
+ },
+ {
+  "rid": "nur-yaqin-17",
+  "b": 5,
+  "q": "What did the Prophet choose when offered wine and milk, and what did Jibril say?",
+  "a": "He chose milk; Jibril said, 'You have chosen the fitrah (natural disposition).'",
+  "ar": "فأتاني جبريل بإناء من خمر وإناء من لبن فاخترت اللبن، فقال جبريل: اخترت الفطرة"
+ },
+ {
+  "rid": "nur-yaqin-17",
+  "b": 12,
+  "q": "How did fifty daily prayers become five?",
+  "a": "On Moses's advice the Prophet kept asking God for reduction until five remained, each counted as ten, so the reward of fifty stays.",
+  "ar": "يا محمد إنهنّ خمس صلوات كل يوم وليلة لكل صلاة عشر فتلك خمسون صلاة"
+ },
+ {
+  "rid": "nur-yaqin-17",
+  "b": 12,
+  "q": "How did Abu Bakr earn the title al-Siddiq?",
+  "a": "When told of the Night Journey he said that if the Prophet said it, it was true, and he believed him in far more than that.",
+  "ar": "إني لأصدقه على أبعد من ذلك، فسمّي من ذلك اليوم صدّيقا"
+ },
+ {
+  "rid": "nur-yaqin-18",
+  "b": 1,
+  "q": "What did the Prophet answer Banu 'Amir, who wanted leadership after him in return for belief?",
+  "a": "'The matter belongs to God; He places it where He wills.'",
+  "ar": "فقال لهم: الأمر لله يضعه حيث يشاء"
+ },
+ {
+  "rid": "nur-yaqin-18",
+  "b": 1,
+  "q": "Why did 'A'ishah call the Day of Bu'ath a day God prepared for His Messenger?",
+  "a": "It was the last war between the Aws and Khazraj, killing most of their chiefs, before Islam reached Yathrib.",
+  "ar": "كان يوم بعاث يوما قدّمه الله لرسول الله ﷺ"
+ },
+ {
+  "rid": "nur-yaqin-18",
+  "b": 3,
+  "q": "What moved the first six men of the Khazraj to believe at the pilgrimage season?",
+  "a": "They recognised him as the prophet the Jews used to threaten them with and resolved not to be beaten to him. This began Islam in Yathrib.",
+  "ar": "إنه للنّبيّ الذي كانت تعدكم به يهود فلا يسبقنّكم إليه"
+ },
+ {
+  "rid": "nur-yaqin-18",
+  "b": 6,
+  "q": "What was the First Pledge of al-'Aqabah?",
+  "a": "Twelve men (ten Khazraj, two Aws) pledged, before fighting was prescribed, not to associate partners with God, steal, commit zina, kill their children, slander, or disobey him in good.",
+  "ar": "فاجتمعوا به عند العقبة، وأسلموا وبايعوا رسول الله على بيعة النساء"
+ },
+ {
+  "rid": "nur-yaqin-18",
+  "b": 6,
+  "q": "Whom did the Prophet send to teach the people of Yathrib after the First 'Aqabah?",
+  "a": "Mus'ab ibn 'Umayr (with Ibn Umm Maktum); through him Usayd ibn Hudayr and Sa'd ibn Mu'adh accepted Islam, and Islam spread through Yathrib.",
+  "ar": "فأرسل لهم ﵊ مصعب بن عمير العبدري"
+ },
+ {
+  "rid": "nur-yaqin-19",
+  "b": 2,
+  "q": "What terms did the Prophet set at the Second Pledge of al-'Aqabah?",
+  "a": "For his Lord: worship Him alone without partners. For himself: protect him as they protect their own wives and children.",
+  "ar": "اشترط لربي أن تعبدوه واحده ولا تشركوا به شيئا، ولنفسي أن تمنعوني مما تمنعون منه نساءكم وأبناءكم"
+ },
+ {
+  "rid": "nur-yaqin-19",
+  "b": 3,
+  "q": "How did the Prophet answer Abu al-Haytham's fear that he would abandon the Ansar after victory?",
+  "a": "He smiled: 'Rather, blood is blood and destruction is destruction' — whatever blood they claim he claims, and whatever they forgo he forgoes.",
+  "ar": "فتبسّم ﵊، وقال: بل الدّم الدّم والهدم الهدم"
+ },
+ {
+  "rid": "nur-yaqin-19",
+  "b": 6,
+  "q": "After the Second 'Aqabah, what did the Prophet order the Muslims to do, and who left first?",
+  "a": "To emigrate to Madinah, slipping away secretly; Abu Salamah al-Makhzumi was first. Abu Bakr was asked to wait to accompany the Prophet.",
+  "ar": "فأمر ﵊ جميع المسلمين بالهجرة إلى المدينة، فصاروا يتسلّلون خيفة قريش أن تمنعهم"
+ },
+ {
+  "rid": "nur-yaqin-19",
+  "b": 8,
+  "q": "What plan did Quraysh adopt at Dar al-Nadwah?",
+  "a": "Rejecting exile and imprisonment, they chose a strong youth from each clan to strike him together, so his blood would be spread among all the tribes.",
+  "ar": "نأخذ من كل قبيلة شابا جلدا يجتمعون أمام داره، فإذا خرج ضربوه ضربة رجل واحد"
+ },
+ {
+  "rid": "nur-yaqin-19",
+  "b": 8,
+  "q": "Why does al-Khudari see wisdom in Islam spreading from Madinah rather than Mecca?",
+  "a": "Had it spread in Mecca, critics would claim it was a Qurayshi scheme to rule the Arabs; their bitter hostility refuted that.",
+  "ar": "فإنه لو انتشر الإسلام بمكّة لقال المبغضون: إن قريشا أرادوا ملك العرب"
+ },
+ {
+  "rid": "nur-yaqin-20",
+  "b": 2,
+  "q": "Who slept in the Prophet's bed on the night of the hijra, and why?",
+  "a": "His cousin Ali, so the watchers peering through the door would not suspect his absence.",
+  "ar": "أمر ابن عمه عليا بالمبيت مكانه كي لا يقع الشكّ في وجوده أثناء الليل"
+ },
+ {
+  "rid": "nur-yaqin-20",
+  "b": 3,
+  "q": "What did the Prophet tell Abu Bakr when the pursuers reached the cave of Thawr?",
+  "a": "'Do not grieve; God is with us.' God blinded the pursuers to the cave, and they stayed three nights.",
+  "ar": "حتى أبكى ذلك أبا بكر فقال له ﵊: لا تَحْزَنْ إِنَّ اللَّهَ مَعَنا"
+ },
+ {
+  "rid": "nur-yaqin-20",
+  "b": 3,
+  "q": "What happened to Suraqah ibn Malik as he chased the Prophet for the bounty?",
+  "a": "His horse stumbled and its legs sank into the ground; seeing it was futile, he asked for safety and received a written guarantee.",
+  "ar": "فعلم سراقة أنّ عمله ضائع سدى، وداخله رعب عظيم، فناداهما بالأمان"
+ },
+ {
+  "rid": "nur-yaqin-20",
+  "b": 7,
+  "q": "Where did the Prophet first stop on reaching Madinah?",
+  "a": "At Quba', among Banu 'Amr ibn 'Awf, dated by al-Falaki to 2 Rabi' al-Awwal (20 September 622), after thirteen years of constraint in Mecca.",
+  "ar": "حتى نزل بهم في بني عمرو بن عوف بقباء"
+ },
+ {
+  "rid": "nur-yaqin-20",
+  "b": 9,
+  "q": "What lesson does al-Khudari draw from the hijra about earlier prophets?",
+  "a": "Every prophet was rejected by his homeland and emigrated — from Abraham to Jesus — a divine pattern teaching steadfastness and patience.",
+  "ar": "فما من نبي منهم إلّا نبت به بلاد نشأته"
+ },
+ {
+  "rid": "nur-yaqin-21",
+  "b": 1,
+  "q": "What two core beliefs did the Prophet's Meccan preaching focus on?",
+  "a": "The oneness of God in worship, and resurrection with recompense for deeds; most Meccan verses argue for these two.",
+  "ar": "مجمل ما دعا إليه الرسول ﵊ بمكّة من أصول الدين وذلك أمران"
+ },
+ {
+  "rid": "nur-yaqin-21",
+  "b": 6,
+  "q": "Which mosque did the Prophet found on arrival, and how did God describe it?",
+  "a": "Masjid Quba', described by God as a mosque founded on taqwa from the first day.",
+  "ar": "أسس فيها مسجد قباء الذي وصفه الله بأنه مسجد أسس على التقوى من أول يوم"
+ },
+ {
+  "rid": "nur-yaqin-21",
+  "b": 15,
+  "q": "Where did the Prophet pray his first Jumu'ah?",
+  "a": "Among Banu Salim ibn 'Awf, on his way from Quba' into Madinah; in his first sermon he urged them to shield themselves from the Fire, even with half a date.",
+  "ar": "وأدركته ﵊ صلاة الجمعة في بني سالم بن عوف"
+ },
+ {
+  "rid": "nur-yaqin-21",
+  "b": 17,
+  "q": "How was the Prophet's residence in Madinah chosen?",
+  "a": "He let his camel go, saying 'she is commanded'; she knelt before Abu Ayyub al-Ansari's house, the site of his mosque.",
+  "ar": "فيقول: دعوها فإنها مأمورة، ولم تزل سائرة حتى أتت بفناء بني عدي بن النجار"
+ },
+ {
+  "rid": "nur-yaqin-21",
+  "b": 24,
+  "q": "What bond did the Prophet establish between the Muhajirun and the Ansar?",
+  "a": "Brotherhood (mu'akhah): each Ansari and his Muhajir guest became brothers in God, initially even inheriting from each other.",
+  "ar": "اخى بين المهاجرين والأنصار، فكان كل أنصاري ونزيله أخوين في الله"
+ },
+ {
+  "rid": "nur-yaqin-22",
+  "b": 3,
+  "q": "What did the Prophet pray for when the Muhajirun fell ill with Madinah's fever?",
+  "a": "'O God, make Madinah beloved to us as Mecca, or more', bless its measures, and move its fever to al-Juhfah. God answered.",
+  "ar": "اللهم حبب إلينا المدينة كما حببت إلينا مكّة وأشدّ"
+ },
+ {
+  "rid": "nur-yaqin-22",
+  "b": 9,
+  "q": "How did the Prophet acquire the land for his mosque?",
+  "a": "It was a date-drying yard of two orphans; they offered it as a gift, but he insisted on buying it, then worked on the building himself.",
+  "ar": "فأبى ﵊ أن يقبله منهما هبة بل ابتاعه منهما"
+ },
+ {
+  "rid": "nur-yaqin-22",
+  "b": 11,
+  "q": "Which direction did the qiblah of the Prophet's mosque first face?",
+  "a": "North, toward Bayt al-Maqdis (Jerusalem).",
+  "ar": "وجعلت قبلة المسجد في شماله إلى بيت المقدس"
+ },
+ {
+  "rid": "nur-yaqin-22",
+  "b": 13,
+  "q": "How did the adhan originate?",
+  "a": "After rejecting a banner, fire, horn and bell, 'Abdullah ibn Zayd saw its words in a dream; the Prophet called it a true vision and had Bilal call it. 'Umar had seen the same.",
+  "ar": "فقال: إنها لرؤيا حق، ثم قال له: لقّن ذلك بلالا فإنه أندى"
+ },
+ {
+  "rid": "nur-yaqin-23",
+  "b": 1,
+  "q": "Why did the Jewish leaders of Madinah reject the Prophet despite awaiting a prophet?",
+  "a": "Out of envy: they could not accept prophethood among Ishmael's descendants, though they knew he confirmed their scriptures.",
+  "ar": "استعظم رؤساؤهم أن تكون النبوة في ولد اسماعيل، فكفروا بما أنزل الله بغيا"
+ },
+ {
+  "rid": "nur-yaqin-23",
+  "b": 1,
+  "q": "Why was Islamic law revealed gradually?",
+  "a": "The Arabs were steeped in error; sudden full commands would have repelled them, so rulings came step by step, often after events, to reform them.",
+  "ar": "فكانت الحكمة داعية لأن يكون التشريع لهم على التدريج"
+ },
+ {
+  "rid": "nur-yaqin-23",
+  "b": 3,
+  "q": "Who led the hypocrites of Madinah?",
+  "a": "'Abdullah ibn Ubayy ibn Salul of the Khazraj, who had been in line to lead Madinah before the hijra.",
+  "ar": "وكان يرأس هذه الجماعة عبد الله بن أبي بن سلول الخزرجي"
+ },
+ {
+  "rid": "nur-yaqin-23",
+  "b": 3,
+  "q": "What leadership lesson does al-Khudari draw from the Prophet's dealings with hypocrites?",
+  "a": "He accepted their outward Islam but never appointed a known hypocrite as deputy; leaders should entrust important work only to those free of suspicion of hypocrisy.",
+  "ar": "ولكن لم يعهد أنه ولّى رجلا ممّن عهد عليه النفاق"
+ },
+ {
+  "rid": "nur-yaqin-23",
+  "b": 5,
+  "q": "What were the terms of the Prophet's treaty with the Jews of Madinah?",
+  "a": "No war or harm between them, no aiding his enemies, joint defence if Madinah was attacked, and freedom of religion.",
+  "ar": "وعقد مع أولئك عهدا مقتضاه ترك الحرب والأذى"
+ },
+ {
+  "rid": "nur-yaqin-24",
+  "b": 2,
+  "q": "What was the Prophet's way with opponents during the Meccan period?",
+  "a": "He fought no one to make them enter the religion; it was limited to bringing glad tidings and warnings, and he was commanded to be patient.",
+  "ar": "لم يقاتل أحدا على الدخول في الدّين، بل كان الأمر قاصرا على التبشير والإنذار"
+ },
+ {
+  "rid": "nur-yaqin-24",
+  "b": 2,
+  "q": "When and how was fighting first permitted?",
+  "a": "After the hijra, by the verse of Surat al-Hajj permitting those fought against, since they were wronged and driven from their homes for saying 'Our Lord is God'.",
+  "ar": "فبعد الهجرة أذن الله للمهاجرين بقتال مشركي قريش بقوله في سورة الحجّ"
+ },
+ {
+  "rid": "nur-yaqin-24",
+  "b": 10,
+  "q": "Why did the Prophet target Quraysh's trade caravans?",
+  "a": "To punish the Meccan polytheists and weaken their finances before the inevitable fighting.",
+  "ar": "فرأى رسول الله ﷺ أن يصادر تجارتهم ذاهبة وايبة. ليكون في ذلك عقاب لمشركي مكّة"
+ },
+ {
+  "rid": "nur-yaqin-24",
+  "b": 13,
+  "q": "Who led the first expedition against Quraysh's caravans, and how did it end?",
+  "a": "Hamzah, with thirty Muhajirun, met Abu Jahl's caravan at the coast; Majdi ibn 'Amr al-Juhani separated them without fighting, and the Prophet thanked him.",
+  "ar": "ففي شهر رمضان أرسل عمه حمزة بن عبد المطلب في ثلاثين رجلا من المهاجرين"
+ },
+ {
+  "rid": "nur-yaqin-24",
+  "b": 18,
+  "q": "What did the Prophet do at 'Uthman ibn Maz'un's grave, and what is the lesson?",
+  "a": "He had water sprinkled and placed a stone to mark it; graves are only marked, not built up into shrines or sites of celebrations.",
+  "ar": "ووضع على قبره حجرا، وقال: أتعلّم به قبر أخي"
+ },
+ {
+  "rid": "nur-yaqin-25",
+  "b": 12,
+  "q": "Why did the Prophet give 'Abdullah ibn Jahsh a sealed letter to open after two days?",
+  "a": "To keep the mission secret so hypocrites or Jews could not leak it to Quraysh, since the eight-man party could not resist an ambush.",
+  "ar": "وأعطاه كتابا مختوما لا يفضه إلّا بعد أن يسير يومين ثم ينظر فيه"
+ },
+ {
+  "rid": "nur-yaqin-25",
+  "b": 12,
+  "q": "Why was the raid at Nakhlah controversial?",
+  "a": "It took the Muslims' first spoils from Quraysh, but they fought on the last day of Rajab, a sacred month. The Prophet had not ordered it; a verse of al-Baqarah then eased them.",
+  "ar": "وهي أول غنيمة غنمها المسلمون من أعدائهم قريش"
+ },
+ {
+  "rid": "nur-yaqin-25",
+  "b": 15,
+  "q": "How long did the Prophet face Jerusalem in Madinah before the qiblah changed?",
+  "a": "Sixteen months; he longed for the Ka'bah, and the change came mid-prayer. Some weak Muslims apostatised and the Jews criticised it.",
+  "ar": "مكث ﵊ بالمدينة ستة عشر شهرا يستقبل بيت المقدس في صلاته"
+ },
+ {
+  "rid": "nur-yaqin-25",
+  "b": 18,
+  "q": "When was fasting Ramadan made obligatory, and what did the Prophet fast before?",
+  "a": "In Sha'ban of the second year AH; before that he fasted three days each month.",
+  "ar": "وفي شعبان من هذه السنة أوجب الله صوم شهر رمضان على الأمة الإسلامية"
+ },
+ {
+  "rid": "nur-yaqin-25",
+  "b": 23,
+  "q": "What is the zakat rate on money, and when is it due?",
+  "a": "A quarter of a tenth (2.5%) once one holds twenty dinars or two hundred dirhams for a full year; obligatory from the second year AH.",
+  "ar": "وجب عليك أن تؤدّي ربع عشرها- أي اثنين ونصفا في كل مائة-"
+ }
+]
