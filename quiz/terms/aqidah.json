@@ -1,0 +1,212 @@
+[
+ {
+  "ar": "الحكم العقلي",
+  "tr": "al-hukm al-'aqli",
+  "en": "rational judgment",
+  "note": "Affirming or denying something by reason alone, without relying on repeated experience or convention; it divides into necessary, impossible, possible."
+ },
+ {
+  "ar": "الواجب",
+  "tr": "al-wajib",
+  "en": "the rationally necessary",
+  "note": "Not 'religious obligation': what reason cannot conceive as non-existent (ma la yutasawwar fi al-'aql 'adamuh)."
+ },
+ {
+  "ar": "المستحيل",
+  "tr": "al-mustahil",
+  "en": "the rationally impossible",
+  "note": "Strictly what reason cannot conceive as existent, not merely 'very hard' as in everyday use."
+ },
+ {
+  "ar": "الجائز",
+  "tr": "al-ja'iz",
+  "en": "the rationally possible",
+  "note": "Not 'permissible': what reason accepts as existing or not existing; also al-mumkin. All creation falls here."
+ },
+ {
+  "ar": "صفة نفسية",
+  "tr": "sifa nafsiyya",
+  "en": "attribute of the essence itself",
+  "note": "An attribute affirming the Essence itself, not a meaning added to it. Only one: al-wujud (existence)."
+ },
+ {
+  "ar": "صفات سلبية",
+  "tr": "sifat salbiyya",
+  "en": "negating attributes",
+  "note": "Attributes that negate what does not befit God. Five: qidam, baqa', mukhalafa lil-hawadith, qiyam bi-nafsihi, wahdaniyya."
+ },
+ {
+  "ar": "صفات المعاني",
+  "tr": "sifat al-ma'ani",
+  "en": "attributes of meanings",
+  "note": "Existent attributes subsisting in the Essence, additional to it. Seven: power, will, knowledge, life, hearing, sight, speech."
+ },
+ {
+  "ar": "صفات معنوية",
+  "tr": "sifat ma'nawiyya",
+  "en": "derived attributes",
+  "note": "His being Able, Willing, Knowing, Living, Hearing, Seeing, Speaking; inseparable from (mulazima) the seven ma'ani."
+ },
+ {
+  "ar": "الوجود",
+  "tr": "al-wujud",
+  "en": "existence",
+  "note": "The sole nafsiyya attribute: God's existence is necessary, not borrowed. Proof: the world is originated, so needs an originator."
+ },
+ {
+  "ar": "القدم",
+  "tr": "al-qidam",
+  "en": "beginninglessness",
+  "note": "Not 'oldness': His existence has no beginning, never preceded by non-existence. Opposite: al-huduth (being originated)."
+ },
+ {
+  "ar": "البقاء",
+  "tr": "al-baqa'",
+  "en": "endlessness",
+  "note": "Not 'remaining a while': His existence has no end; non-existence can never befall Him. Opposite: turu' al-'adam."
+ },
+ {
+  "ar": "مخالفته تعالى للحوادث",
+  "tr": "mukhalafatuhu ta'ala lil-hawadith",
+  "en": "unlikeness to created things",
+  "note": "He resembles nothing originated: not a body, nor accident, not in direction, place or time, not described by size."
+ },
+ {
+  "ar": "قيامه تعالى بنفسه",
+  "tr": "qiyamuhu ta'ala bi-nafsihi",
+  "en": "self-subsistence",
+  "note": "He needs no substrate (mahall) to subsist in and no specifier (mukhassis) to bring Him into existence."
+ },
+ {
+  "ar": "الوحدانية",
+  "tr": "al-wahdaniyya",
+  "en": "oneness",
+  "note": "No composition or equal in His Essence, no equal in His attributes, and no other effective agent in any act."
+ },
+ {
+  "ar": "القدرة",
+  "tr": "al-qudra",
+  "en": "power",
+  "note": "Attribute by which He brings any possible into existence or non-existence; its ta'alluq is with possibles only, not necessaries or impossibles."
+ },
+ {
+  "ar": "الإرادة",
+  "tr": "al-irada",
+  "en": "will",
+  "note": "Attribute that specifies a possible with one of its alternatives: existence or non-existence, time, place, form. Relates to all possibles."
+ },
+ {
+  "ar": "الكلام",
+  "tr": "al-kalam",
+  "en": "speech",
+  "note": "Eternal attribute subsisting in His Essence, without letter or sound; relates to everything knowledge relates to."
+ },
+ {
+  "ar": "التعلق",
+  "tr": "al-ta'alluq",
+  "en": "relation of an attribute",
+  "note": "Not 'attachment': an attribute's requiring something beyond the Essence, e.g. power to possibles, knowledge to all. Life alone has none."
+ },
+ {
+  "ar": "الحادث",
+  "tr": "al-hadith",
+  "en": "originated thing",
+  "note": "Not 'accident/incident': what exists after non-existence; everything other than God and His attributes. Plural: al-hawadith."
+ },
+ {
+  "ar": "المحل",
+  "tr": "al-mahall",
+  "en": "substrate",
+  "note": "Not 'shop': the substrate in which an attribute or accident subsists. Needing a mahall would make God an attribute."
+ },
+ {
+  "ar": "المخصص",
+  "tr": "al-mukhassis",
+  "en": "specifier, originator",
+  "note": "The one who gives a possible existence over non-existence. Needing one would make God originated."
+ },
+ {
+  "ar": "الجرم",
+  "tr": "al-jirm",
+  "en": "body, extended thing",
+  "note": "Not 'crime': what occupies a measure of empty space (ya'khudhu qadran min al-faragh). God is not a jirm."
+ },
+ {
+  "ar": "العرض",
+  "tr": "al-'arad",
+  "en": "accident",
+  "note": "Not 'width/offer': what subsists in a body, like motion, rest, colour. Bodies never lack accidents, proving the world originated."
+ },
+ {
+  "ar": "الأغراض في الأفعال والأحكام",
+  "tr": "al-aghrad fi al-af'al wa al-ahkam",
+  "en": "motives in acts and rulings",
+  "note": "A benefit sought by acting. God's acts and rulings are not driven by aims, since He is free of all need."
+ },
+ {
+  "ar": "بالتعليل أو بالطبع",
+  "tr": "bil-ta'lil aw bil-tab'",
+  "en": "by causation or nature",
+  "note": "Producing effects necessarily without will: a cause ('illa) acts unconditionally, a nature (tab') given conditions. God creates by choice, not thus."
+ },
+ {
+  "ar": "الدور",
+  "tr": "al-dawr",
+  "en": "circular dependence",
+  "note": "A depends on B while B depends on A; impossible. Follows if God were originated."
+ },
+ {
+  "ar": "التسلسل",
+  "tr": "al-tasalsul",
+  "en": "infinite regress",
+  "note": "An endless chain of originators each needing another; impossible. Follows if God were originated."
+ },
+ {
+  "ar": "التأثير",
+  "tr": "al-ta'thir",
+  "en": "causal efficacy",
+  "note": "Real production of effects. Only God's power affects; created things affect nothing, neither by nature nor by an implanted power."
+ },
+ {
+  "ar": "الألوهية",
+  "tr": "al-uluhiyya",
+  "en": "divinity",
+  "note": "Per al-Sanusi: God's independence from all else and everything else's need for Him; the meaning of la ilaha illa Allah."
+ },
+ {
+  "ar": "المعجزة",
+  "tr": "al-mu'jiza",
+  "en": "evidentiary miracle",
+  "note": "A habit-breaking event (khariq lil-'ada) confirming a prophet's claim; it stands in place of God saying 'My servant is truthful in all he conveys.'"
+ },
+ {
+  "ar": "الصدق",
+  "tr": "al-sidq",
+  "en": "truthfulness",
+  "note": "Necessary for messengers: their reports always match reality. Proven by the miracle as God's confirmation. Opposite: lying, impossible for them."
+ },
+ {
+  "ar": "الأمانة",
+  "tr": "al-amana",
+  "en": "trustworthiness, protection",
+  "note": "Not just 'honesty with deposits': messengers never commit any forbidden or disliked act, outwardly or inwardly. Opposite: khiyana."
+ },
+ {
+  "ar": "التبليغ",
+  "tr": "al-tabligh",
+  "en": "conveying the message",
+  "note": "Messengers convey everything they were commanded to convey to creation. Its opposite, concealing any of it (kitman), is impossible."
+ },
+ {
+  "ar": "الفطانة",
+  "tr": "al-fatana",
+  "en": "acumen, intelligence",
+  "note": "Not in Umm al-Barahin's text; added by its commentators: messengers possess sharp intellect to argue and refute. Opposite: dullness (al-balada)."
+ },
+ {
+  "ar": "الأعراض البشرية",
+  "tr": "al-a'rad al-bashariyya",
+  "en": "ordinary human states",
+  "note": "Not 'symptoms': ordinary human states like illness, hunger, sleep, possible for messengers if they cause no deficiency in their rank."
+ }
+]

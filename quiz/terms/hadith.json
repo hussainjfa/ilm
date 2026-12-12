@@ -1,0 +1,170 @@
+[
+ {
+  "ar": "حديث",
+  "tr": "ḥadīth",
+  "en": "report",
+  "note": "Technically what is attributed to the Prophet ﷺ: his words, acts, tacit approvals or description. Everyday 'talk'."
+ },
+ {
+  "ar": "إسناد / سند",
+  "tr": "isnād / sanad",
+  "en": "chain of narrators",
+  "note": "The chain of transmitters leading to the text (matn), e.g. 'from X from Y from the Prophet'."
+ },
+ {
+  "ar": "متن",
+  "tr": "matn",
+  "en": "text of the hadith",
+  "note": "The wording at which the isnad ends: the actual content of the report."
+ },
+ {
+  "ar": "رواه",
+  "tr": "rawāhu",
+  "en": "narrated it",
+  "note": "Formula: this compiler recorded it with his own chain in his book, e.g. رواه مسلم."
+ },
+ {
+  "ar": "رويناه",
+  "tr": "rawaynāhu",
+  "en": "we have narrated it",
+  "note": "The author (here Nawawi) received this hadith himself through an unbroken chain of transmission from that source."
+ },
+ {
+  "ar": "رواية",
+  "tr": "riwāya",
+  "en": "version / transmission",
+  "note": "'Fi riwaya': another transmitted wording of the same hadith, often adding or differing in words."
+ },
+ {
+  "ar": "طرق",
+  "tr": "ṭuruq",
+  "en": "routes (chains)",
+  "note": "Plural of tariq: the different chains through which one hadith reaches us."
+ },
+ {
+  "ar": "حديث صحيح",
+  "tr": "ḥadīth ṣaḥīḥ",
+  "en": "sound hadith",
+  "note": "Connected chain of upright ('adl), precise (dabit) narrators, free of shudhudh (oddity) and hidden defect ('illa)."
+ },
+ {
+  "ar": "حديث حسن",
+  "tr": "ḥadīth ḥasan",
+  "en": "good hadith",
+  "note": "Like sahih, but a narrator's precision is somewhat lighter; still accepted as proof."
+ },
+ {
+  "ar": "حسن صحيح",
+  "tr": "ḥasan ṣaḥīḥ",
+  "en": "hasan sahih (Tirmidhi)",
+  "note": "Tirmidhi's grading; explained as having two chains (one hasan, one sahih) or as hesitation between the two grades."
+ },
+ {
+  "ar": "ضعيف",
+  "tr": "ḍa'īf",
+  "en": "weak hadith",
+  "note": "Fails the conditions of hasan, e.g. broken chain or unreliable narrator; not a proof for rulings."
+ },
+ {
+  "ar": "يقوي بعضها بعضا",
+  "tr": "yuqawwī ba'ḍuhā ba'ḍan",
+  "en": "chains strengthen each other",
+  "note": "Several mildly weak chains together raise the hadith to hasan li-ghayrihi. Severe weakness is not lifted by many chains."
+ },
+ {
+  "ar": "مرسل",
+  "tr": "mursal",
+  "en": "mursal hadith",
+  "note": "A Successor (tabi'i) attributes it directly to the Prophet ﷺ, dropping the Companion. Not 'sent' as in everyday Arabic."
+ },
+ {
+  "ar": "مسند",
+  "tr": "musnad",
+  "en": "with connected chain",
+  "note": "'Musnadan': with a chain connected up to the Prophet ﷺ. Also a book arranged by Companion, e.g. Musnad Ahmad."
+ },
+ {
+  "ar": "الصحيحان",
+  "tr": "al-Ṣaḥīḥān",
+  "en": "the two Sahihs",
+  "note": "The collections of al-Bukhari and Muslim, the most authentic hadith books."
+ },
+ {
+  "ar": "متفق عليه",
+  "tr": "muttafaq 'alayh",
+  "en": "agreed upon",
+  "note": "Recorded by both Bukhari and Muslim from the same Companion; Nawawi writes رواه البخاري ومسلم instead."
+ },
+ {
+  "ar": "محذوفة الأسانيد",
+  "tr": "maḥdhūfat al-asānīd",
+  "en": "chains omitted",
+  "note": "Hadith quoted naming only the Companion and source, without the full isnad, for ease of memorising."
+ },
+ {
+  "ar": "فيما يرويه عن ربه",
+  "tr": "fīmā yarwīhi 'an rabbih",
+  "en": "narrating from his Lord",
+  "note": "Formula of a hadith qudsi: the Prophet ﷺ relates Allah's words; not Qur'an, not recited in prayer."
+ },
+ {
+  "ar": "الحفاظ",
+  "tr": "al-ḥuffāẓ",
+  "en": "hadith masters",
+  "note": "Hadith experts with vast command of chains, narrators and defects; not merely those who memorised the Qur'an."
+ },
+ {
+  "ar": "ضبط",
+  "tr": "ḍabṭ",
+  "en": "precision / vowelling",
+  "note": "Of narrators: accuracy in preserving what they heard. 'Dabt al-alfaz': fixing words' vowels and spelling."
+ },
+ {
+  "ar": "النسخ",
+  "tr": "al-nusakh",
+  "en": "manuscript copies",
+  "note": "'Fi ba'd al-nusakh': in some manuscripts of the book. Not naskh (abrogation)."
+ },
+ {
+  "ar": "مدار الإسلام عليه",
+  "tr": "madār al-Islām 'alayh",
+  "en": "Islam revolves on it",
+  "note": "Scholars' formula for a comprehensive hadith on which a large share of the religion's rulings turn."
+ },
+ {
+  "ar": "جوامع الكلم",
+  "tr": "jawāmi' al-kalim",
+  "en": "concise comprehensive speech",
+  "note": "Few words carrying vast meanings; a gift given specially to the Prophet ﷺ, and the theme of Nawawi's selection."
+ },
+ {
+  "ar": "الإحسان",
+  "tr": "al-iḥsān",
+  "en": "excellence in worship",
+  "note": "In the Jibril hadith: worshipping Allah as if you see Him; if not, knowing He sees you. Not just 'kindness'."
+ },
+ {
+  "ar": "محدثات الأمور",
+  "tr": "muḥdathāt al-umūr",
+  "en": "newly invented matters",
+  "note": "Religious innovations without basis in the Shari'a. Al-Shafi'i and Nawawi distinguish praiseworthy from blameworthy bid'a; the latter is meant here."
+ },
+ {
+  "ar": "المشتبهات",
+  "tr": "al-mushtabihāt",
+  "en": "doubtful matters",
+  "note": "Matters whose ruling is unclear to many people, lying between the clearly halal and clearly haram; caution avoids them."
+ },
+ {
+  "ar": "حمى",
+  "tr": "ḥimā",
+  "en": "protected pasture",
+  "note": "Land reserved from public grazing; metaphor for Allah's prohibitions, which one must not approach."
+ },
+ {
+  "ar": "النواجذ",
+  "tr": "al-nawājidh",
+  "en": "molar teeth",
+  "note": "'Bite on it with the molars': hold firmly to the Sunna and the rightly-guided caliphs' way."
+ }
+]

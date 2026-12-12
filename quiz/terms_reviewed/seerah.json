@@ -1,0 +1,188 @@
+[
+ {
+  "ar": "غزوة",
+  "tr": "ghazwa",
+  "en": "campaign led by the Prophet",
+  "note": "Technically an expedition the Prophet personally led, whether or not fighting occurred (e.g. Badr, Tabuk)."
+ },
+ {
+  "ar": "سرية / السرايا",
+  "tr": "sariyya / al-sarāyā",
+  "en": "detachment(s) he sent",
+  "note": "An expedition sent under an appointed commander without the Prophet going himself."
+ },
+ {
+  "ar": "بطن",
+  "tr": "baṭn",
+  "en": "clan (subdivision of a tribe)",
+  "note": "A branch within a tribe, e.g. Banu Hashim within Quraysh; a level of the genealogical hierarchy."
+ },
+ {
+  "ar": "حليف / حلف",
+  "tr": "ḥalīf / ḥilf",
+  "en": "sworn ally / alliance",
+  "note": "Bond of mutual protection between outsider and tribe; the ally is defended and his blood-debts are borne."
+ },
+ {
+  "ar": "الأحابيش",
+  "tr": "al-aḥābīsh",
+  "en": "Quraysh's allied tribes",
+  "note": "Confederates of Quraysh (e.g. Banu al-Mustaliq, Banu al-Hun) who fought alongside them at Uhud."
+ },
+ {
+  "ar": "جوار",
+  "tr": "jiwār",
+  "en": "a patron's protection",
+  "note": "A notable's public guarantee of safety, e.g. ʿUthman entering Mecca 'in the jiwār' of Aban ibn Saʿid."
+ },
+ {
+  "ar": "الأمان",
+  "tr": "al-amān",
+  "en": "safe conduct",
+  "note": "A guarantee of life and property granted to an enemy, binding on all Muslims."
+ },
+ {
+  "ar": "دار الندوة",
+  "tr": "dār al-nadwa",
+  "en": "Quraysh's council house",
+  "note": "Where Quraysh's leaders met for decisions; there they plotted to kill the Prophet before the Hijra."
+ },
+ {
+  "ar": "السقاية والرفادة",
+  "tr": "al-siqāya wa-l-rifāda",
+  "en": "watering and feeding pilgrims",
+  "note": "Hereditary Meccan offices of supplying water and food to Hajj pilgrims, held by Banu ʿAbd Manaf."
+ },
+ {
+  "ar": "الحجابة",
+  "tr": "al-ḥijāba",
+  "en": "custody of the Kaaba",
+  "note": "The hereditary office of keeping the Kaaba's keys and door."
+ },
+ {
+  "ar": "النقباء",
+  "tr": "al-nuqabāʾ",
+  "en": "the twelve delegates",
+  "note": "Leaders chosen from the Ansar at the second ʿAqaba pledge, each answerable for his people."
+ },
+ {
+  "ar": "الإخاء",
+  "tr": "al-ikhāʾ",
+  "en": "the brotherhood pact",
+  "note": "The Prophet paired Emigrants with Ansar as brothers after the Hijra, with mutual support obligations."
+ },
+ {
+  "ar": "العير والنفير",
+  "tr": "al-ʿīr wa-l-nafīr",
+  "en": "the caravan and the army",
+  "note": "At Badr: Quraysh's trade caravan vs the armed force that marched out to rescue it."
+ },
+ {
+  "ar": "ذات الشوكة",
+  "tr": "dhāt al-shawka",
+  "en": "the armed party",
+  "note": "Literally 'the one with thorns'; the fighting force some Muslims preferred not to meet at Badr."
+ },
+ {
+  "ar": "اللواء",
+  "tr": "al-liwāʾ",
+  "en": "the command banner",
+  "note": "Tied (ʿaqada) and handed to a commander or standard-bearer; keeping it 'maʿqūd' meant the campaign was on."
+ },
+ {
+  "ar": "استعمل على المدينة",
+  "tr": "istaʿmala ʿalā al-madīna",
+  "en": "appointed deputy over Medina",
+  "note": "Named someone to govern Medina during his absence on campaign."
+ },
+ {
+  "ar": "المبارزة",
+  "tr": "al-mubāraza",
+  "en": "single combat",
+  "note": "Champions duelling one-on-one before the battle lines engaged, as at Badr."
+ },
+ {
+  "ar": "سلب",
+  "tr": "salab",
+  "en": "slain foe's arms and gear",
+  "note": "Weapons, armour and mount of an enemy one kills, awarded to the killer: 'man qatala qatīlan fa-lahu salabuh'."
+ },
+ {
+  "ar": "سبي",
+  "tr": "sabī",
+  "en": "war captives (non-combatants)",
+  "note": "Women and children taken captive after battle, distinct from asrā (captured fighters)."
+ },
+ {
+  "ar": "الفداء",
+  "tr": "al-fidāʾ",
+  "en": "ransom of captives",
+  "note": "Payment (or service such as teaching literacy) exchanged to free a prisoner, as with Badr's captives."
+ },
+ {
+  "ar": "الغنائم / الخمس",
+  "tr": "al-ghanāʾim / al-khums",
+  "en": "battle spoils / the fifth",
+  "note": "Spoils taken in fighting; one fifth goes to Allah and His Messenger, the rest to the fighters."
+ },
+ {
+  "ar": "الفيء",
+  "tr": "al-fayʾ",
+  "en": "wealth taken without fighting",
+  "note": "Enemy property gained without battle (e.g. Banu al-Nadir's), at the Prophet's disposal, not divided among troops."
+ },
+ {
+  "ar": "عنوة",
+  "tr": "ʿanwatan",
+  "en": "by force",
+  "note": "Taking a place by fighting, as opposed to ṣulḥan (by treaty); affects the status of land and people."
+ },
+ {
+  "ar": "صلح / هدنة",
+  "tr": "ṣulḥ / hudna",
+  "en": "treaty / fixed-term truce",
+  "note": "Ṣulḥ is a negotiated settlement; hudna a suspension of war for a set period, as Hudaybiya's ten years."
+ },
+ {
+  "ar": "نقض العهد",
+  "tr": "naqḍ al-ʿahd",
+  "en": "breaking the treaty",
+  "note": "Violating a pact; Qurayza's and Quraysh's breaches led to their sieges and the conquest of Mecca."
+ },
+ {
+  "ar": "الجلاء",
+  "tr": "al-jalāʾ",
+  "en": "forced evacuation",
+  "note": "Expulsion of a group from its land, imposed on Banu Qaynuqaʿ and Banu al-Nadir."
+ },
+ {
+  "ar": "جزية",
+  "tr": "jizya",
+  "en": "poll tax on protected non-Muslims",
+  "note": "Annual tax from People of the Book under Muslim rule, in return for protection and exemption from fighting."
+ },
+ {
+  "ar": "وفد / الوفود",
+  "tr": "wafd / al-wufūd",
+  "en": "tribal delegation(s)",
+  "note": "Tribes' official deputations to the Prophet to accept Islam, mostly in 9 AH, 'the Year of Delegations'."
+ },
+ {
+  "ar": "الطلقاء",
+  "tr": "al-ṭulaqāʾ",
+  "en": "the freed ones",
+  "note": "Meccans pardoned at the conquest instead of being taken captive: 'Go, you are the ṭulaqāʾ.'"
+ },
+ {
+  "ar": "المؤلفة قلوبهم",
+  "tr": "al-muʾallafa qulūbuhum",
+  "en": "those whose hearts are won",
+  "note": "New or wavering Muslims and chiefs given extra spoils (e.g. after Hunayn) to bind them to Islam."
+ },
+ {
+  "ar": "دية",
+  "tr": "diya",
+  "en": "blood money",
+  "note": "Fixed compensation paid to a victim's kin for a killing, often borne by the killer's clan or allies."
+ }
+]

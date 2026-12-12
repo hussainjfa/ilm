@@ -55,6 +55,8 @@ const defaults = () => ({
   srs: {},             // cardId -> {due, iv, ef, n, lapses} spaced-review state
   newDay: "", newCount: 0,   // older finished readings' cards introduced today
   memo: false,         // include memorisation cards (Arba'in hadith)
+  termsOn: {},         // key-term sets being learned: setId -> true
+  termDay: "", termCount: 0,   // new key terms introduced today
   recalled: {},        // readingId -> 1 once the "from memory" step was done
 });
 let S = load();
@@ -78,7 +80,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 let CATALOG = null;
 const BOOKS = {};
 // Bump with every release: the version tag makes even an old offline copy fetch fresh data.
-const APP_VERSION = "7";
+const APP_VERSION = "8";
 async function getJSON(url) {
   // no-cache = always ask the server whether the file changed (a quick "not modified" when it hasn't)
   const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + APP_VERSION, { cache: "no-cache" });
@@ -173,6 +175,7 @@ async function route() {
     if (view === "names") return namesView();
     if (view === "quiz") return quizView(a);
     if (view === "review") return quizView(null);
+    if (view === "terms") return a ? termsView(a) : termsIndexView();
     if (view === "tafsir") return a ? tafsirSurahView(+a) : tafsirIndexView();
     if (view === "notes") return notesView(a || "highlights");
     if (view === "settings") return settingsView();
@@ -217,6 +220,7 @@ function homeView() {
       <a class="card" href="#/notes/highlights"><span class="n">${hlCount}</span>Highlights</a>
       <a class="card" href="#/notes/notes"><span class="n">${noteCount}</span>Notes</a>
       <a class="card" href="#/tafsir"><span class="n ar">ق</span>Tafsir</a>
+      <a class="card" href="#/terms"><span class="n ar">م</span>Terms</a>
     </div>
 
     <div class="section-label">Your path</div>
@@ -261,6 +265,45 @@ async function nameOfTheDay() {
   </a>`;
 }
 
+const termHref = t => t.tafsir ? `#/tafsir/${t.tafsir}` : `#/read/${t.book}/${t.rid}/b${t.b}`;
+
+async function termsIndexView() {
+  const sets = await termSets();
+  app.innerHTML = `<div class="page">
+    <div class="topbar"><a class="icon-btn" href="#/" aria-label="Back">${ICON.back}</a><div class="title">Key terms</div><span class="icon-btn"></span></div>
+    <p class="fine" style="margin:4px 0 16px">The technical words of each subject — where the meaning in these books differs from everyday Arabic — and the formulas scholars use. Turn a set on and its terms join your daily reviews, ${NEW_TERMS_PER_DAY} new a day.</p>
+    <div class="subjects">${sets.map(set => {
+      const seen = set.terms.filter(t => S.srs[t.id]).length;
+      return `<a class="card subject" href="#/terms/${set.id}"><div class="glyph">${set.id === "arabic" ? "ك" : esc((SUBJECT[set.id] || {}).glyph || "م")}</div>
+        <div class="body"><div class="name">${esc(set.en)}<span class="ar">${esc(set.ar)}</span></div>
+        <div class="next">${set.terms.length} terms${S.termsOn[set.id] ? ` · learning · ${seen} seen` : ""}</div>
+        <div class="bar"><i style="width:${(100 * seen / Math.max(1, set.terms.length)).toFixed(0)}%"></i></div></div><span class="chev">${ICON.chev}</span></a>`;
+    }).join("")}</div>
+  </div>`;
+}
+
+async function termsView(id) {
+  const set = (await termSets()).find(x => x.id === id);
+  if (!set) return go("/terms");
+  const on = !!S.termsOn[id];
+  app.innerHTML = `<div class="page">
+    <div class="topbar"><a class="icon-btn" href="#/terms" aria-label="Back">${ICON.back}</a><div class="title">${esc(set.en)} · <span class="ar">${esc(set.ar)}</span></div><span class="icon-btn"></span></div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;justify-content:space-between">
+      <span class="fine" style="margin:0">${on ? `Learning: ${NEW_TERMS_PER_DAY} new terms a day join your reviews.` : "Learn these: they'll join your daily reviews, a few at a time."}</span>
+      <button class="btn small ${on ? "ghost" : ""}" id="tog">${on ? "Stop" : "Learn these"}</button>
+    </div>
+    <ul class="terms">${set.terms.map((t, i) => `<li><button class="term-row" data-i="${i}">
+        <span class="tm ar">${escA(t.ar)}</span><span class="te">${esc(t.en)}${S.srs[t.id] ? ' <span class="fine">✓</span>' : ""}</span></button>
+        <div class="term-more" hidden>
+          ${t.tr ? `<div class="fine">${esc(t.tr)}</div>` : ""}
+          ${t.note ? `<p>${esc(t.note)}</p>` : ""}
+          ${t.ex ? `<blockquote class="qsrc ar">${escA(t.ex)}</blockquote><a class="fine qlink" href="${termHref(t)}">See it in the reading →</a>` : ""}
+        </div></li>`).join("")}</ul>
+  </div>`;
+  $("#tog").onclick = () => { if (on) delete S.termsOn[id]; else S.termsOn[id] = true; saveNow(); toast(on ? "Stopped" : "Added to your reviews"); termsView(id); };
+  app.querySelectorAll(".term-row").forEach(b => b.onclick = () => { const m = b.nextElementSibling; m.hidden = !m.hidden; });
+}
+
 async function namesView() {
   const list = await names();
   app.innerHTML = `<div class="page">
@@ -286,6 +329,7 @@ function subjectView(id) {
         : `<div class="card level locked"><div class="lv">LEVEL ${i + 1}</div><div class="bk">${esc(L[0])}<div class="by">${esc(L[1])}</div><span class="tag">Unlocks after Level ${i} · added in a later phase</span></div></div>`
       ).join("")}
     </div>
+    <a class="card subject" href="#/terms/${id}" style="margin-top:10px"><div class="glyph">م</div><div class="body"><div class="name">Key terms<span class="ar">المصطلحات</span></div><div class="next">The technical words of this subject${S.termsOn[id] ? " · learning" : ""}</div></div><span class="chev">${ICON.chev}</span></a>
     ${id === "asma" ? `<a class="card subject" href="#/names" style="margin-top:10px"><div class="glyph">٩٩</div><div class="body"><div class="name">The 99 Names<span class="ar">الأسماء الحسنى</span></div><div class="next">Tap any name to read al-Ghazali on it</div></div><span class="chev">${ICON.chev}</span></a>` : ""}
     ${id === "quran" ? `<a class="card subject" href="#/tafsir" style="margin-top:10px"><div class="glyph">ت</div><div class="body"><div class="name">Tafsir al-Jalalayn<span class="ar">تفسير الجلالين</span></div><div class="next">Read alongside your recitation — any surah, any time</div></div><span class="chev">${ICON.chev}</span></a>` : ""}
     <div class="section-label">Readings · ${doneCount(b)} of ${b.readings.length}</div>
@@ -768,12 +812,23 @@ const ivLabel = st => {
   return d < 1 ? "1d" : d < 30 ? d + "d" : d < 365 ? Math.round(d / 30) + "mo" : (d / 365).toFixed(1) + "y";
 };
 
+let TERMS = null;
+async function termSets() { if (!TERMS) { try { TERMS = await getJSON("data/terms.json"); } catch { TERMS = []; } } return TERMS; }
+const NEW_TERMS_PER_DAY = 8;
+async function termCards() {
+  const sets = await termSets();
+  return sets.flatMap(set => set.terms.map(t => ({ ...t, t: "term", set: set.id, setName: set.en })));
+}
+
 async function dueQueue() {
-  const all = await quizCards(), now = Date.now();
+  const all = [...await quizCards(), ...await termCards()], now = Date.now();
   const due = all.filter(c => S.srs[c.id] && S.srs[c.id].due <= now).sort((a, b) => S.srs[a.id].due - S.srs[b.id].due);
   if (S.newDay !== todayISO()) { S.newDay = todayISO(); S.newCount = 0; }
-  const fresh = all.filter(c => !S.srs[c.id] && S.done[c.rid]).slice(0, Math.max(0, NEW_PER_DAY - S.newCount));
-  return { due, fresh };
+  if (S.termDay !== todayISO()) { S.termDay = todayISO(); S.termCount = 0; }
+  const fresh = all.filter(c => c.t !== "term" && !S.srs[c.id] && S.done[c.rid]).slice(0, Math.max(0, NEW_PER_DAY - S.newCount));
+  // key terms first: knowing the vocabulary makes the reading cards easier
+  const freshTerms = all.filter(c => c.t === "term" && S.termsOn[c.set] && !S.srs[c.id]).slice(0, Math.max(0, NEW_TERMS_PER_DAY - S.termCount));
+  return { due, fresh: [...freshTerms, ...fresh] };
 }
 
 async function dueCard() {
@@ -830,6 +885,24 @@ async function quizView(rid) {
     }
     const memo = c.t === "memorize";
     const isAr = s => (s.match(/[؀-ۿ]/g) || []).length > s.length * 0.4;
+    if (c.t === "term") {
+      app.innerHTML = `<div class="page quiz">
+        ${quizTop(back, title, done, total)}
+        <div class="card qcard">
+          <div class="kicker">Key term · ${esc(c.setName)}</div>
+          <p class="qterm ar">${escA(c.ar)}</p>
+          <p class="fine" style="text-align:center">${c.set === "arabic" ? "What does it signal in a classical text?" : "What does it mean in this science?"}</p>
+          ${step === "a" ? `<div class="qa">
+            <p class="qans"><b>${esc(c.en)}</b>${c.tr ? ` <span class="fine">(${esc(c.tr)})</span>` : ""}</p>
+            ${c.note ? `<p class="qans" style="font-size:15px">${esc(c.note)}</p>` : ""}
+            ${c.ex ? `<blockquote class="qsrc ar">${escA(c.ex)}</blockquote><a class="fine qlink" href="${termHref(c)}">See it in the reading →</a>` : ""}
+          </div>` : ""}
+        </div>
+        ${step === "a" ? `<div class="grades">${[[1, "Again"], [2, "Hard"], [3, "Good"], [4, "Easy"]].map(([g, l]) =>
+            `<button class="grade g${g}" data-g="${g}"><b>${l}</b><small>${ivLabel(schedule(S.srs[c.id], g))}</small></button>`).join("")}</div>`
+          : `<div class="qactions"><button class="btn" id="show">Show answer</button></div>`}
+      </div>`;
+    } else
     app.innerHTML = `<div class="page quiz">
       ${quizTop(back, title, done, total)}
       <div class="card qcard">
@@ -851,7 +924,7 @@ async function quizView(rid) {
       const g = +b.dataset.g;
       const wasNew = !S.srs[c.id];
       S.srs[c.id] = schedule(S.srs[c.id], g);
-      if (wasNew && !rid) S.newCount++;
+      if (wasNew && !rid) { if (c.t === "term") S.termCount++; else S.newCount++; }
       queue.shift();
       if (g === 1) { queue.push(c); again++; } else done++;
       saveNow(); step = "q"; render();

@@ -1,0 +1,182 @@
+[
+ {
+  "ar": "ترتيل",
+  "tr": "tartīl",
+  "en": "measured, distinct recitation",
+  "note": "Reciting slowly with each letter and word clear, for reflection; about pace and clarity, distinct from tajwīd's pronunciation rules."
+ },
+ {
+  "ar": "تدبّر",
+  "tr": "tadabbur",
+  "en": "pondering the meanings",
+  "note": "Contemplating what is recited and applying it to oneself; al-Nawawi calls it the main aim of recitation."
+ },
+ {
+  "ar": "حامل القرآن / حملة القرآن",
+  "tr": "ḥāmil / ḥamalat al-qurʾān",
+  "en": "bearer(s) of the Quran",
+  "note": "One who has memorised the Quran and is expected to live by it; the book's title is about their etiquette."
+ },
+ {
+  "ar": "الحافظ",
+  "tr": "al-ḥāfiẓ",
+  "en": "memoriser / hadith master",
+  "note": "Before a scholar's name (e.g. al-ḥāfiẓ Ibn ʿAbd al-Barr) it means a master hadith scholar, not merely a Quran memoriser."
+ },
+ {
+  "ar": "الحدث",
+  "tr": "al-ḥadath",
+  "en": "state of ritual impurity",
+  "note": "Legal state that bars prayer and touching the mushaf until removed by wudu (minor) or ghusl (major)."
+ },
+ {
+  "ar": "المحدث",
+  "tr": "al-muḥdith",
+  "en": "one without wudu",
+  "note": "In minor impurity: may recite from memory by consensus, but may not touch or carry the mushaf."
+ },
+ {
+  "ar": "الجنب",
+  "tr": "al-junub",
+  "en": "one needing ghusl",
+  "note": "Major impurity: forbidden (Shafi'i) to recite even part of a verse intending Quran, or to touch the mushaf; dhikr wording without that intention is fine."
+ },
+ {
+  "ar": "سجدة التلاوة",
+  "tr": "sajdat al-tilāwa",
+  "en": "prostration of recitation",
+  "note": "One prostration, sunna for the reciter and listener at the specific verses; al-Tibyan gives their number and conditions."
+ },
+ {
+  "ar": "الاستعاذة / التعوذ",
+  "tr": "al-istiʿādha / al-taʿawwudh",
+  "en": "saying aʿūdhu billāh",
+  "note": "Seeking refuge from Satan before reciting; mustaḥabb for every reciter, in or out of prayer, not obligatory."
+ },
+ {
+  "ar": "ختمة",
+  "tr": "khatma",
+  "en": "one complete reading of the Quran",
+  "note": "Reading it all from Fatiha to al-Nas; the book covers how often salaf completed it and duʿa at the khatm."
+ },
+ {
+  "ar": "حزبه",
+  "tr": "ḥizbuhu",
+  "en": "his regular portion",
+  "note": "A person's fixed nightly or daily share of recitation (wird); missing it at night it may be made up before noon."
+ },
+ {
+  "ar": "المفصّل",
+  "tr": "al-mufaṣṣal",
+  "en": "the short final surahs",
+  "note": "Last section of the Quran (commonly from al-Hujurat or Qaf to the end), surahs divided by frequent basmalas."
+ },
+ {
+  "ar": "الهذرمة",
+  "tr": "al-hadhrama",
+  "en": "gabbling, excessive speed",
+  "note": "Reciting so fast that letters blur; disliked, as Ibn Masʿud rebuked 'like the rattling off of poetry'."
+ },
+ {
+  "ar": "حدرًا",
+  "tr": "ḥadran",
+  "en": "at a flowing pace",
+  "note": "Reciting smoothly and fairly quickly, words joined, without breaking pronunciation; a permitted pace."
+ },
+ {
+  "ar": "تحزينًا",
+  "tr": "taḥzīnan",
+  "en": "with a moving, sorrowful tone",
+  "note": "Softening the voice with grief and humility while reciting; recommended by al-Shafiʿi."
+ },
+ {
+  "ar": "اللحن / الألحان",
+  "tr": "al-laḥn / al-alḥān",
+  "en": "error / melodies",
+  "note": "Laḥn is a mistake that changes a word; alḥān are tunes, allowed only if they don't stretch or distort letters."
+ },
+ {
+  "ar": "القراءة بالشاذ",
+  "tr": "al-qirāʾa bi-l-shādhdh",
+  "en": "reciting an irregular reading",
+  "note": "A reading outside the seven agreed readings; Nawawi: not allowed in or out of prayer, and it invalidates prayer if done knowingly."
+ },
+ {
+  "ar": "منسوخ التلاوة",
+  "tr": "mansūkh al-tilāwa",
+  "en": "verse whose wording was abrogated",
+  "note": "Text once revealed but removed from the recited Quran, e.g. 'al-shaykh wa-l-shaykha'; not treated as Quran, so a junub may recite it."
+ },
+ {
+  "ar": "ناسخ / منسوخ",
+  "tr": "nāsikh / mansūkh",
+  "en": "abrogating / abrogated",
+  "note": "A later ruling that cancels an earlier one; Jalalayn notes 'mansūkh bi-āyat …' where a verse's ruling was lifted."
+ },
+ {
+  "ar": "مستحب",
+  "tr": "mustaḥabb",
+  "en": "recommended (legal grade)",
+  "note": "Rewarded if done, no sin if omitted; most of the book's adab are this grade."
+ },
+ {
+  "ar": "مكروه",
+  "tr": "makrūh",
+  "en": "disliked (legal grade)",
+  "note": "Technical ruling: better avoided, rewarded if left, but not sinful; not the everyday sense of 'hated'."
+ },
+ {
+  "ar": "أصحابنا",
+  "tr": "aṣḥābunā",
+  "en": "our (Shafiʿi) jurists",
+  "note": "Al-Nawawi's term for scholars of the Shafiʿi school, not for the Prophet's Companions."
+ },
+ {
+  "ar": "على أصح الوجهين",
+  "tr": "ʿalā aṣaḥḥ al-wajhayn",
+  "en": "by the sounder of two views",
+  "note": "A wajh is an opinion derived by Shafiʿi jurists from the imam's principles; this marks the stronger of two."
+ },
+ {
+  "ar": "المختار",
+  "tr": "al-mukhtār",
+  "en": "the preferred position",
+  "note": "The view al-Nawawi himself chooses as correct, sometimes against the school's standard view."
+ },
+ {
+  "ar": "السلف",
+  "tr": "al-salaf",
+  "en": "the early generations",
+  "note": "Companions, Successors and early imams whose practice al-Nawawi cites as the model."
+ },
+ {
+  "ar": "روينا",
+  "tr": "rawaynā",
+  "en": "we have narrated",
+  "note": "Al-Nawawi signals he holds the report through his own chain of transmission."
+ },
+ {
+  "ar": "قيل",
+  "tr": "qīla",
+  "en": "it has been said",
+  "note": "Introduces a second, usually weaker, interpretation; Jalalayn's first-stated view is generally the preferred one."
+ },
+ {
+  "ar": "وفي قراءة",
+  "tr": "wa-fī qirāʾa",
+  "en": "and in another reading",
+  "note": "Jalalayn flags an accepted variant reading of the word (one of the canonical qirāʾāt)."
+ },
+ {
+  "ar": "نزلت في",
+  "tr": "nazalat fī",
+  "en": "was revealed concerning",
+  "note": "Introduces the occasion of revelation (sabab al-nuzūl): the person or event the verse addresses."
+ },
+ {
+  "ar": "مكية / مدنية",
+  "tr": "makkiyya / madaniyya",
+  "en": "Meccan / Medinan",
+  "note": "Technically: revealed before vs after the Hijra, not where it was revealed; stated at each surah's head in Jalalayn."
+ }
+]

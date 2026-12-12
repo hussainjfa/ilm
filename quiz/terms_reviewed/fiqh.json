@@ -1,0 +1,242 @@
+[
+ {
+  "ar": "فرض",
+  "tr": "farḍ",
+  "en": "obligatory act",
+  "note": "Doer rewarded, deliberate omitter punished. For Shafi'is identical to wajib, unlike Hanafis who rank fard (decisive proof) above wajib."
+ },
+ {
+  "ar": "واجب",
+  "tr": "wājib",
+  "en": "obligatory act",
+  "note": "Same as fard for Shafi'is. Exception in Hajj: arkan cannot be compensated, while wajibat (e.g. ihram from miqat) are made up by a dam."
+ },
+ {
+  "ar": "سنة",
+  "tr": "sunna",
+  "en": "recommended act",
+  "note": "Rewarded if done, not punished if left; Shafi'is treat sunna, mustahabb, mandub and tatawwu' as synonyms. Not 'the Sunna' as hadith corpus."
+ },
+ {
+  "ar": "هيئة",
+  "tr": "hay'a",
+  "en": "minor prayer sunna",
+  "note": "Prayer sunna (e.g. raising hands, ta'awwudh) not made up by sujud al-sahw if missed, unlike first tashahhud and qunut (ab'ad)."
+ },
+ {
+  "ar": "مكروه",
+  "tr": "makrūh",
+  "en": "disliked (ruling)",
+  "note": "Precise ruling: leaving it for Allah's sake is rewarded, doing it is not punished. Not merely 'hateful' as in everyday speech."
+ },
+ {
+  "ar": "شرط",
+  "tr": "sharṭ",
+  "en": "condition",
+  "note": "Validity depends on it but it lies outside the act: met before it and kept throughout, e.g. purity, facing qibla. Plural in text: شرائط."
+ },
+ {
+  "ar": "ركن",
+  "tr": "rukn",
+  "en": "integral (pillar)",
+  "note": "An essential part inside the act itself, e.g. bowing in prayer; missing it voids the act. Contrast shart, which is outside it."
+ },
+ {
+  "ar": "صحيح",
+  "tr": "ṣaḥīḥ",
+  "en": "valid",
+  "note": "Act fulfilling its conditions and integrals, so it counts and discharges the duty; in contracts, produces its legal effects."
+ },
+ {
+  "ar": "باطل",
+  "tr": "bāṭil",
+  "en": "void",
+  "note": "Act lacking a condition or integral; does not count. For Shafi'is batil = fasid, except in a few chapters such as Hajj."
+ },
+ {
+  "ar": "نية",
+  "tr": "niyya",
+  "en": "intention",
+  "note": "Defined as intending a thing joined with doing it; seated in the heart, made at the start of acts like wudu and prayer."
+ },
+ {
+  "ar": "حدث",
+  "tr": "ḥadath",
+  "en": "ritual impurity",
+  "note": "A legal state, not physical dirt, that bars prayer: minor (removed by wudu) or major (removed by ghusl). Everyday: 'event'."
+ },
+ {
+  "ar": "ماء مطلق",
+  "tr": "mā' muṭlaq",
+  "en": "unqualified water",
+  "note": "Water called simply 'water' without a binding qualifier; the only water that is tahir mutahhir (pure and purifying)."
+ },
+ {
+  "ar": "ماء مستعمل",
+  "tr": "mā' musta'mal",
+  "en": "used water",
+  "note": "Water under two qullas already used for an obligatory purification; pure but no longer purifying."
+ },
+ {
+  "ar": "قلتان",
+  "tr": "qullatān",
+  "en": "two qullas",
+  "note": "About 500 Baghdadi ratl; water this much or more becomes najis only if its taste, colour or smell changes."
+ },
+ {
+  "ar": "استحاضة",
+  "tr": "istiḥāḍa",
+  "en": "non-menstrual bleeding",
+  "note": "Bleeding outside valid hayd or nifas (an illness); the woman still prays and fasts, with wudu for each obligatory prayer."
+ },
+ {
+  "ar": "عورة",
+  "tr": "'awra",
+  "en": "nakedness to cover",
+  "note": "Must be covered in prayer: for a man navel to knee, for a free woman all but face and hands."
+ },
+ {
+  "ar": "قضاء",
+  "tr": "qaḍā'",
+  "en": "making up (late)",
+  "note": "Doing a worship after its time; ada' is doing it within time. In كتاب الأقضية it instead means judgeship."
+ },
+ {
+  "ar": "جمع",
+  "tr": "jam'",
+  "en": "combining prayers",
+  "note": "Praying Zuhr with 'Asr or Maghrib with 'Isha in one of their times, for travel, or rain (taqdim only)."
+ },
+ {
+  "ar": "فرسخ",
+  "tr": "farsakh",
+  "en": "farsakh (distance)",
+  "note": "Three miles. Travel of 16 farsakh (roughly 80–89 km) permits shortening prayers."
+ },
+ {
+  "ar": "نصاب",
+  "tr": "niṣāb",
+  "en": "zakat threshold",
+  "note": "Minimum amount on which zakat is due, e.g. 20 mithqal gold, 200 dirhams silver, 5 camels, 5 wasq of crops."
+ },
+ {
+  "ar": "حول",
+  "tr": "ḥawl",
+  "en": "full lunar year",
+  "note": "Owning the nisab a full lunar year before zakat is due on livestock, gold, silver and trade goods. Everyday 'around'."
+ },
+ {
+  "ar": "وسق",
+  "tr": "wasq",
+  "en": "camel-load measure",
+  "note": "Sixty sa'; the zakat nisab of crops and fruits is five awsuq."
+ },
+ {
+  "ar": "عروض",
+  "tr": "'urūḍ",
+  "en": "trade goods",
+  "note": "'Urud al-tijara: goods held for sale; valued at year's end in gold or silver and 2.5% zakat paid."
+ },
+ {
+  "ar": "ربا",
+  "tr": "ribā",
+  "en": "usury (exchange rules)",
+  "note": "In ribawi items (gold, silver, foodstuffs): same kind needs equality and hand-to-hand; different kinds of one class (gold/silver) only hand-to-hand."
+ },
+ {
+  "ar": "خيار",
+  "tr": "khiyār",
+  "en": "option to cancel",
+  "note": "Right to cancel a sale: khiyar al-majlis until parting (affirmed by Shafi'is), stipulated up to three days, or for defect."
+ },
+ {
+  "ar": "إحرام",
+  "tr": "iḥrām",
+  "en": "entering Hajj state",
+  "note": "The intention to enter Hajj or 'Umra, bringing its prohibitions into force; a rukn. Not the garments themselves."
+ },
+ {
+  "ar": "دم",
+  "tr": "dam",
+  "en": "blood sacrifice",
+  "note": "In Hajj: a sheep slaughtered in the Haram for leaving a wajib or committing a prohibition. Literally 'blood'."
+ },
+ {
+  "ar": "عصبة",
+  "tr": "'aṣaba",
+  "en": "residuary heir",
+  "note": "Heir with no fixed share who takes what remains after fixed shares, or everything if alone. Everyday 'gang'."
+ },
+ {
+  "ar": "ولي",
+  "tr": "walī",
+  "en": "marriage guardian",
+  "note": "Bride's male guardian (father, grandfather, then agnates); Shafi'is hold no marriage valid without him, unlike Hanafis."
+ },
+ {
+  "ar": "صريح / كناية",
+  "tr": "ṣarīḥ / kināya",
+  "en": "explicit / allusive wording",
+  "note": "In divorce: explicit words take effect without intention; allusive words (e.g. 'go to your family') only with intention."
+ },
+ {
+  "ar": "عدة",
+  "tr": "'idda",
+  "en": "waiting period",
+  "note": "After divorce: three quru', which Shafi'is define as periods of purity (athar, unlike Hanafis); four months ten days after death."
+ },
+ {
+  "ar": "رجعة",
+  "tr": "raj'a",
+  "en": "taking back",
+  "note": "Husband returning his wife during the 'idda of a revocable divorce (first or second), without a new contract or mahr."
+ },
+ {
+  "ar": "ظهار",
+  "tr": "ẓihār",
+  "en": "zihar oath",
+  "note": "Husband saying 'you are to me like my mother's back'; intimacy forbidden until he pays the kaffara."
+ },
+ {
+  "ar": "عمد الخطأ",
+  "tr": "'amd al-khaṭa'",
+  "en": "quasi-deliberate killing",
+  "note": "Intentionally striking with what usually does not kill, but death results; no qisas, heavy diya on the 'aqila over three years."
+ },
+ {
+  "ar": "قود",
+  "tr": "qawad",
+  "en": "retaliation",
+  "note": "Synonym of qisas: killing the killer, or like injury, for deliberate crime; waived to diya if heirs forgive."
+ },
+ {
+  "ar": "عاقلة",
+  "tr": "'āqila",
+  "en": "blood-money bearers",
+  "note": "The killer's paternal male relatives ('asaba) who pay the diya in accidental and quasi-deliberate killing."
+ },
+ {
+  "ar": "حد",
+  "tr": "ḥadd",
+  "en": "fixed penalty",
+  "note": "Penalty fixed by Allah for zina, qadhf, theft, drinking, etc. Everyday 'limit'; plural hudud."
+ },
+ {
+  "ar": "محصن",
+  "tr": "muḥṣan",
+  "en": "muhsan (married status)",
+  "note": "In zina: adult, sane, free person who has had intercourse in a valid marriage; penalty is stoning. Not 'fortified'."
+ },
+ {
+  "ar": "حرز",
+  "tr": "ḥirz",
+  "en": "secure custody",
+  "note": "Place suitable, by custom, for keeping that item; hand-cutting requires taking from a hirz, value at least a quarter dinar."
+ },
+ {
+  "ar": "ذكاة",
+  "tr": "dhakāt",
+  "en": "lawful slaughter",
+  "note": "Minimum is cutting the windpipe (hulqum) and gullet (mari'); cutting both jugular veins too is complete. Not 'intelligence'."
+ }
+]

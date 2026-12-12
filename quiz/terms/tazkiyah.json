@@ -1,0 +1,206 @@
+[
+ {
+  "ar": "الرياء",
+  "tr": "al-riyāʾ",
+  "en": "showing off in worship",
+  "note": "Doing worship so people see and praise you; its twin السمعة is doing it so people hear of it. Cure: الإخلاص."
+ },
+ {
+  "ar": "الإخلاص",
+  "tr": "al-ikhlāṣ",
+  "en": "sincerity of intention",
+  "note": "Purifying the intention so a deed is for God alone; the direct opposite and cure of الرياء."
+ },
+ {
+  "ar": "العجب",
+  "tr": "al-ʿujb",
+  "en": "self-admiration",
+  "note": "Admiring your own deeds or gifts as if self-earned; inward, needs no one else present, unlike الكبر."
+ },
+ {
+  "ar": "الكبر",
+  "tr": "al-kibr",
+  "en": "arrogance",
+  "note": "Ghazali: seeing yourself with eyes of honour and others with contempt; always involves looking down on someone."
+ },
+ {
+  "ar": "الفخر",
+  "tr": "al-fakhr",
+  "en": "boasting",
+  "note": "The spoken fruit of كبر: 'I, I'. Ghazali treats العجب والكبر والفخر together as one deadly disease."
+ },
+ {
+  "ar": "الحسد",
+  "tr": "al-ḥasad",
+  "en": "envy",
+  "note": "Being pained by God's blessing on another and wishing it removed; wishing the same without its loss is غبطة, permitted."
+ },
+ {
+  "ar": "الشح",
+  "tr": "al-shuḥḥ",
+  "en": "grasping avarice",
+  "note": "Worse than بخل: Ghazali says the شحيح begrudges God's bounty reaching others, not just his own wealth; root of حسد."
+ },
+ {
+  "ar": "الغيبة",
+  "tr": "al-ghība",
+  "en": "backbiting",
+  "note": "Mentioning someone with what he would dislike if he heard, even if true; if false it is بهتان."
+ },
+ {
+  "ar": "النميمة",
+  "tr": "al-namīma",
+  "en": "talebearing",
+  "note": "Carrying one person's words to another to cause discord; a separate sin from الغيبة."
+ },
+ {
+  "ar": "المراء",
+  "tr": "al-mirāʾ",
+  "en": "contentious disputing",
+  "note": "Picking at others' speech to show their error and your cleverness; Ghazali pairs it with الجدال and blames it even when right."
+ },
+ {
+  "ar": "التقوى",
+  "tr": "al-taqwā",
+  "en": "God-consciousness, piety",
+  "note": "Ghazali defines it as obeying God's commands and avoiding His prohibitions; has an outward (ظاهر) and inward (باطن) side."
+ },
+ {
+  "ar": "الورع",
+  "tr": "al-waraʿ",
+  "en": "scrupulous caution",
+  "note": "Avoiding doubtful things (الشبهات) for fear of falling into the forbidden; concerns what you take and consume."
+ },
+ {
+  "ar": "الزهد",
+  "tr": "al-zuhd",
+  "en": "detachment from the world",
+  "note": "The heart turning away from worldly excess beyond need; about desire for the world, not mere poverty."
+ },
+ {
+  "ar": "الخشوع",
+  "tr": "al-khushūʿ",
+  "en": "humble submission",
+  "note": "Humility and stillness of heart and limbs in prayer; Ghazali calls it the pillar (عماد) of the prayer."
+ },
+ {
+  "ar": "حضور القلب",
+  "tr": "ḥuḍūr al-qalb",
+  "en": "presence of heart",
+  "note": "Keeping the mind on and understanding what you recite in prayer; its opposite is الغفلة والسهو."
+ },
+ {
+  "ar": "المراقبة",
+  "tr": "al-murāqaba",
+  "en": "vigilant awareness of God",
+  "note": "Constant awareness that God watches you; Ghazali says the heart is reformed by ملازمة المراقبة. Can also mean simply watching for a time."
+ },
+ {
+  "ar": "الغفلة",
+  "tr": "al-ghafla",
+  "en": "heedlessness",
+  "note": "Absence of the heart from God and from what one is doing; the root of mechanical worship."
+ },
+ {
+  "ar": "النفس الأمارة بالسوء",
+  "tr": "al-nafs al-ammāra bi-l-sūʾ",
+  "en": "the self that commands evil",
+  "note": "The lower self driving toward desire (Yusuf 12:53); Ghazali uses it to unmask worldly motives dressed as seeking knowledge."
+ },
+ {
+  "ar": "الهوى",
+  "tr": "al-hawā",
+  "en": "whim, lust of the self",
+  "note": "The self's inclination against truth; هوى متبع (desire obeyed) is one of the three مهلكات in the hadith."
+ },
+ {
+  "ar": "الشهوة",
+  "tr": "al-shahwa",
+  "en": "bodily appetite",
+  "note": "Craving for food, sex and pleasures; Ghazali pairs it with الغضب as the two forces a good companion must master."
+ },
+ {
+  "ar": "الجاه",
+  "tr": "al-jāh",
+  "en": "prestige, standing",
+  "note": "Status in people's hearts; حب الجاه is a root disease behind الرياء and seeking knowledge for the world."
+ },
+ {
+  "ar": "المباهاة",
+  "tr": "al-mubāhāt",
+  "en": "vying for glory",
+  "note": "Showing off superiority over peers, especially through knowledge; Ghazali lists it among corrupt motives for learning."
+ },
+ {
+  "ar": "حطام الدنيا",
+  "tr": "ḥuṭām al-dunyā",
+  "en": "worldly scraps",
+  "note": "Literally 'debris'; a contemptuous term for wealth and worldly gain."
+ },
+ {
+  "ar": "المهلكات",
+  "tr": "al-muhlikāt",
+  "en": "destructive vices",
+  "note": "The heart's ruinous traits; also the name of the Ihya's quarter on them. Opposite: المنجيات."
+ },
+ {
+  "ar": "المنجيات",
+  "tr": "al-munjiyāt",
+  "en": "saving virtues",
+  "note": "Traits that save (repentance, patience, sincerity...); the Ihya quarter on virtues, opposite المهلكات."
+ },
+ {
+  "ar": "الطاعات",
+  "tr": "al-ṭāʿāt",
+  "en": "acts of obedience",
+  "note": "Bidaya's first division (fulfilling commands); paired with ترك المعاصي (avoiding sins) as the two halves of تقوى."
+ },
+ {
+  "ar": "المعاصي",
+  "tr": "al-maʿāṣī",
+  "en": "sins, acts of disobedience",
+  "note": "Bidaya's second division: معاصي الجوارح (limbs) and معاصي القلب (heart)."
+ },
+ {
+  "ar": "الفرائض والنوافل",
+  "tr": "al-farāʾiḍ wa-l-nawāfil",
+  "en": "obligatory and voluntary acts",
+  "note": "Ghazali: the فرض is your capital (salvation), the نفل is profit (higher ranks)."
+ },
+ {
+  "ar": "الأوراد",
+  "tr": "al-awrād",
+  "en": "set daily devotions",
+  "note": "Scheduled portions of prayer, dhikr and recitation assigned to fixed times of day and night."
+ },
+ {
+  "ar": "الجوارح",
+  "tr": "al-jawāriḥ",
+  "en": "limbs, bodily organs",
+  "note": "Eye, tongue, ear, hand etc. as instruments of sin or obedience, contrasted with the heart (القلب)."
+ },
+ {
+  "ar": "الشبهات",
+  "tr": "al-shubuhāt",
+  "en": "doubtful matters",
+  "note": "Things whose lawfulness is unclear; avoiding them is the substance of الورع."
+ },
+ {
+  "ar": "التوبة",
+  "tr": "al-tawba",
+  "en": "repentance",
+  "note": "Returning to God: remorse, quitting the sin, resolving not to return; Ghazali warns of delaying it (التسويف)."
+ },
+ {
+  "ar": "تزكية النفس",
+  "tr": "tazkiyat al-nafs",
+  "en": "self-praise (here)",
+  "note": "In Bidaya it means praising yourself, a blameworthy act; elsewhere it means purifying the soul. Context decides."
+ },
+ {
+  "ar": "سوء الخاتمة",
+  "tr": "sūʾ al-khātima",
+  "en": "an evil end",
+  "note": "Dying in a bad state; Ghazali invokes it to warn against delaying repentance and against arrogance."
+ }
+]
