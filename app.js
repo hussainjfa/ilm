@@ -52,6 +52,10 @@ const defaults = () => ({
   last: null,          // {hash, y}
   apos: {},            // readingId -> seconds listened (resume point)
   rate: 1,             // audio playback speed
+  srs: {},             // cardId -> {due, iv, ef, n, lapses} spaced-review state
+  newDay: "", newCount: 0,   // older finished readings' cards introduced today
+  memo: false,         // include memorisation cards (Arba'in hadith)
+  recalled: {},        // readingId -> 1 once the "from memory" step was done
 });
 let S = load();
 function load() {
@@ -155,6 +159,8 @@ async function route() {
     if (view === "subject") return subjectView(a);
     if (view === "read") return readerView(a, b, parts[3]);
     if (view === "names") return namesView();
+    if (view === "quiz") return quizView(a);
+    if (view === "review") return quizView(null);
     if (view === "tafsir") return a ? tafsirSurahView(+a) : tafsirIndexView();
     if (view === "notes") return notesView(a || "highlights");
     if (view === "settings") return settingsView();
@@ -193,6 +199,7 @@ function homeView() {
       <div class="streak" title="Last 7 days">${days.map(on => `<i class="${on ? "on" : ""}"></i>`).join("")}</div>
     </a>` : `<div class="card today"><div class="kicker">All Level 1 books finished</div><p>Masha'Allah. Level 2 books come in the next phase.</p></div>`}
 
+    <div id="dueslot"></div>
     <div id="nameday"></div>
     <div class="nav-row">
       <a class="card" href="#/notes/highlights"><span class="n">${hlCount}</span>Highlights</a>
@@ -218,6 +225,7 @@ function homeView() {
     <p class="fine" style="margin-top:22px;text-align:center">${totalDone} readings finished · Level 1</p>
   </div>`;
   nameOfTheDay();
+  dueCard();
 }
 
 // One of the 99 names each day, with the opening of al-Ghazali's explanation.
@@ -310,6 +318,7 @@ async function readerView(bookId, readingId, anchor) {
           ? `<button class="btn ghost" id="undone">Mark as not finished</button>${next ? `<a class="btn" href="#/read/${b.id}/${next.id}">Next reading</a>` : ""}`
           : `<button class="btn" id="finish">Finished ✓</button>`}
       </div>
+      ${isDone ? `<div class="row" id="quizrow"></div>` : ""}
     </section>
     <p class="source">${esc(b.author)} · <a href="${b.source.startsWith("http") ? esc(b.source) : "#"}" target="_blank" rel="noopener">${esc(b.source)}</a></p>
   </div>`;
@@ -332,8 +341,12 @@ async function readerView(bookId, readingId, anchor) {
     if (SUBJECTS[S.rot]?.id === b.subject) S.rot = (S.rot + 1) % SUBJECTS.length;
     saveNow();
     toast(pick ? "Finished. Barak Allahu fik." : "Book finished!");
-    go("/");
+    quizCards().then(all => go(all.some(c => c.rid === r.id) ? "/quiz/" + r.id : "/"));
   };
+  if (isDone) quizCards().then(all => {
+    const qr = $("#quizrow");
+    if (qr && all.some(c => c.rid === r.id)) qr.innerHTML = `<a class="btn ghost" href="#/quiz/${r.id}">Quiz me on this reading</a>`;
+  });
   const und = $("#undone");
   if (und) und.onclick = () => { delete S.done[r.id]; saveNow(); readerView(bookId, readingId); };
   restoreScroll();
@@ -656,6 +669,10 @@ function settingsView() {
       <div class="set-row"><span>Text size</span><div class="seg" id="sz">${[19, 21, 23, 26, 29, 33].map(s => `<button data-s="${s}" class="${S.settings.size === s ? "on" : ""}" style="font-family:var(--ar);font-size:${10 + s / 3}px">ع</button>`).join("")}</div></div>
       <div class="set-row"><span>Theme</span><div class="seg" id="th">${["auto", "light", "sepia", "dark"].map(t => `<button data-t="${t}" class="${S.settings.theme === t ? "on" : ""}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div></div>
     </div>
+    <div class="section-label">Quizzes</div>
+    <div class="card settings-card">
+      <div class="set-row"><span>Memorise the Arba'in hadith<br><small class="fine">Adds "recite from memory" cards for each hadith</small></span><div class="seg" id="memo"><button data-m="0" class="${S.memo ? "" : "on"}">Off</button><button data-m="1" class="${S.memo ? "on" : ""}">On</button></div></div>
+    </div>
     <div class="section-label">Backup</div>
     <div class="card">
       <p class="fine" style="margin-top:0">Your progress, highlights and notes live only on this phone (${(used / 1024).toFixed(1)} KB). Export a backup now and then — if you delete the app from your home screen, iPhone deletes this data with it.</p>
@@ -670,6 +687,7 @@ function settingsView() {
   </div>`;
   app.querySelectorAll("#sz button").forEach(b => b.onclick = () => { S.settings.size = +b.dataset.s; save(); applySettings(); settingsView(); });
   app.querySelectorAll("#th button").forEach(b => b.onclick = () => { S.settings.theme = b.dataset.t; save(); applySettings(); settingsView(); });
+  app.querySelectorAll("#memo button").forEach(b => b.onclick = () => { S.memo = b.dataset.m === "1"; save(); settingsView(); });
   $("#exp").onclick = exportBackup;
   $("#imp").onchange = e => importBackup(e.target.files[0]);
   $("#reset").onclick = () => {
@@ -698,6 +716,148 @@ async function importBackup(file) {
     S = Object.assign(defaults(), data); saveNow(); applySettings(); toast("Backup restored"); go("/");
   } catch (e) { toast("Couldn't read that file: " + e.message); }
 }
+
+// ------------------------------------------------------------------ quizzes: recall cards on a spaced schedule
+//
+// Each card is recalled from memory, then graded Again / Hard / Good / Easy. Grades set when it comes back
+// (SM-2 style): Again = 10 minutes, then roughly 1 day → 3–6 days → weeks → months as you keep remembering it.
+
+let QUIZ = null;
+async function quizCards() {
+  if (!QUIZ) { try { QUIZ = await getJSON("data/quiz.json"); } catch { QUIZ = []; } }
+  return QUIZ.filter(c => S.memo || c.t !== "memorize");
+}
+const DAY = 864e5;
+const startOfDay = t => { const d = new Date(t); d.setHours(4, 0, 0, 0); if (d.getTime() > t) d.setTime(d.getTime() - DAY); return d.getTime(); };
+const NEW_PER_DAY = 10;      // cards from readings finished before quizzes existed
+const SESSION_MAX = 25;
+
+function schedule(st, g, now = Date.now()) {
+  st = Object.assign({ n: 0, ef: 2.5, iv: 0, lapses: 0 }, st);
+  if (g === 1) {
+    st.n = 0; st.lapses++; st.ef = Math.max(1.3, st.ef - 0.2); st.iv = 0; st.due = now + 10 * 60e3;
+    return st;
+  }
+  let iv;
+  if (st.n === 0) iv = g === 2 ? 1 : g === 3 ? 1 : 3;
+  else if (st.n === 1) iv = g === 2 ? 2 : g === 3 ? 4 : 7;
+  else iv = Math.max(st.iv + 1, Math.round(st.iv * (g === 2 ? 1.2 : g === 3 ? st.ef : st.ef * 1.3)));
+  if (g === 2) st.ef = Math.max(1.3, st.ef - 0.15);
+  if (g === 4) st.ef += 0.15;
+  st.n++; st.iv = iv; st.due = startOfDay(now) + iv * DAY;
+  return st;
+}
+const ivLabel = st => {
+  const ms = st.due - Date.now();
+  if (ms < 3600e3) return Math.max(1, Math.round(ms / 60e3)) + "m";
+  const d = Math.round(ms / DAY);
+  return d < 1 ? "1d" : d < 30 ? d + "d" : d < 365 ? Math.round(d / 30) + "mo" : (d / 365).toFixed(1) + "y";
+};
+
+async function dueQueue() {
+  const all = await quizCards(), now = Date.now();
+  const due = all.filter(c => S.srs[c.id] && S.srs[c.id].due <= now).sort((a, b) => S.srs[a.id].due - S.srs[b.id].due);
+  if (S.newDay !== todayISO()) { S.newDay = todayISO(); S.newCount = 0; }
+  const fresh = all.filter(c => !S.srs[c.id] && S.done[c.rid]).slice(0, Math.max(0, NEW_PER_DAY - S.newCount));
+  return { due, fresh };
+}
+
+async function dueCard() {
+  const slot = $("#dueslot"); if (!slot) return;
+  const { due, fresh } = await dueQueue();
+  const n = due.length + fresh.length;
+  if (!$("#dueslot")) return;
+  slot.innerHTML = n ? `<a class="card review-card" href="#/review">
+      <div><div class="kicker">Review</div><div class="rv-n">${n} card${n > 1 ? "s" : ""} due</div><div class="fine">About ${Math.max(1, Math.round(Math.min(n, SESSION_MAX) * 0.4))} min · keeps what you've read from fading</div></div>
+      <span class="btn small">Start</span></a>` : "";
+}
+
+async function quizView(rid) {
+  const all = await quizCards();
+  let queue, title, back;
+  if (rid) {
+    queue = all.filter(c => c.rid === rid);
+    const info = await docInfo(rid);
+    title = "Quick check"; back = info.href;
+  } else {
+    const { due, fresh } = await dueQueue();
+    queue = [...due, ...fresh].slice(0, SESSION_MAX);
+    title = "Review"; back = "#/";
+  }
+  if (!queue.length) {
+    app.innerHTML = `<div class="page"><div class="topbar"><a class="icon-btn" href="${back}" aria-label="Back">${ICON.back}</a><div class="title">${title}</div><span class="icon-btn"></span></div>
+      <p class="empty">Nothing due. Come back tomorrow — reviewing a little each day is what makes it stick.</p></div>`;
+    return;
+  }
+  const total = queue.length;
+  let done = 0, again = 0, step = rid && !S.recalled[rid] ? "recall" : "q";
+
+  const render = () => {
+    const c = queue[0];
+    if (!c) return finish();
+    if (step === "recall") {
+      app.innerHTML = `<div class="page quiz">
+        ${quizTop(back, title, 0, total)}
+        <div class="card qcard">
+          <div class="kicker">Before the questions</div>
+          <p class="qq">Without looking back: what were the main points of this reading?</p>
+          <p class="fine">Say them to yourself, or jot 2–3 lines. Pulling it out of memory is what makes it stick. This goes into your notes for the reading.</p>
+          <textarea id="recall" placeholder="1. …&#10;2. …"></textarea>
+        </div>
+        <div class="qactions"><button class="btn ghost" id="skip">Skip</button><button class="btn" id="go">Continue</button></div>
+      </div>`;
+      const next = () => {
+        const v = $("#recall").value.trim();
+        if (v) S.notes[rid] = (S.notes[rid] ? S.notes[rid] + "\n\n" : "") + "From memory:\n" + v;
+        S.recalled[rid] = 1; saveNow(); step = "q"; render();
+      };
+      $("#go").onclick = next; $("#skip").onclick = next;
+      return;
+    }
+    const memo = c.t === "memorize";
+    const isAr = s => (s.match(/[؀-ۿ]/g) || []).length > s.length * 0.4;
+    app.innerHTML = `<div class="page quiz">
+      ${quizTop(back, title, done, total)}
+      <div class="card qcard">
+        <div class="kicker">${memo ? "Recite from memory" : "Recall"} · <span class="ar">${esc(c.book === "maqsad" ? "المقصد الأسنى" : (CATALOG.find(b => b.id === c.book) || {}).title || "")}</span></div>
+        <p class="qq ${isAr(c.q) ? "ar" : ""}">${escA(c.q)}</p>
+        ${step === "a" ? `<div class="qa">
+          <p class="qans ${isAr(c.a) ? "ar" : ""}">${escA(c.a)}</p>
+          <blockquote class="qsrc ar">${escA(c.ar.replace(/«[٠-٩0-9]+»|\(\s*[٠-٩0-9]+\s*\)/g, "").replace(/\s+/g, " "))}</blockquote>
+          <a class="fine qlink" href="#/read/${c.book}/${c.rid}/b${c.b}">Open in the reading →</a>
+        </div>` : `<p class="fine">Answer in your head first — even a rough answer — then check.</p>`}
+      </div>
+      ${step === "a" ? `<div class="grades">${[[1, "Again"], [2, "Hard"], [3, "Good"], [4, "Easy"]].map(([g, l]) =>
+          `<button class="grade g${g}" data-g="${g}"><b>${l}</b><small>${ivLabel(schedule(S.srs[c.id], g))}</small></button>`).join("")}</div>
+          <p class="fine" style="text-align:center">Again = didn't remember · Hard = with effort · Good = remembered · Easy = instantly</p>`
+        : `<div class="qactions"><button class="btn" id="show">Show answer</button></div>`}
+    </div>`;
+    if (step === "q") { $("#show").onclick = () => { step = "a"; render(); }; return; }
+    app.querySelectorAll(".grade").forEach(b => b.onclick = () => {
+      const g = +b.dataset.g;
+      const wasNew = !S.srs[c.id];
+      S.srs[c.id] = schedule(S.srs[c.id], g);
+      if (wasNew && !rid) S.newCount++;
+      queue.shift();
+      if (g === 1) { queue.push(c); again++; } else done++;
+      saveNow(); step = "q"; render();
+    });
+  };
+  const finish = () => {
+    app.innerHTML = `<div class="page quiz">
+      ${quizTop(back, title, total, total)}
+      <div class="card qcard" style="text-align:center">
+        <div class="kicker">Done</div>
+        <p class="qq">${total} card${total > 1 ? "s" : ""} reviewed${again ? ` · ${again} to see again soon` : ""}</p>
+        <p class="fine">They'll come back just before you'd forget them.</p>
+      </div>
+      <div class="qactions"><a class="btn" href="#/">Home</a></div>
+    </div>`;
+  };
+  render();
+}
+const quizTop = (back, title, done, total) => `<div class="topbar"><a class="icon-btn" href="${back}" aria-label="Close">${ICON.close}</a><div class="title">${title}</div><span class="icon-btn fine" style="color:var(--muted)">${Math.min(done + 1, total)}/${total}</span></div>
+  <div class="bar" style="margin:0 0 18px"><i style="width:${(100 * done / total).toFixed(0)}%"></i></div>`;
 
 // ------------------------------------------------------------------ audio player (streams MP3s from the ilm-audio site)
 
