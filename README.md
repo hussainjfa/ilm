@@ -16,8 +16,8 @@ Then open http://localhost:8765
 
 ## After changing books or app code
 1. `python3 -I tools/build_books.py`
-2. Bump `VERSION` in `app/sw.js`, `APP_VERSION` in `app/app.js` and the `?v=` on style.css/app.js in `app/index.html` (keep all in step).
-3. Run `tools/check_js.sh` before publishing. Otherwise phones can keep old cached data.
+2. Bump `VERSION` in `app/sw.js`, `APP_VERSION` in `app/app.js` and the `?v=` on style.css/app.js in `app/index.html` (keep all in step), otherwise phones can keep old cached data.
+3. Run `tools/check_js.sh` before publishing.
 
 ## Books (Level 1)
 | Subject | Book | Source |
