@@ -80,7 +80,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 let CATALOG = null;
 const BOOKS = {};
 // Bump with every release: the version tag makes even an old offline copy fetch fresh data.
-const APP_VERSION = "8";
+const APP_VERSION = "9";
 async function getJSON(url) {
   // no-cache = always ask the server whether the file changed (a quick "not modified" when it hasn't)
   const r = await fetch(url + (url.includes("?") ? "&" : "?") + "v=" + APP_VERSION, { cache: "no-cache" });
@@ -577,31 +577,40 @@ function textSheet() {
   sheet.querySelectorAll("#th button").forEach(b => b.onclick = () => { S.settings.theme = b.dataset.t; save(); applySettings(); textSheet(); });
 }
 
-// ------------------------------------------------------------------ Ask Claude (no API: copy + open the Claude app)
+// ------------------------------------------------------------------ Ask Claude (no API: copy, then paste into Claude)
+//
+// The standing instructions (madhhab, how to answer) live once in a Claude Project ("Ilm"),
+// so each copied message is short: book, section, passage, question.
 
 const ASK_PRESETS = [
-  ["Explain this simply", "Explain this passage simply: give a clear English translation, explain the key Arabic terms, and tell me the main point."],
-  ["Translate it", "Translate this passage into clear English, staying close to the Arabic. Note any term that has a technical meaning in this science."],
-  ["What's the lesson for me?", "What is the practical lesson or benefit of this passage for my own life and worship? Keep it grounded in what the text actually says."],
-  ["Give me the background", "Give me the background I need to understand this passage: who or what is being referred to, and any context from the seerah, hadith or scholarly tradition."],
+  ["Explain this simply", "Explain this simply: a clear English translation, the key terms, and the main point."],
+  ["Translate it", "Translate this into clear English, staying close to the Arabic."],
+  ["What's the lesson for me?", "What is the practical lesson of this for my own life and worship?"],
+  ["Give me the background", "Give me the background I need to understand this: who or what is referred to, and the context."],
 ];
+
+const PROJECT_INSTRUCTIONS = `I'm reading classical Islamic books in Arabic in my own app and will paste passages here with a question. Each message starts with the book, its author and the section.
+
+About me: I'm a native Arabic speaker, but I rarely read classical Arabic. I follow the Shafi'i madhhab (not strictly) and Ash'ari 'aqidah, Ahl al-Sunnah wal-Jama'ah. I'm a regular Muslim learning for myself, not a full-time student of knowledge.
+
+How to answer:
+- Answer in English. Don't explain everyday Arabic; explain technical terms, classical usage and anything a modern reader would miss.
+- Quote the key Arabic phrases you are explaining.
+- Base the explanation on the text and on the well-known Shafi'i and Ash'ari commentaries. When scholars differ, say so briefly.
+- If you are not sure about something (a ruling, a hadith's grading, an attribution), say so plainly instead of guessing.
+- Don't give me a fatwa for my personal situation; tell me when I should ask a qualified scholar.
+- Keep it reasonably short unless I ask for more.`;
 
 function buildPrompt(passage, whole, question) {
   const subj = SUBJECT[DOC.subject];
-  return `I'm reading «${DOC.bookTitle}» by ${DOC.author} (${subj.en} / ${subj.ar}), section: «${DOC.title}».
-I follow the Shafi'i madhhab and Ash'ari 'aqidah (Ahl al-Sunnah wal-Jama'ah). I'm a regular Muslim learning for myself, not a full-time student of knowledge.
+  return `«${DOC.bookTitle}» — ${DOC.author} (${subj.en}) · «${DOC.title}»
 
-${whole ? "The whole reading" : "The passage"}:
+${whole ? "The whole reading" : "Passage"}:
 """
 ${passage}
 """
 
-${question}
-
-How to answer:
-- Base the explanation on this text and on the well-known Shafi'i and Ash'ari commentaries. Quote the key Arabic phrases you are explaining.
-- If you are not sure about something (a ruling, a hadith's grading, an attribution), say so plainly instead of guessing.
-- Don't give me a fatwa for my personal situation; tell me when I should ask a qualified scholar.`;
+${question}`;
 }
 
 function askSheet(passage, whole) {
@@ -609,18 +618,13 @@ function askSheet(passage, whole) {
   openSheet(`<h3>Ask Claude</h3>
     <div class="quote">${esc(short)}</div>
     <div class="choices">${ASK_PRESETS.map((p, i) => `<button class="choice" data-i="${i}">${p[0]}</button>`).join("")}</div>
-    <input type="text" id="q" placeholder="Or type your own question…" enterkeyhint="send">
-    <div class="actions"><button class="btn" id="qgo">Ask</button></div>
-    <p class="hint">This copies the passage and your question, then opens Claude. If the question isn't already filled in there, paste it.</p>`);
+    <input type="text" id="q" placeholder="Or type your own question…" enterkeyhint="done">
+    <div class="actions"><button class="btn" id="qgo">Copy</button></div>
+    <p class="hint">Copies the passage with your question. Paste it into your Ilm chat in Claude.</p>`);
   const send = async question => {
-    const prompt = buildPrompt(passage, whole, question);
-    await copy(prompt);
-    // Short prompts can be pre-filled through the link; long ones rely on the clipboard.
-    const enc = encodeURIComponent(prompt);
-    const url = enc.length < 7000 ? "https://claude.ai/new?q=" + enc : "https://claude.ai/new";
+    await copy(buildPrompt(passage, whole, question));
     closeSheet();
-    toast("Copied — opening Claude", 3500);
-    setTimeout(() => window.open(url, "_blank"), 350);
+    toast("Copied — paste it in Claude", 3000);
   };
   sheet.querySelectorAll(".choice").forEach(b => b.onclick = () => send(ASK_PRESETS[+b.dataset.i][1]));
   const q = $("#q");
@@ -731,6 +735,11 @@ function settingsView() {
     <div class="card settings-card">
       <div class="set-row"><span>Memorise the Arba'in hadith<br><small class="fine">Adds "recite from memory" cards for each hadith</small></span><div class="seg" id="memo"><button data-m="0" class="${S.memo ? "" : "on"}">Off</button><button data-m="1" class="${S.memo ? "on" : ""}">On</button></div></div>
     </div>
+    <div class="section-label">Ask Claude</div>
+    <div class="card">
+      <p class="fine" style="margin-top:0">One-time setup: in the Claude app, create a Project called "Ilm" and paste this into its instructions. Then keep one chat per book inside it. "Ask Claude" copies only the passage and your question.</p>
+      <div class="row"><button class="btn ghost" id="projinst" style="width:100%">Copy Project instructions</button></div>
+    </div>
     <div class="section-label">Backup</div>
     <div class="card">
       <p class="fine" style="margin-top:0">Your progress, highlights and notes live only on this phone (${(used / 1024).toFixed(1)} KB). Export a backup now and then — if you delete the app from your home screen, iPhone deletes this data with it.</p>
@@ -739,13 +748,14 @@ function settingsView() {
     <div class="section-label">About</div>
     <div class="card fine">
       Texts come from al-Maktaba al-Shamela (shamela.ws) and the OpenITI corpus. Readings are split into roughly 10–15 minute pieces at chapter boundaries.<br><br>
-      "Ask Claude" copies the passage with your question and opens Claude. Claude can make mistakes: for rulings that affect you, ask a qualified scholar.
+      "Ask Claude" copies the passage with your question for you to paste into Claude. Claude can make mistakes: for rulings that affect you, ask a qualified scholar.
     </div>
     <p class="source"><button class="danger" id="reset">Reset all progress…</button></p>
   </div>`;
   app.querySelectorAll("#sz button").forEach(b => b.onclick = () => { S.settings.size = +b.dataset.s; save(); applySettings(); settingsView(); });
   app.querySelectorAll("#th button").forEach(b => b.onclick = () => { S.settings.theme = b.dataset.t; save(); applySettings(); settingsView(); });
   app.querySelectorAll("#memo button").forEach(b => b.onclick = () => { S.memo = b.dataset.m === "1"; save(); settingsView(); });
+  $("#projinst").onclick = async () => { await copy(PROJECT_INSTRUCTIONS); toast("Copied — paste it into the Project instructions", 3500); };
   $("#exp").onclick = exportBackup;
   $("#imp").onchange = e => importBackup(e.target.files[0]);
   $("#reset").onclick = () => {

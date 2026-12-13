@@ -1,6 +1,6 @@
 // Offline support: the app and all six books are saved on install;
 // tafsir surahs are saved the first time you open each one.
-const VERSION = "ilm-v8";
+const VERSION = "ilm-v9";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "manifest.webmanifest",
   "fonts/Amiri-Regular.ttf", "fonts/Amiri-Bold.ttf",
